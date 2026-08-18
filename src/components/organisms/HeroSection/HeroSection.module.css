@@ -1,0 +1,412 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + clamp(16px, 3vh, 36px));
+  padding-bottom: clamp(32px, 5vh, 60px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.scenePlaceholder {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Content Layout ── */
+.contentContainer {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  width: 100%;
+}
+
+.narrativeCol {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vh, 1.4rem);
+  pointer-events: auto;
+  min-width: 0;
+}
+
+/* ── Eyebrow Label (design.md Section 2) ── */
+.eyebrowRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrowText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ── Headline (design.md Section 2: 72–96px, 500 weight, -0.065em letter spacing) ── */
+.headline {
+  font-size: clamp(3rem, 5.5vw, 5.25rem);
+  font-weight: 500;
+  line-height: 0.97;
+  letter-spacing: -0.065em;
+  color: var(--text);
+  max-width: 660px;
+}
+
+.headline em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+/* ── Subhead ── */
+.subhead {
+  font-size: clamp(0.925rem, 1.1vw, 1.05rem);
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ── CTAs (design.md Section 8) ── */
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 20px);
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.secondaryLink:hover {
+  color: var(--gold-light);
+  transform: translateX(2px);
+}
+
+.linkArrow {
+  color: var(--gold);
+  transition: transform 0.18s ease;
+}
+
+.secondaryLink:hover .linkArrow {
+  transform: translateX(3px);
+}
+
+/* ── Price Oracle Chip (design.md Section 5) ── */
+.priceOracleChip {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 18px);
+  background: rgba(18, 24, 33, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  width: fit-content;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.priceItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.priceLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.priceValue {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.priceGain {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: #34D399;
+}
+
+.priceRatio {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.priceDivider {
+  width: 1px;
+  height: 28px;
+  background: var(--line);
+}
+
+/* ── HUD Right Column (design.md Section 5 & 6) ── */
+.hudCol {
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.hudGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.hudCard {
+  padding: 18px 20px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.7), rgba(11, 14, 18, 0.75));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.hudHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.hudTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hudBadgeMono {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gold-light);
+  background: rgba(211, 162, 78, 0.1);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.progressBar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold-light) 100%);
+  border-radius: var(--radius-full);
+}
+
+.hudStatBig {
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--gold-light);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.hudMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.hudSub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-faint);
+}
+
+.hudDetail {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+/* ── Scroll Down Indicator ── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.scrollMouse {
+  width: 18px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  position: relative;
+}
+
+.scrollDot {
+  width: 3px;
+  height: 5px;
+  background: var(--gold-light);
+  border-radius: 1.5px;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: mouseWheel 2s infinite ease-in-out;
+}
+
+.scrollText {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+@keyframes mouseWheel {
+  0%   { top: 5px; opacity: 1; height: 5px; }
+  50%  { top: 13px; opacity: 0.2; height: 3px; }
+  100% { top: 5px; opacity: 1; height: 5px; }
+}
+
+/* ── Laptop / Short Height Screen Optimization (1366x768) ── */
+@media (max-height: 820px) and (min-width: 1025px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 12px);
+    padding-bottom: 24px;
+  }
+  .narrativeCol {
+    gap: 0.75rem;
+  }
+  .headline {
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    max-width: 580px;
+  }
+  .subhead {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 480px;
+  }
+  .priceOracleChip {
+    padding: 8px 12px;
+    margin-top: 0.25rem;
+  }
+  .hudGrid {
+    gap: 10px;
+  }
+  .hudCard {
+    padding: 12px 16px;
+  }
+  .hudStatBig {
+    font-size: 1.55rem;
+  }
+  .scrollIndicator {
+    display: none;
+  }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 32px);
+    padding-bottom: 48px;
+    min-height: auto;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hudGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .headline {
+    max-width: 100%;
+  }
+  .subhead {
+    max-width: 100%;
+  }
+  .scrollIndicator {
+    display: none;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 20px);
+    padding-bottom: 36px;
+  }
+  .layout {
+    gap: 1.75rem;
+  }
+  .hudGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .priceOracleChip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .priceDivider {
+    display: none;
+  }
+  .ctaRow {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .ctaRow .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

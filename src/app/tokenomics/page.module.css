@@ -1,0 +1,408 @@
+.main {
+  padding-top: calc(var(--nav-height) + 20px);
+  min-height: 100vh;
+}
+
+.pageHeader {
+  padding-block: 4rem 2rem;
+}
+
+.headerSub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 720px;
+  margin-top: 0.75rem;
+}
+
+/* ── Chart Layout ── */
+.chartLayout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.donutCard {
+  padding: 32px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.chartWrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  mask: radial-gradient(transparent 58%, #000 59%);
+  -webkit-mask: radial-gradient(transparent 58%, #000 59%);
+}
+
+.donutCenter {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.donutNum {
+  font-family: var(--font-sans);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.donutSub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-faint);
+}
+
+.donutDetailBox {
+  width: 100%;
+  background: rgba(8, 11, 16, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+}
+
+.detailTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.detailDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.detailName {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.detailPct {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--gold-light);
+  font-size: 11px;
+}
+
+.detailVesting {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Allocation List ── */
+.sectionTitle {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+.allocationList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.allocationRow {
+  padding: 16px 20px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.7), rgba(11, 14, 18, 0.75));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.allocationRow:hover, .allocationActive {
+  background: rgba(211, 162, 78, 0.12);
+  border-color: var(--line-strong);
+  transform: translateX(4px);
+}
+
+.allocationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.labelBlock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.allocationLabel {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.metricBlock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.allocationTokens {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.allocationPct {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.allocationBar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.allocationFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.vestingNote {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Facts Section ── */
+.factsSection {
+  position: relative;
+}
+
+.factsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 1.5rem;
+}
+
+.factCard {
+  padding: 20px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.7), rgba(11, 14, 18, 0.75));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.factLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.factValue {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.factValueMono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gold-light);
+  word-break: break-all;
+}
+
+/* ── Burn Section ── */
+.burnSection {
+  position: relative;
+}
+
+.burnLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.burnLead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.burnSub {
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+.burnSimCard {
+  padding: 28px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+}
+
+.burnSimHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.burnSimSub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.rangeInput {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.rangeInput::-webkit-slider-runnable-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 10px var(--gold);
+  cursor: pointer;
+  border: 2px solid #05080c;
+  margin-top: -6px;
+}
+
+.rangeInput::-moz-range-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+.rangeInput::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 10px var(--gold);
+  cursor: pointer;
+  border: 2px solid #05080c;
+}
+
+.burnMetricsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.burnMetricItem {
+  background: rgba(8, 11, 16, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.burnMetricLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.burnMetricVal {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.burnMetricValGold {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+@media (max-width: 1024px) {
+  .chartLayout {
+    grid-template-columns: 1fr;
+  }
+  .factsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .burnLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .factsGrid {
+    grid-template-columns: 1fr;
+  }
+  .burnMetricsGrid {
+    grid-template-columns: 1fr;
+  }
+}

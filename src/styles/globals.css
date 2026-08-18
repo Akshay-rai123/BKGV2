@@ -1,0 +1,501 @@
+/* ============================================================
+   BKG Platform — Gold Orbit Design System (design.md)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ── 1. Foundations & Tokens ───────────────────────────────── */
+:root {
+  /* Core Gold Orbit Palette (design.md Section 1) */
+  --bg:             #05080c;
+  --surface:        #0b0f14;
+  --surface-raised: #121821;
+  --surface-gold:   #211b10;
+  
+  /* Text Contrast */
+  --text:           #f3efe5;
+  --text-muted:     #a6a69f;
+  --text-faint:     #777a7c;
+  
+  /* Gold Hierarchy */
+  --gold-light:     #f6d993;
+  --gold:           #d3a24e;
+  --gold-deep:      #8c5718;
+  
+  /* Lines & Borders */
+  --line:           rgba(242, 215, 155, 0.16);
+  --line-strong:    rgba(242, 204, 120, 0.34);
+  --line-subtle:    rgba(255, 255, 255, 0.06);
+
+  /* Status Colors */
+  --success:        #10B981;
+  --success-glow:   rgba(16, 185, 129, 0.25);
+  --error:          #EF4444;
+
+  /* Backward Compatibility Aliases */
+  --c-bg-primary:     var(--bg);
+  --c-bg-surface:     var(--surface);
+  --c-bg-elevated:    var(--surface-raised);
+  --c-bg-card:        rgba(18, 24, 33, 0.75);
+  --c-text-primary:   var(--text);
+  --c-text-secondary: var(--text-muted);
+  --c-text-muted:     var(--text-faint);
+  --c-gold-primary:   var(--gold);
+  --c-gold-light:     var(--gold-light);
+  --c-gold-pale:      var(--gold-light);
+  --c-gold-deep:      var(--gold-deep);
+  --c-border-subtle:  var(--line);
+  --c-success:        var(--success);
+
+  /* Typography Families (design.md Section 2) */
+  --font-sans:  'Manrope', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono:  'DM Mono', monospace;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+
+  /* Spacing Scale (design.md Section 3: 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 120, 160) */
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-30:  120px;
+  --space-40:  160px;
+
+  /* Global Layout System (User Directive) */
+  --page-max:        1440px;
+  --page-gutter:     clamp(24px, 4vw, 64px);
+  --max-width:       var(--page-max);
+  --nav-height:      60px;
+  --section-padding: clamp(80px, 10vw, 140px);
+
+  /* Border Radii */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-card:       0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --shadow-card-hover: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(211, 162, 78, 0.12), inset 0 1px 0 rgba(242, 215, 155, 0.25);
+  --shadow-btn-gold:   0 4px 20px rgba(211, 162, 78, 0.28);
+}
+
+/* ── Reset & Baseline ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Global Centered Container System ──────────────────────── */
+.page-container,
+.site-container,
+.header-container,
+.hero-container,
+.section-container,
+.footer-container,
+.container {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-max));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 20px;
+  }
+}
+
+/* ── Sections ──────────────────────────────────────────────── */
+.section {
+  padding-block: var(--section-padding);
+  position: relative;
+}
+
+/* ── Orbital Arc Divider (design.md Section 3) ─────────────── */
+.arc-divider {
+  position: relative;
+  overflow: hidden;
+}
+
+.arc-divider::before {
+  content: "";
+  position: absolute;
+  width: 125%;
+  height: 170px;
+  left: -12.5%;
+  top: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+}
+
+.gold-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--line-strong) 50%, transparent 100%);
+  margin: var(--space-16) 0;
+}
+
+/* ── 2. Typography Rules (design.md Section 2) ─────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(3.25rem, 6.5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.97;
+  letter-spacing: -0.065em;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Serif Emphasis within Headlines */
+h1 em, h2 em, h3 em, .display-em, .text-gold {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--gold-light);
+  background: none;
+  -webkit-text-fill-color: var(--gold-light);
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+p + p {
+  margin-top: 1rem;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+/* ── Eyebrow / Label (design.md Section 2) ─────────────────── */
+.section-label, .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-label::before {
+  content: "//";
+  color: var(--gold-deep);
+  opacity: 0.8;
+}
+
+/* ── Badges ────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+}
+
+.badge-gold {
+  background: rgba(211, 162, 78, 0.12);
+  border: 1px solid var(--line);
+  color: var(--gold-light);
+}
+
+.badge-success, .badge-live {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34D399;
+}
+
+/* ── 6. Cards and Panels (design.md Section 6) ─────────────── */
+.card, .spotlight-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.24s ease,
+              box-shadow 0.24s ease;
+}
+
+.card:hover, .spotlight-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7), 0 0 36px rgba(211, 162, 78, 0.15), inset 0 1px 0 rgba(242, 215, 155, 0.25);
+}
+
+/* Spotlight Card Utilities */
+.spotlight-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--spotlight-x, -500px) var(--spotlight-y, -500px),
+    rgba(246, 217, 147, 0.35) 0%,
+    rgba(211, 162, 78, 0.08) 40%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.25s ease;
+  z-index: 2;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--spotlight-x, -500px) var(--spotlight-y, -500px),
+    rgba(211, 162, 78, 0.08) 0%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
+.spotlight-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+}
+
+/* ── 8. Buttons & Actions (design.md Section 8) ────────────── */
+.btn, .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s ease,
+              filter 0.2s ease;
+}
+
+/* Primary Button: Gold Pill Gradient */
+.btn-primary, .button-primary {
+  background: linear-gradient(110deg, var(--gold-deep), var(--gold-light) 52%, var(--gold-deep));
+  color: #110d06;
+  box-shadow: var(--shadow-btn-gold);
+}
+
+.btn-primary:hover, .button-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 26px rgba(211, 162, 78, 0.42);
+}
+
+/* Outline / Ghost Button */
+.btn-outline, .btn-ghost {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover, .btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: rgba(211, 162, 78, 0.06);
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 10px;
+}
+
+.btn-lg {
+  padding: 14px 28px;
+  font-size: 12px;
+}
+
+/* ── Custom Cursor (Subtle Gold Ring) ──────────────────────── */
+.custom-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--gold-light);
+  box-shadow: 0 0 8px var(--gold);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 215, 155, 0.35);
+  background-color: rgba(211, 162, 78, 0.03);
+  pointer-events: none;
+  will-change: transform;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+}
+
+.cursor-ring-hovered {
+  width: 46px;
+  height: 46px;
+  top: -23px;
+  left: -23px;
+  border-color: var(--gold-light);
+  background-color: rgba(211, 162, 78, 0.08);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-raised);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
+
+/* ── Accessibility: Skip Link & Reduced Motion (design.md Section 8) ───── */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 10px 18px;
+  background: var(--gold-light);
+  color: #05080c;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  transition: top 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+  pointer-events: auto;
+  outline: 2px solid var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

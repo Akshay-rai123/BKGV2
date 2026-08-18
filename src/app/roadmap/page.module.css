@@ -1,0 +1,239 @@
+.main {
+  padding-top: calc(var(--nav-height) + 20px);
+  min-height: 100vh;
+}
+
+.pageHeader {
+  padding-block: 4rem 2rem;
+}
+
+.headerSub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 720px;
+  margin-top: 0.75rem;
+}
+
+/* ── Filter Tabs ── */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: rgba(8, 11, 16, 0.6);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover, .filterActive {
+  background: rgba(211, 162, 78, 0.18);
+  border-color: var(--line-strong);
+  color: var(--gold-light);
+}
+
+/* ── Timeline List ── */
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+}
+
+.phaseContainer {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Connectors */
+.connectorCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.nodeWrapper {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.nodeComplete {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1.5px solid #34D399;
+  color: #34D399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+}
+
+.nodeCurrent {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(211, 162, 78, 0.25);
+  border: 1.5px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(211, 162, 78, 0.5);
+  position: relative;
+}
+
+.currentPulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  animation: livePulse 2s infinite;
+}
+
+.nodeUpcoming {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.connLine {
+  width: 2px;
+  flex-grow: 1;
+  background: linear-gradient(180deg, rgba(211, 162, 78, 0.3) 0%, rgba(211, 162, 78, 0.08) 100%);
+  margin-top: 8px;
+}
+
+/* Card */
+.phaseCard {
+  padding: 30px 26px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.phaseMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phaseNumber {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.phasePeriod {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.phaseTitle {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.phaseDesc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Milestones Grid */
+.milestonesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.milestoneItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(8, 11, 16, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.milestoneDone {
+  border-color: rgba(52, 211, 153, 0.25);
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.milestoneIcon {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.milestoneDone .milestoneIcon {
+  color: #34D399;
+}
+
+.milestoneText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.milestoneTitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.milestoneDate {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 768px) {
+  .phaseContainer {
+    grid-template-columns: 1fr;
+  }
+  .connectorCol {
+    display: none;
+  }
+  .milestonesGrid {
+    grid-template-columns: 1fr;
+  }
+}

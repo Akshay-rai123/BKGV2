@@ -1,0 +1,232 @@
+.main {
+  padding-top: calc(var(--nav-height) + 20px);
+  min-height: 100vh;
+}
+
+.pageHeader {
+  padding-block: 4rem 2rem;
+}
+
+.headerSub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 720px;
+  margin-top: 0.75rem;
+}
+
+/* ── Filters ── */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: rgba(8, 11, 16, 0.6);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover, .filterActive {
+  background: rgba(211, 162, 78, 0.18);
+  border-color: var(--line-strong);
+  color: var(--gold-light);
+}
+
+/* ── Grid ── */
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.certCard {
+  padding: 26px 22px;
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.certTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.certCategory {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.certTitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.certSummary {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.certMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(8, 11, 16, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  margin-top: auto;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.metaLabel {
+  color: var(--text-faint);
+}
+
+.metaVal {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.metaValMono {
+  font-family: var(--font-mono);
+  color: var(--gold-light);
+}
+
+.certActions {
+  margin-top: auto;
+}
+
+/* ── Modal ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(5, 8, 12, 0.88);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalContent {
+  width: 100%;
+  max-width: 540px;
+  background: rgba(11, 15, 20, 0.98);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modalTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.modalClose {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.modalDesc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.modalDetailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(8, 11, 16, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.modalDetailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.modalDetailRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.modalDetailLabel {
+  color: var(--text-faint);
+}
+
+.modalDetailVal {
+  font-family: var(--font-mono);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .certGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .certGrid {
+    grid-template-columns: 1fr;
+  }
+}
