@@ -16,14 +16,15 @@ const BKGPlatformBackground = dynamic(
 
 /* Live Telemetry Data */
 const LIVE_METRICS = {
-  bkgPrice: 2.847,
-  change24h: 4.23,
+  bkgPrice: 0.05, // Phase 1 Seed Price
+  listingPrice: 0.15,
   goldSpot: 4400.00,
   inSituValue: '$523.95B',
   goldPurity: '99.99%',
+  goldPerToken: '0.0197g',
   recoveryRate: '88–94%',
-  circulating: '42,500,000',
-  totalSupply: '100,000,000',
+  presalePool: '1,400,000,000 BKG',
+  totalSupply: '4,000,000,000 BKG',
   nevadaThroughput: '100 → 2,600 TPD',
   patentStatus: 'US Patent Pending · 16 Claims',
 };
@@ -64,8 +65,7 @@ export default function HeroSection() {
   const [mobile, setMobile] = useState(false);
   const [reduced, setReduced] = useState(false);
 
-  const animatedBkgPrice = useCountUp(LIVE_METRICS.bkgPrice, 1200, 700, 3);
-  const animatedChange = useCountUp(LIVE_METRICS.change24h, 1000, 800, 2);
+  const animatedBkgPrice = useCountUp(LIVE_METRICS.bkgPrice, 1200, 700, 2);
   const animatedGoldSpot = useCountUp(LIVE_METRICS.goldSpot, 1400, 600, 0);
 
   useEffect(() => {
@@ -94,8 +94,8 @@ export default function HeroSection() {
           <div className={styles.narrativeCol}>
             {/* Eyebrow Label */}
             <div className={styles.eyebrowRow}>
-              <span className="badge badge-live">3Zero EcoMining™</span>
-              <span className={styles.eyebrowText}>Zero Water · Zero Cyanide · Zero Waste</span>
+              <span className="badge badge-live">MRHB Shariah Certified</span>
+              <span className={styles.eyebrowText}>0.0197g Gold / BKG · Dual-Regulated Vaulting</span>
             </div>
 
             {/* Headline with Serif Italic Emphasis */}
@@ -105,28 +105,29 @@ export default function HeroSection() {
 
             {/* Supporting Copy */}
             <p className={styles.subhead}>
-              Bober Khan Wealth Holdings and BKW Tech deploy the proprietary Total Integrated Recovery System (TIRS) across PSV Nevada and global concessions — tokenizing 99.99% pure gold with zero water and zero cyanide.
+              Bober Khan Wealth Holdings tokenizes audited physical bullion with <strong>0.0197g pure gold per BKG</strong>,
+              powered by 3Zero EcoMining™ (zero water, zero cyanide), dual-custody vaulting (FINMA Switzerland & SC Malaysia), and Mudarabah yield profit-sharing.
             </p>
 
             {/* Primary Action & Secondary Action */}
             <div className={styles.ctaRow}>
-              <Link href="/tokenomics" className="btn btn-primary btn-lg">
-                Explore BKG
+              <Link href="/presale" className="btn btn-primary btn-lg">
+                Join BKG Pre-Sale
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </Link>
-              <Link href="/documents" className={styles.secondaryLink}>
-                3Zero Tech Explainer <span className={styles.linkArrow}>→</span>
+              <Link href="/tokenomics" className={styles.secondaryLink}>
+                Mudarabah & Tokenomics <span className={styles.linkArrow}>→</span>
               </Link>
             </div>
 
             {/* Compact Live Price Oracle Chip */}
             <div className={styles.priceOracleChip}>
               <div className={styles.priceItem}>
-                <span className={styles.priceLabel}>BKG / USD</span>
-                <span className={styles.priceValue}>${animatedBkgPrice.toFixed(3)}</span>
-                <span className={styles.priceGain}>+{animatedChange.toFixed(2)}%</span>
+                <span className={styles.priceLabel}>BKG SEED ROUND</span>
+                <span className={styles.priceValue}>${animatedBkgPrice.toFixed(2)}</span>
+                <span className={styles.priceGain}>+25% Bonus</span>
               </div>
               <div className={styles.priceDivider} aria-hidden="true" />
               <div className={styles.priceItem}>
@@ -135,8 +136,8 @@ export default function HeroSection() {
               </div>
               <div className={styles.priceDivider} aria-hidden="true" />
               <div className={styles.priceItem}>
-                <span className={styles.priceLabel}>Gold Purity</span>
-                <span className={styles.priceRatio}>{LIVE_METRICS.goldPurity}</span>
+                <span className={styles.priceLabel}>Gold Per Token</span>
+                <span className={styles.priceRatio}>{LIVE_METRICS.goldPerToken}</span>
               </div>
             </div>
           </div>
@@ -146,37 +147,37 @@ export default function HeroSection() {
             <div className={styles.hudGrid}>
               <SpotlightCard className={styles.hudCard} spotlightColor="rgba(246, 217, 147, 0.2)">
                 <div className={styles.hudHeader}>
-                  <span className={styles.hudTitle}>3Zero Green Mining</span>
-                  <span className="badge badge-success">0L Water · 0 Cyanide</span>
+                  <span className={styles.hudTitle}>Dual-Regulated Custody</span>
+                  <span className="badge badge-success">FINMA & SC Malaysia</span>
                 </div>
                 <div className={styles.progressBar}>
                   <div className={styles.progressFill} style={{ width: '100%' }} />
                 </div>
                 <div className={styles.hudMetaRow}>
-                  <span className={styles.hudSub}>Refractory Recovery: 88–94%</span>
-                  <span className={styles.hudSub}>Tailings: 100% Sulbet (77 MPa)</span>
+                  <span className={styles.hudSub}>Taurus-PROTECT (Switzerland)</span>
+                  <span className={styles.hudSub}>Gambit Custody (Malaysia)</span>
                 </div>
               </SpotlightCard>
 
               <SpotlightCard className={styles.hudCard} spotlightColor="rgba(211, 162, 78, 0.2)">
                 <div className={styles.hudHeader}>
-                  <span className={styles.hudTitle}>PSV Nevada Platform</span>
-                  <span className={styles.hudBadgeMono}>{LIVE_METRICS.nevadaThroughput}</span>
+                  <span className={styles.hudTitle}>Multi-Mine Concessions</span>
+                  <span className={styles.hudBadgeMono}>Nevada · Madagascar · Romania</span>
                 </div>
                 <div className={styles.hudStatBig}>{LIVE_METRICS.inSituValue}</div>
                 <div className={styles.hudMetaRow}>
-                  <span className={styles.hudSub}>Vander & Lincoln 1 Mines</span>
-                  <span className={styles.hudSub}>Newcastle Inferred Asset Base</span>
+                  <span className={styles.hudSub}>Concession 01: PSV Nevada</span>
+                  <span className={styles.hudSub}>2,600 TPD Full Design Capacity</span>
                 </div>
               </SpotlightCard>
 
               <SpotlightCard className={styles.hudCard} spotlightColor="rgba(211, 162, 78, 0.15)">
                 <div className={styles.hudHeader}>
-                  <span className={styles.hudTitle}>Proprietary IP & Moat</span>
-                  <span className="badge badge-gold">US Patent Filed</span>
+                  <span className={styles.hudTitle}>Mudarabah & Shariah Moat</span>
+                  <span className="badge badge-gold">MRHB Certified</span>
                 </div>
                 <p className={styles.hudDetail}>
-                  Integrated <strong>EDMSU + PCE + Sulbet + Digital Twin</strong> with 16 novel claims. Validated at <strong>KGHM Polska Miedź</strong> and <strong>ENAMI Chile</strong>.
+                  <strong>1–25% Operational Profit Share</strong> distributed in physical gold. Zero riba, zero gharar, with on-chain <strong>Digital Sukuk</strong> token architecture.
                 </p>
               </SpotlightCard>
             </div>

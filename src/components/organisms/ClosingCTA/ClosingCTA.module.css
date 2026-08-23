@@ -4,13 +4,13 @@
 
 .ctaBox {
   padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 60px);
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.85), rgba(11, 14, 18, 0.9));
+  background: var(--surface-card);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   position: relative;
   overflow: hidden;
   text-align: center;
-  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7), 0 0 30px rgba(201, 163, 90, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .ambientBeam {
@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(10, 10, 10, 0.85);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   padding: 8px 18px;

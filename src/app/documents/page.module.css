@@ -33,7 +33,7 @@
 }
 
 .filterBtn {
-  background: rgba(10, 10, 10, 0.7);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -59,7 +59,7 @@
 }
 
 .searchInput {
-  background: rgba(10, 10, 10, 0.8);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   padding: 8px 16px;
@@ -78,10 +78,10 @@
 /* ── Featured Card ── */
 .featuredCard {
   padding: 32px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 163, 90, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .featuredBadgeRow {
@@ -119,7 +119,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(10, 10, 10, 0.8);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   padding: 10px 14px;
@@ -173,7 +173,7 @@
 
 .docRow {
   padding: 20px 24px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
@@ -257,5 +257,142 @@
   .docIconBox {
     display: none;
   }
+}
+
+/* ── Whitepaper Interactive Modal ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalContent {
+  background: var(--surface-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.modalClose {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modalClose:hover {
+  background: rgba(201, 163, 90, 0.2);
+  color: var(--ivory);
+  border-color: var(--gold);
+}
+
+.wpToc {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px;
+  background: var(--surface-raised);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+}
+
+.wpTocBtn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wpTocBtn:hover, .wpTocActive {
+  background: rgba(201, 163, 90, 0.15);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.wpSectionCard {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wpSectionTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ivory);
+}
+
+.wpSectionBody {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.wpHighlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.wpHighlightItem {
+  background: rgba(201, 163, 90, 0.06);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 12px;
+}
+
+.wpHighlightLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  display: block;
+}
+
+.wpHighlightVal {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--gold-light);
+  font-weight: 600;
+  margin-top: 2px;
+  display: block;
 }
 

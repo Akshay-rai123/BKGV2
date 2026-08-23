@@ -7,11 +7,11 @@ import SpotlightCard from '@/lib/motion/SpotlightCard';
 import ScrollReveal from '@/lib/motion/ScrollReveal';
 
 const ALLOCATIONS = [
-  { id: 'public', label: 'Public Sale', pct: 40, tokens: '40,000,000', color: '#C9A35A', vesting: 'No lock-up, immediate circulation' },
-  { id: 'reserve', label: 'Reserve Fund', pct: 20, tokens: '20,000,000', color: '#DFBE7D', vesting: '24-month locked treasury backing' },
-  { id: 'team', label: 'Team & Advisors', pct: 15, tokens: '15,000,000', color: '#8C6E33', vesting: '36-month linear vesting, 12-month cliff' },
-  { id: 'ecosystem', label: 'Ecosystem Growth', pct: 15, tokens: '15,000,000', color: '#6A5B40', vesting: '18-month gradual development release' },
-  { id: 'partners', label: 'Strategic Partners', pct: 10, tokens: '10,000,000', color: '#E5D1AA', vesting: '12-month lock, 12-month linear vesting' },
+  { id: 'presale', label: 'Pre-Sale & Institutional Allocation', pct: 35, tokens: '1,400,000,000', color: '#C9A35A', vesting: 'Multi-tier presale with 10–20% TGE unlock & linear vesting' },
+  { id: 'reserve', label: 'Gold Bullion Reserve Vaulting', pct: 25, tokens: '1,000,000,000', color: '#DFBE7D', vesting: 'Secured under Taurus FINMA (Geneva) and Gambit SC Malaysia' },
+  { id: 'mudarabah', label: 'Mudarabah Liquidity & Yield Pool', pct: 15, tokens: '600,000,000', color: '#10B981', vesting: '1–25% operational profit-sharing yield to token holders' },
+  { id: 'concessions', label: 'Multi-Mine Concessions Pipeline', pct: 15, tokens: '600,000,000', color: '#8C6E33', vesting: 'Gradual expansion across Nevada, Madagascar, and Romania' },
+  { id: 'team', label: 'Core Team & Governance', pct: 10, tokens: '400,000,000', color: '#E5D1AA', vesting: '36-month linear vesting with 12-month initial cliff' },
 ];
 
 export default function TokenomicsSnapshot() {
@@ -31,13 +31,13 @@ export default function TokenomicsSnapshot() {
       <div className="container">
         <ScrollReveal>
           <div className={styles.headerBlock}>
-            <p className={styles.sectionLabel}>// 02 · ON-CHAIN TOKENOMICS & NSR</p>
+            <p className={styles.sectionLabel}>// 02 · ON-CHAIN TOKENOMICS & MUDARABAH</p>
             <h2 id="tokenomics-heading">
-              Transparent <span className="text-gold">Token Distribution</span>
+              BKG <span className="text-gold">Token Distribution</span>
             </h2>
             <p className={styles.lead}>
-              BKG is directly backed by physical bullion from PSV Nevada and global 3Zero operations.
-              Fixed 100M total supply with quarterly automated buyback-and-burn mechanics powered by on-chain NSR royalties.
+              BKG is an institutional sovereign gold token carrying a fixed entitlement of <strong>0.0197g pure gold per token</strong>.
+              Fixed 4.0B total supply with 1–25% Mudarabah profit-sharing yield, MRHB Shariah certification, and dual-custody vaulting.
             </p>
           </div>
         </ScrollReveal>

@@ -92,9 +92,12 @@ export default function TermsPage() {
                 </section>
 
                 <section className={styles.section}>
-                  <h2>6. Governing Law & Corporate Jurisdiction</h2>
+                  <h2>6. Governing Law & Corporate Entity</h2>
                   <p>
                     These Terms shall be governed by and construed in accordance with the substantive laws of Singapore and the State of Delaware (USA) regarding US concession operations and commercial agreements.
+                  </p>
+                  <p>
+                    The Platform is operated by <strong>BOBER KHAN WEALTH HOLDINGS PTE. LTD.</strong> (UEN: <code>202430326M</code>), an Exempt Private Company incorporated under the Accounting and Corporate Regulatory Authority (ACRA) of Singapore, having its registered office at <strong>Thong Chai Building, 50 Chin Swee Road #09-004, Singapore 169874</strong>.
                   </p>
                 </section>
               </div>

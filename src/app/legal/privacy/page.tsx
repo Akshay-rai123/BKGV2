@@ -50,8 +50,8 @@ export default function PrivacyPage() {
                 <section className={styles.section}>
                   <h2>1. Commitment to User Privacy</h2>
                   <p>
-                    Bober Khan Wealth Holdings Pte. Ltd. and BKW Tech Pte Ltd respect the privacy of our visitors, institutional partners, and token holders.
-                    We adhere to international data minimization standards and GDPR principles.
+                    <strong>BOBER KHAN WEALTH HOLDINGS PTE. LTD.</strong> (UEN: <code>202430326M</code>, Registered Office: Thong Chai Building, 50 Chin Swee Road #09-004, Singapore 169874) and BKW Tech Pte Ltd respect the privacy of our visitors, institutional partners, and token holders.
+                    We adhere to Singapore Personal Data Protection Act (PDPA), international data minimization standards, and GDPR principles.
                   </p>
                 </section>
 

@@ -5,10 +5,12 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import brandLogo from '@/assets/bkg-logo.png';
+import ThemeToggle from '@/components/atoms/ThemeToggle/ThemeToggle';
 import styles from './Nav.module.css';
 
 const NAV_LINKS = [
-  { href: '/gold-assets', label: 'Gold Reserves' },
+  { href: '/presale', label: 'Pre-Sale', live: true },
+  { href: '/gold-assets', label: 'Concessions' },
   { href: '/tokenomics', label: 'Tokenomics' },
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/team', label: 'Leadership' },
@@ -75,8 +77,9 @@ export default function Nav() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${link.live ? styles.liveLink : ''}`}
                       >
+                        {link.live && <span className={styles.liveDot} aria-hidden="true" />}
                         {link.label}
                         {isActive && <span className={styles.activePill} aria-hidden="true" />}
                       </Link>
@@ -88,11 +91,12 @@ export default function Nav() {
 
             {/* Action CTAs */}
             <div className={styles.actions}>
+              <ThemeToggle />
+              <Link href="/presale" className={`btn btn-primary btn-sm ${styles.presaleBtn}`}>
+                Pre-Sale Live
+              </Link>
               <Link href="/dashboard" className={`btn btn-ghost btn-sm ${styles.desktopOnlyBtn}`}>
                 Dashboard
-              </Link>
-              <Link href="/dashboard" className="btn btn-primary btn-sm">
-                Connect Wallet
               </Link>
 
               {/* Mobile Hamburger Button */}
@@ -120,19 +124,22 @@ export default function Nav() {
         <div className={styles.mobileContent}>
           <div className={styles.mobileHeader}>
             <Image
-              src="/bkg-logo.png"
-              alt="BKG Halal Green Gold"
+              src={brandLogo}
+              alt="BKG Sovereign Gold"
               width={112}
               height={35}
               className={styles.logoImg}
             />
-            <button
-              className={styles.mobileClose}
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
-            >
-              ✕
-            </button>
+            <div className={styles.mobileHeaderRight}>
+              <ThemeToggle />
+              <button
+                className={styles.mobileClose}
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                ✕
+              </button>
+            </div>
           </div>
 
           <ul className={styles.mobileList} role="list">

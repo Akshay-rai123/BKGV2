@@ -25,7 +25,7 @@
 }
 
 .filterBtn {
-  background: rgba(10, 10, 10, 0.7);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -54,10 +54,10 @@
 
 .certCard {
   padding: 26px 22px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 163, 90, 0.08);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -106,7 +106,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: rgba(10, 10, 10, 0.8);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   padding: 12px 14px;
@@ -144,7 +144,7 @@
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(10, 10, 10, 0.9);
+  background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
@@ -155,11 +155,11 @@
 .modalContent {
   width: 100%;
   max-width: 540px;
-  background: rgba(13, 16, 21, 0.98);
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   padding: 30px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
 }
 
 .modalHeader {
@@ -196,7 +196,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: rgba(10, 10, 10, 0.8);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   padding: 16px;

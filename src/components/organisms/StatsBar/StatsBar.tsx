@@ -3,14 +3,15 @@
 import styles from './StatsBar.module.css';
 
 const STATS = [
+  { value: '0.0197g', label: 'Gold Entitlement Per BKG Token', badge: '100% Backed' },
+  { value: '4.0 Billion', label: 'BKG Fixed Total Supply Cap', badge: 'Non-Dilutive' },
+  { value: 'MRHB Certified', label: 'Shariah Compliant Mudarabah Architecture', badge: 'Halal Gold' },
+  { value: 'Dual-Regulated', label: 'Taurus (FINMA, CH) + Gambit (SC Malaysia)', badge: 'Audited Vaults' },
+  { value: '1–25%', label: 'Mudarabah Operational Profit Sharing', badge: 'Gold Yield' },
   { value: '0 Litres', label: 'Water Consumption (EDMSU Dry Process)', badge: 'Zero Water' },
   { value: '0 Tonnes', label: 'Cyanide Used (PCE Electrochemistry)', badge: 'Zero Cyanide' },
-  { value: '77 MPa', label: 'Sulbet Concrete (Exceeds C55 Standard)', badge: 'Zero Waste' },
-  { value: '99.99%', label: 'Gold Purity (ASTM B562 Grade 1)', badge: 'High Purity' },
-  { value: '88–94%', label: 'Refractory Ore Gold Recovery', badge: 'vs 45–65% Cyanide' },
-  { value: '$600.1M', label: 'Year 2 GAAP Projected Revenue', badge: 'GAAP Model v3.0d' },
-  { value: '128.5%', label: '24-Mo Cumulative Investor Yield', badge: '40% Semi-Annual' },
-  { value: '$523.95B', label: 'Newcastle Gross In-Situ Resource', badge: 'August 2026 Spot' },
+  { value: '77 MPa', label: 'Sulbet Polymer Concrete (Exceeds C55)', badge: 'Zero Waste' },
+  { value: '$523.95B', label: 'PSV Nevada Concession Asset Base', badge: 'Anchor Mine' },
 ];
 
 export default function StatsBar() {

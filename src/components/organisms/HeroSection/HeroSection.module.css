@@ -70,9 +70,13 @@
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.035em;
-  color: var(--ivory);
+  color: #FFFFFF;
   max-width: 680px;
   animation: heroEntranceFadeUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+:global([data-theme="light"]) .headline {
+  color: #FFFFFF;
 }
 
 .headline em {
@@ -137,7 +141,7 @@
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.6vw, 18px);
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
@@ -145,7 +149,7 @@
   padding: 10px 16px;
   width: fit-content;
   margin-top: 0.5rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-card);
   animation: heroEntranceFadeUp 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both, heroGlowIntro 1.6s ease-out 0.85s both;
 }
 
@@ -174,7 +178,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 500;
-  color: #34D399;
+  color: var(--success);
 }
 
 .priceRatio {
@@ -220,7 +224,7 @@
 
 .hudCard {
   padding: 18px 20px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);

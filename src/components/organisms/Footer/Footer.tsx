@@ -146,11 +146,36 @@ export default function Footer() {
           ))}
         </div>
 
+        {/* Corporate Identity & Registered Office Strip */}
+        <div className={styles.corporateBar}>
+          <div className={styles.corpItem}>
+            <span className={styles.corpLabel}>REGISTERED ENTITY</span>
+            <span className={styles.corpValue}>BOBER KHAN WEALTH HOLDINGS PTE. LTD.</span>
+          </div>
+          <div className={styles.corpDivider} aria-hidden="true" />
+          <div className={styles.corpItem}>
+            <span className={styles.corpLabel}>UEN (SINGAPORE)</span>
+            <span className={styles.corpValueMono}>202430326M · ACRA Reg.</span>
+          </div>
+          <div className={styles.corpDivider} aria-hidden="true" />
+          <div className={styles.corpItem}>
+            <span className={styles.corpLabel}>REGISTERED OFFICE</span>
+            <span className={styles.corpValue}>Thong Chai Building, 50 Chin Swee Road #09-004, Singapore 169874</span>
+          </div>
+          <div className={styles.corpDivider} aria-hidden="true" />
+          <div className={styles.corpItem}>
+            <span className={styles.corpLabel}>STATUS</span>
+            <span className={styles.corpStatus}>
+              <span className={styles.statusDot} /> Live Exempt Private Co.
+            </span>
+          </div>
+        </div>
+
         {/* Bottom Legal & Compliance Strip */}
         <div className={styles.bottomBar}>
           <div className={styles.bottomLeft}>
             <span className={styles.copy}>
-              © {new Date().getFullYear()} Bober Khan Wealth Holdings Pte. Ltd. & BKW Tech Pte Ltd. All rights reserved.
+              © {new Date().getFullYear()} Bober Khan Wealth Holdings Pte. Ltd. (UEN: 202430326M) & BKW Tech Pte Ltd. All rights reserved.
             </span>
             <div className={styles.badgeLiveWrap}>
               <span className="badge badge-live">3Zero Protocol Online</span>
@@ -158,7 +183,7 @@ export default function Footer() {
           </div>
 
           <p className={styles.disclaimer}>
-            BKG tokens represent a verifiable fractional claim on physical gold bullion produced via the 3Zero EcoMining™ Total Integrated Recovery System (TIRS). Operating rights licensed to PSV Nevada Mining Corp. Digital asset investments carry inherent commodity risks.
+            BKG tokens represent a verifiable fractional claim on physical gold bullion produced via the 3Zero EcoMining™ Total Integrated Recovery System (TIRS). Operating rights licensed to PSV Nevada Mining Corp. BOBER KHAN WEALTH HOLDINGS PTE. LTD. is an Exempt Private Company incorporated in Singapore under the Accounting and Corporate Regulatory Authority (ACRA). Digital asset investments carry inherent commodity risks.
           </p>
         </div>
       </div>

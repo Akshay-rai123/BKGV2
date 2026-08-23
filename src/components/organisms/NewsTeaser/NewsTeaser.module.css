@@ -25,7 +25,7 @@
 
 .card {
   padding: 24px 22px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);

@@ -11,16 +11,26 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 const ARTICLES = [
   {
     id: 1,
-    tag: 'Patent & IP',
+    tag: 'Institutional',
     date: 'August 2026',
-    headline: 'US Utility Patent Application Filed for 3Zero EcoMining™ System',
-    excerpt: 'Comprehensive 16-claim patent filed with the USPTO covering the integrated closed-loop system combining EDMSU dry separation, PCE electrochemical refining, Sulbet polymer concrete, and blockchain Digital Twin.',
-    readTime: '3 min read',
+    headline: 'BKG Releases Institutional Whitepaper v2.1 — Sovereign Gold Standard',
+    excerpt: 'Official 18-page master whitepaper outlines weight-denominated gold token architecture (0.0197g / BKG), 4.0B supply cap, dual-custody under FINMA & SC Malaysia, and USPTO/IPOS patent filings.',
+    readTime: '4 min read',
     featured: true,
-    fullContent: 'SINGAPORE & NEVADA — Bober Khan Wealth Holdings Pte. Ltd. and BKW Tech Pte Ltd have officially filed a US Utility Patent Application covering the 3Zero EcoMining™ technology platform. The patent encompasses 16 novel claims spanning system architecture and process methodology, specifically anchoring dry magnetic pre-concentration (EDMSU), non-cyanide potential-controlled electrolysis (PCE), molecular tailings lock concrete (Sulbet), and a permissioned blockchain Digital Twin for on-chain Net Smelter Return (NSR) calculations.',
+    fullContent: 'SINGAPORE — Bober Khan Wealth Holdings Pte. Ltd. (UEN 202430326M) has officially published BKG Institutional Whitepaper v2.1: "Solving Financial Liquidity Problems Interest-Free, Locally — A Patent-Grade RWA Infrastructure for Tokenized Mining Finance". The whitepaper establishes the foundational architecture for the 4.0B BKG fixed supply, 0.0197g pure gold entitlement per token, verified Ethereum smart contract (0x3F8aD19a27c09E973bA613E994B69Ac3f08B9B1E), MRHB Shariah Governance Board certification, and dual-custody framework with Taurus Group (FINMA, Switzerland) and Gambit Custody (SC Malaysia).',
   },
   {
     id: 2,
+    tag: 'Patent & IP',
+    date: 'August 2026',
+    headline: 'USPTO & IPOS Utility Patent Applications Filed (20 Novel Claims)',
+    excerpt: 'Comprehensive 20-claim patent filing protects 3Zero EcoMining™ closed-loop systems, non-cyanide PCE refining, Sulbet 77 MPa concrete, and on-chain Mudarabah margin call automation.',
+    readTime: '3 min read',
+    featured: false,
+    fullContent: 'SINGAPORE & NEVADA — Bober Khan Wealth Holdings and BKW Tech have finalized concurrent patent filings across the United States Patent and Trademark Office (USPTO) and the Intellectual Property Office of Singapore (IPOS). The application details 20 specific claims covering physical extraction telemetry, real-time aggregate coverage ratio calculation, and Shariah-compliant digital Sukuk participation protocols.',
+  },
+  {
+    id: 3,
     tag: 'Mining Operations',
     date: 'August 2026',
     headline: 'PSV Nevada Scales to 2,600 TPD Full Design Capacity Across Dual-Mine Sites',
@@ -30,7 +40,7 @@ const ARTICLES = [
     fullContent: 'CARSON CITY, NEVADA — PSV Nevada Mining Corp. has released its Pro Forma GAAP Operational Scaling Model v3.0d. Operations commence with the surface-accessible Vander Mine (9.0 g/t Au, 6.0 oz/t Ag) providing immediate cash flow by Month 3, followed by the underground Lincoln 1 Mine (5.0 g/t Au, 7.0 oz/t Ag) scaling combined throughput from 100 TPD to 2,600 TPD by Year 2.',
   },
   {
-    id: 3,
+    id: 4,
     tag: 'Financial Modeling',
     date: 'August 17, 2026',
     headline: 'Newcastle Claim In-Situ Metal Resource Revalued at $523.95 Billion',
@@ -40,7 +50,7 @@ const ARTICLES = [
     fullContent: 'SINGAPORE — An updated resource valuation memorandum prepared for Bober Khan Wealth Holdings Pte. Ltd. benchmarks the Inferred Metal Resources at the Newcastle Claim at $523.95 Billion in gross in-situ value. The asset base includes $33.28 Billion in precious metals (Gold & Silver) and $490.67 Billion in Platinum Group Metals, led by 31.32M oz of recoverable Iridium.',
   },
   {
-    id: 4,
+    id: 5,
     tag: 'Corporate & JV',
     date: 'April 12, 2025',
     headline: 'Category A Exclusive US Licence Executed with BKW Tech Pte Ltd',
@@ -50,7 +60,7 @@ const ARTICLES = [
     fullContent: 'SINGAPORE — BKW Tech Pte Ltd, the technology division of Bober Khan Wealth Holdings, has finalized a Category A Exclusive Licensing Agreement for the United States with PSV Nevada Mining Corp. BKW Tech holds 30,000,000 equity shares (25%) in PSV Nevada as consideration for the exclusive technology contribution.',
   },
   {
-    id: 5,
+    id: 6,
     tag: 'Patent & IP',
     date: 'July 2026',
     headline: 'WAT Testing Institute Certifies Sulbet Polymer Concrete at 77 MPa',
@@ -60,7 +70,7 @@ const ARTICLES = [
     fullContent: 'WARSAW, POLAND — The WAT Testing Institute has published comprehensive stress analysis certifying that Sulbet polymer concrete achieves 77 MPa compressive strength, substantially exceeding standard C55 bridge-grade concrete requirements, with complete curing achieved within 1 to 2 hours with zero water intake.',
   },
   {
-    id: 6,
+    id: 7,
     tag: 'Financial Modeling',
     date: 'August 2026',
     headline: 'Board Adopts 40% After-Tax Semi-Annual Cash Dividend Policy',
@@ -69,9 +79,19 @@ const ARTICLES = [
     featured: false,
     fullContent: 'NEVADA, USA — The Board of Directors of PSV Nevada Mining Corp. has adopted a binding semi-annual dividend mandate distributing 40% of cumulative after-tax earnings to shareholders. Cumulative distributions to Series 1 & 2 investors are projected to reach $10.3M across 24 operating months.',
   },
+  {
+    id: 8,
+    tag: 'Geological & MRE',
+    date: 'Technical Archive',
+    headline: 'NI 43-101 Technical Report Audits 1.97M oz Au & 213M oz Ag at Caneca Concession',
+    excerpt: 'Independent Qualified Person study by Mexplore Minerals validates massive epigenetic gold-silver system and MVT lead-zinc deposit in Tamaulipas, Mexico.',
+    readTime: '4 min read',
+    featured: false,
+    fullContent: 'VICTORIA, MEXICO — Mexplore Minerals and Senior Geologist Fernando Jiménez G. (QP) completed the comprehensive NI 43-101 Technical Report (MRE V3-r2) for the 60-hectare Caneca Concession (Title #221621, valid to 2054). The report incorporates 1,556.2m diamond core drilling (holes CN-01 to CN-09), TEM geophysics, and LMG LAB fire assay/XRF analytics, defining 259,389 oz Au Measured, 514,277 oz Au Indicated, and 1,197,849 oz Au Inferred resources (~1.97M oz Au total) alongside 213M oz Ag, 94.8k MT Zn, and high-value Indium/Strontium mineralized dispersion halos.',
+  },
 ];
 
-const CATEGORIES = ['All', 'Patent & IP', 'Mining Operations', 'Financial Modeling', 'Corporate & JV'];
+const CATEGORIES = ['All', 'Patent & IP', 'Mining Operations', 'Financial Modeling', 'Corporate & JV', 'Geological & MRE'];
 
 export default function NewsPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');

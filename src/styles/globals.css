@@ -6,64 +6,66 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* ── 1. Foundations & Luxury Color Tokens ─────────────────── */
-:root {
+/* ── 1. Foundations & Luxury Color Tokens ─────────────────── */
+:root,
+[data-theme="dark"] {
   /* Core Luxury Dark Palette */
-  --bg:               #0A0A0A;
-  --bg-secondary:     #0D1015;
-  --surface:          #0D1015;
-  --surface-raised:   #14181F;
-  --surface-card:     linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  --bg:                 #0A0A0A;
+  --bg-secondary:       #0D1015;
+  --surface:            #0D1015;
+  --surface-raised:     #14181F;
+  --surface-card:       linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   --surface-card-subtle: linear-gradient(145deg, rgba(31, 30, 24, 0.65), rgba(11, 14, 18, 0.7));
-  --surface-gold:     #1A1610;
+  --surface-gold:       #1A1610;
 
   /* Typography Colors */
-  --ivory:            #F4EFE5;
-  --text-heading:     #F4EFE5;
-  --text:             #8A8B91;
-  --text-muted:       #8A8B91;
-  --text-faint:       #686A70;
-  --muted:            #686A70;
+  --ivory:              #F4EFE5;
+  --text-heading:       #F4EFE5;
+  --text:               #8A8B91;
+  --text-muted:         #8A8B91;
+  --text-faint:         #686A70;
+  --muted:              #686A70;
 
   /* Muted Champagne Gold Hierarchy */
-  --gold:             #C9A35A;
-  --gold-light:       #DFBE7D;
-  --gold-pale:        #F0DFC0;
-  --gold-deep:        #8C6E33;
+  --gold:               #C9A35A;
+  --gold-light:         #DFBE7D;
+  --gold-pale:          #F0DFC0;
+  --gold-deep:          #8C6E33;
 
   /* Lines & Subtle Borders */
-  --border:           #202329;
-  --border-subtle:    rgba(255, 255, 255, 0.07);
-  --line:             rgba(255, 255, 255, 0.07);
-  --line-strong:      rgba(201, 163, 90, 0.35);
-  --line-subtle:      rgba(255, 255, 255, 0.04);
+  --border:             #202329;
+  --border-subtle:      rgba(255, 255, 255, 0.07);
+  --line:               rgba(255, 255, 255, 0.07);
+  --line-strong:        rgba(201, 163, 90, 0.35);
+  --line-subtle:        rgba(255, 255, 255, 0.04);
 
   /* Status Colors */
-  --success:          #34D399;
-  --success-glow:     rgba(52, 211, 153, 0.2);
-  --error:            #EF4444;
-  --black:            #000000;
+  --success:            #34D399;
+  --success-glow:       rgba(52, 211, 153, 0.2);
+  --error:              #EF4444;
+  --black:              #000000;
 
   /* Backward Compatibility Aliases */
-  --c-bg-primary:     var(--bg);
-  --c-bg-surface:     var(--surface);
-  --c-bg-elevated:    var(--surface-raised);
-  --c-bg-card:        var(--surface-card);
-  --c-text-primary:   var(--ivory);
-  --c-text-secondary: var(--text-muted);
-  --c-text-muted:     var(--text-faint);
-  --c-gold-primary:   var(--gold);
-  --c-gold-light:     var(--gold-light);
-  --c-gold-pale:      var(--gold-pale);
-  --c-gold-deep:      var(--gold-deep);
-  --c-border-subtle:  var(--line);
-  --c-success:        var(--success);
+  --c-bg-primary:       var(--bg);
+  --c-bg-surface:       var(--surface);
+  --c-bg-elevated:      var(--surface-raised);
+  --c-bg-card:          var(--surface-card);
+  --c-text-primary:     var(--ivory);
+  --c-text-secondary:   var(--text-muted);
+  --c-text-muted:       var(--text-faint);
+  --c-gold-primary:     var(--gold);
+  --c-gold-light:       var(--gold-light);
+  --c-gold-pale:        var(--gold-pale);
+  --c-gold-deep:        var(--gold-deep);
+  --c-border-subtle:    var(--line);
+  --c-success:          var(--success);
 
   /* Typography Families */
-  --font-sans:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif:       'Cormorant Garamond', Georgia, serif;
-  --font-mono:        'IBM Plex Mono', monospace;
-  --font-display:     var(--font-serif);
-  --font-body:        var(--font-sans);
+  --font-sans:          'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif:         'Cormorant Garamond', Georgia, serif;
+  --font-mono:          'IBM Plex Mono', monospace;
+  --font-display:       var(--font-serif);
+  --font-body:          var(--font-sans);
 
   /* Spacing Scale */
   --space-2:   8px;
@@ -79,14 +81,14 @@
   --space-30:  120px;
   --space-40:  160px;
 
-  /* Global Layout System — Wide format with generous side margins */
-  --page-max:        1800px;
-  --page-gutter:     clamp(32px, 4vw, 80px);
-  --max-width:       var(--page-max);
-  --nav-height:      60px;
-  --section-padding: clamp(80px, 8vw, 130px);
+  /* Global Layout System */
+  --page-max:          1800px;
+  --page-gutter:       clamp(32px, 4vw, 80px);
+  --max-width:         var(--page-max);
+  --nav-height:        60px;
+  --section-padding:   clamp(80px, 8vw, 130px);
 
-  /* Refined Understated Border Radii */
+  /* Border Radii */
   --radius-xs:   4px;
   --radius-sm:   6px;
   --radius-md:   8px;
@@ -98,6 +100,49 @@
   --shadow-card:       0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 163, 90, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.035);
   --shadow-card-hover: 0 20px 56px rgba(0, 0, 0, 0.7), 0 0 36px rgba(201, 163, 90, 0.15), inset 0 1px 0 rgba(223, 190, 125, 0.25);
   --shadow-btn-gold:   0 2px 14px rgba(201, 163, 90, 0.25);
+}
+
+/* ── Light Luxury Palette (Editorial Alabaster & Burnished Gold) ── */
+[data-theme="light"] {
+  /* Warm Alabaster Surfaces */
+  --bg:                 #F7F5EE;
+  --bg-secondary:       #EFECE1;
+  --surface:            #FFFFFF;
+  --surface-raised:     #F3EFE6;
+  --surface-card:       linear-gradient(145deg, #FFFFFF 0%, #FAF8F2 100%);
+  --surface-card-subtle: linear-gradient(145deg, #FFFFFF 0%, #F5F1E6 100%);
+  --surface-gold:       #FAF3E3;
+
+  /* Typography Colors (High Contrast Luxury Graphite) */
+  --ivory:              #121316;
+  --text-heading:       #121316;
+  --text:               #42454F;
+  --text-muted:         #5E6270;
+  --text-faint:         #7C808E;
+  --muted:              #6F7380;
+
+  /* Rich Burnished Gold Hierarchy */
+  --gold:               #A67824;
+  --gold-light:         #BD8D36;
+  --gold-pale:          #EADBBF;
+  --gold-deep:          #7E5B1A;
+
+  /* Clean Borders & Dividers */
+  --border:             #DCD5C6;
+  --border-subtle:      rgba(0, 0, 0, 0.08);
+  --line:               rgba(0, 0, 0, 0.09);
+  --line-strong:        rgba(166, 120, 36, 0.4);
+  --line-subtle:        rgba(0, 0, 0, 0.05);
+
+  /* Status Colors */
+  --success:            #059669;
+  --success-glow:       rgba(5, 150, 105, 0.15);
+  --error:              #DC2626;
+
+  /* Shadows */
+  --shadow-card:       0 8px 30px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-card-hover: 0 14px 38px rgba(166, 120, 36, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-btn-gold:   0 2px 14px rgba(166, 120, 36, 0.28);
 }
 
 /* ── Reset & Baseline ──────────────────────────────────────── */
@@ -116,13 +161,6 @@ body {
   padding: 0;
   overflow-x: hidden;
   background-color: var(--bg);
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(25, 29, 36, 0.55) 0%,
-      rgba(10, 10, 10, 0) 60%
-    ),
-    #0A0A0A;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -130,6 +168,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ── Global Centered Container System ──────────────────────── */
@@ -275,16 +314,22 @@ a:hover {
   color: var(--gold-light);
 }
 
+[data-theme="light"] .badge-gold {
+  background: rgba(184, 137, 54, 0.12);
+  border: 1px solid var(--line-strong);
+  color: var(--gold-deep);
+}
+
 .badge-success, .badge-live {
   background: rgba(52, 211, 153, 0.12);
   border: 1px solid rgba(52, 211, 153, 0.25);
-  color: #34D399;
+  color: var(--success);
 }
 
 /* ── 3. Cards & Panels ─────────────────────────────────────── */
 .card, .spotlight-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
@@ -293,7 +338,8 @@ a:hover {
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.3s ease,
-              box-shadow 0.3s ease;
+              box-shadow 0.3s ease,
+              background 0.3s ease;
 }
 
 .card:hover, .spotlight-card:hover {
@@ -372,6 +418,11 @@ a:hover {
   box-shadow: var(--shadow-btn-gold);
 }
 
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .button-primary {
+  color: #FFFFFF;
+}
+
 .btn-primary:hover, .button-primary:hover {
   background: var(--gold-light);
   border-color: var(--gold-light);
@@ -380,18 +431,24 @@ a:hover {
   box-shadow: 0 4px 20px rgba(201, 163, 90, 0.35);
 }
 
+[data-theme="light"] .btn-primary:hover,
+[data-theme="light"] .button-primary:hover {
+  color: #FFFFFF;
+}
+
 /* Outline / Ghost Button */
 .btn-outline, .btn-ghost {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid var(--line);
   color: var(--ivory);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .btn-outline:hover, .btn-ghost:hover {
   color: var(--gold);
   border-color: var(--gold);
-  background: rgba(201, 163, 90, 0.05);
+  background: rgba(201, 163, 90, 0.08);
   transform: translateY(-1px);
 }
 

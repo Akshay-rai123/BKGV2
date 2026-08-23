@@ -83,7 +83,7 @@
 
 .newsletterInput {
   flex: 1;
-  background: rgba(10, 10, 10, 0.8);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   padding: 8px 14px;
@@ -91,7 +91,7 @@
   color: var(--ivory);
   outline: none;
   font-family: var(--font-sans);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background 0.3s ease;
 }
 
 .newsletterInput:focus {
@@ -101,7 +101,7 @@
 .newsletterSuccess {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: #34D399;
+  color: var(--success);
 }
 
 /* ── Socials ── */
@@ -116,7 +116,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-raised);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -131,7 +131,7 @@
 .socialBtn:hover {
   background: rgba(201, 163, 90, 0.12);
   border-color: var(--line-strong);
-  color: var(--gold-light);
+  color: var(--gold);
 }
 
 /* ── Links ── */
@@ -167,6 +167,78 @@
 
 .link:hover {
   color: var(--ivory);
+}
+
+/* ── Corporate Identity & Registered Office Strip ── */
+.corporateBar {
+  display: grid;
+  grid-template-columns: auto 1px auto 1px 1fr 1px auto;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 14px 20px;
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+.corpItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.corpLabel {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.corpValue {
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.corpValueMono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.corpStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+.corpDivider {
+  width: 1px;
+  height: 28px;
+  background: var(--line);
 }
 
 /* ── Bottom Bar ── */
@@ -208,12 +280,27 @@
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
   }
+  .corporateBar {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .corpDivider {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+  .corporateBar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+  .corpValue {
+    white-space: normal;
   }
   .newsletterForm {
     flex-direction: column;

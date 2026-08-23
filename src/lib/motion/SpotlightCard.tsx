@@ -34,7 +34,16 @@ export default function SpotlightCard({
     });
   }, []);
 
-  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (cardRef.current) {
+      const rect = cardRef.current.getBoundingClientRect();
+      setCoords({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      });
+    }
+    setIsHovered(true);
+  };
   const handleMouseLeave = () => setIsHovered(false);
 
   return (

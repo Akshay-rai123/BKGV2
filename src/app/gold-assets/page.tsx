@@ -8,51 +8,91 @@ import styles from './page.module.css';
 import SpotlightCard from '@/lib/motion/SpotlightCard';
 import ScrollReveal from '@/lib/motion/ScrollReveal';
 
-const MINES = [
+const CONCESSIONS = [
   {
     id: 1,
-    name: 'Vander Mine · The Cash Bridge',
-    region: 'Nevada, USA (Surface-Accessible)',
-    reserves: '46,750 t (Y1) · 165,000 t (Y2)',
-    grade: '9.0 g/t Au · 6.0 oz/t Ag',
-    status: 'High-Grade Commercial Bridge',
+    code: 'CONCESSION-01',
+    name: 'PSV Nevada Concession · Anchor Asset',
+    region: 'Nevada, USA (Vander & Lincoln 1 Mines)',
+    tier: 'Tier-1 Active Anchor',
+    reserves: '10,000,000 Feed Tons ($523.95B Gross In-Situ)',
+    grade: '9.0 g/t Au (Vander) · 5.0 g/t Au (Lincoln 1)',
+    status: 'Operational Scaling (100 → 2,600 TPD)',
     lastAudit: 'August 2026 Model v3.0d',
     auditor: 'US GAAP v3.0d / PSV Nevada',
-    coords: 'Mine-Gate Value >$1,100 / t',
-    annualYield: '100 → 600 TPD Scaling',
-    pctOfTotal: 24.0,
-    costPerTonne: '$280 / tonne blended',
-    description: 'High-grade surface-accessible deposit that self-funds enterprise development by generating immediate, robust operational cash flow starting in Month 3 of operations.',
+    tech: 'EDMSU + PCE + Sulbet (Full TIRS Stack)',
+    contribution: 'Primary Initial Bullion Supply (100% Backing Anchor)',
+    pctOfTotal: 50.0,
+    costPerTonne: '$245–$280 / tonne blended',
+    description: 'Anchor Tier-1 operating concession scaling to 2,600 TPD combined design capacity across Vander surface ore and Lincoln 1 underground ore, generating $295.4M Year 2 EBITDA.',
   },
   {
     id: 2,
-    name: 'Lincoln 1 Mine · The Growth Engine',
-    region: 'Nevada, USA (Underground-Accessible)',
-    reserves: '88,825 t (Y1) · 522,500 t (Y2)',
-    grade: '5.0 g/t Au · 7.0 oz/t Ag',
-    status: 'Primary Volume Scaling Engine',
-    lastAudit: 'August 2026 Model v3.0d',
-    auditor: 'US GAAP v3.0d / PSV Nevada',
-    coords: 'Underground Ore Body',
-    annualYield: '20 → 2,000 TPD Scaling',
-    pctOfTotal: 76.0,
-    costPerTonne: '$245 / tonne blended',
-    description: 'High-volume underground deposit driving hyper-scale to 2,600 TPD combined design capacity, unlocking $295.4M Year 2 EBITDA with superior operating leverage.',
+    code: 'CONCESSION-02',
+    name: 'Caneca Concession · Tamaulipas, Mexico',
+    region: 'Sierra Madre Oriental, Tamaulipas, Mexico (60 Ha · Title #221621)',
+    tier: 'Tier-1 NI 43-101 Certified',
+    reserves: '1,971,515 oz Au · 213,000,512 oz Ag + 94.8k MT Zn/Pb',
+    grade: '0.70–1.00 g/t Au (Disseminated) · 81–150 g/t Ag · 22% Zn',
+    status: 'NI 43-101 MRE Certified · Pre-Feasibility Target',
+    lastAudit: 'NI 43-101 Technical Report V3-r2',
+    auditor: 'Fernando Jiménez G., QP / Mexplore Minerals',
+    tech: 'Dry Magnetic EDMSU + Non-Cyanide PCE Extraction',
+    contribution: '+45,000 oz / yr Sovereign Asset Inflow',
+    pctOfTotal: 22.0,
+    costPerTonne: '$175 / tonne blended',
+    description: '60-hectare epigenetic gold-silver disseminated system and MVT polymetallic deposit (Lola Mine) in the Upper Tamaulipas Formation. Audited by Mexplore Minerals under CIM 2014 standards across 1,556.2m deep diamond drilling with 20,000m expansion drilling planned.',
   },
   {
     id: 3,
-    name: 'Newcastle Claim · $524B Inferred Resource',
-    region: 'Nevada, USA (10,000,000 Feed Tons)',
-    reserves: '$523.95 Billion Gross In-Situ',
-    grade: '0.618 oz/t Au · 7.1 oz/t Ag · PGM Rich',
-    status: 'Inferred Resource Asset Base',
-    lastAudit: 'August 17, 2026 Spot Deck',
-    auditor: 'Kitco / Umicore / JM Bullion Deck',
-    coords: 'Newcastle Mining Concession',
-    annualYield: '6.45M oz Au · 74.1M oz Ag · 31.3M oz Ir',
-    pctOfTotal: 100.0,
-    costPerTonne: 'Multi-Metal PGM & Au Endowment',
-    description: 'Major multi-metal deposit comprising $33.28B in Gold & Silver, and $490.67B in Platinum Group Metals (Iridium $247.4B, Rhodium $147.0B, Platinum $88.2B, Palladium $8.1B).',
+    code: 'CONCESSION-03',
+    name: 'Ambohimahamasina Concession · Madagascar',
+    region: 'Fianarantsoa Province, Madagascar (12,400 Ha)',
+    tier: 'Pipeline Onboarding',
+    reserves: '2,850,000 t High-Grade Alluvial & Hard-Rock',
+    grade: '4.2 g/t Au Average Head Grade',
+    status: 'Feasibility Completed · Permitting Phase',
+    lastAudit: 'Q2 2026 Geological Survey',
+    auditor: 'BKWH International Mining Division',
+    tech: 'Modular Containerised EDMSU (Dry)',
+    contribution: '+28,000 oz / yr Additional Vaulted Bullion',
+    pctOfTotal: 14.0,
+    costPerTonne: '$195 / tonne blended',
+    description: 'High-grade primary and alluvial gold deposit in Madagascar slated for containerised 3Zero dry processing deployment without requiring river or local water consumption.',
+  },
+  {
+    id: 4,
+    code: 'CONCESSION-04',
+    name: 'Apuseni Gold Belt · Romania (European Union)',
+    region: 'Apuseni Mountains, Romania (Historic Polymetallic)',
+    tier: 'Pipeline Exploration',
+    reserves: '4,200,000 t Refractory Polymetallic Tailings & Veins',
+    grade: '3.8 g/t Au · 42.0 g/t Ag',
+    status: 'Technology Licensing Evaluation',
+    lastAudit: 'Q1 2026 Historical Reserve Audit',
+    auditor: 'NANO TECH SP Z O O Engineering',
+    tech: 'PCE Electrochemical Extraction + Sulbet',
+    contribution: '+35,000 oz / yr Non-Cyanide Bullion',
+    pctOfTotal: 8.0,
+    costPerTonne: '$210 / tonne blended',
+    description: 'Historic European polymetallic deposit ideally suited for PCE non-cyanide hydrometallurgy and 100% tailings neutralization into Sulbet 77 MPa polymer concrete.',
+  },
+  {
+    id: 5,
+    code: 'CONCESSION-05',
+    name: 'West African Green Corridor · Ghana / Mali',
+    region: 'Birimian Greenstone Belt, West Africa (18,500 Ha)',
+    tier: 'Strategic Pipeline JV',
+    reserves: '6,500,000 t Primary Orogenic Gold System',
+    grade: '2.9 g/t Au Open-Pit Accessible',
+    status: 'Preliminary JV Structuring',
+    lastAudit: 'BKWH Strategic Desk 2026',
+    auditor: 'Joint Venture Technical Board',
+    tech: 'Dry Magnetic EDMSU + Solar Powered PCE',
+    contribution: '+50,000 oz / yr Sovereign Asset Inflow',
+    pctOfTotal: 6.0,
+    costPerTonne: '$180 / tonne blended',
+    description: 'Strategic expansion corridor across prolific West African greenstone belts, utilizing solar-powered PCE container units to eliminate hazardous cyanide in artisanal & commercial belts.',
   },
 ];
 
@@ -63,6 +103,15 @@ const NEWCASTLE_METALS = [
   { metal: 'Rhodium (Rh)', recoveryOz: '16,704,000 oz', price: '$8,800 / oz', grossValue: '$147.00 Billion', change: '-25.4%' },
   { metal: 'Platinum (Pt)', recoveryOz: '50,112,000 oz', price: '$1,760 / oz', grossValue: '$88.20 Billion', change: '+76.0%' },
   { metal: 'Palladium (Pd)', recoveryOz: '6,055,200 oz', price: '$1,330 / oz', grossValue: '$8.05 Billion', change: '-50.7%' },
+];
+
+const CANECA_METALS = [
+  { metal: 'Gold (Au) — Total MRE', recoveryOz: '1,971,515 oz (259k Measured / 514k Indicated / 1.20M Inferred)', price: '0.70–1.00 g/t Avg', grossValue: '$8.67 Billion', change: 'NI 43-101 MRE' },
+  { metal: 'Silver (Ag) — Total MRE', recoveryOz: '213,000,512 oz (34.2M Measured / 41.2M Indicated / 137.6M Inferred)', price: '81.00–150 g/t Avg', grossValue: '$14.06 Billion', change: 'NI 43-101 MRE' },
+  { metal: 'Zinc (Zn) — Lola MVT', recoveryOz: '94,833 MT (43.1k M / 51.7k Ind)', price: '16.0–22.0% Zn Grade', grossValue: '$284.5 Million', change: 'High Grade MVT' },
+  { metal: 'Lead (Pb) — Lola MVT', recoveryOz: '21,531 MT (9.8k M / 11.6k Ind)', price: '4.0–5.0% Pb Grade', grossValue: '$45.2 Million', change: 'Mesothermal' },
+  { metal: 'Indium (In₂O₃)', recoveryOz: 'Strategic By-Product (Core Halos)', price: 'Up to 2.29% In₂O₃ Assays', grossValue: 'Critical Mineral', change: 'Tech / REE Potential' },
+  { metal: 'Concession Concession Claim', recoveryOz: '60 Hectares (Title #221621)', price: '20,000m Stage 1 & 2 Diamond Drill Plan', grossValue: 'Pre-Feasibility Target', change: 'Valid to 2054' },
 ];
 
 const COMPARISON_ROWS = [
@@ -89,9 +138,17 @@ const TIRS_MODULES = [
   { step: '04', title: 'Digital Twin Telemetry', desc: 'Permissioned blockchain ledger calculating real-time on-chain Net Smelter Returns (NSR) and AI process tuning.' },
 ];
 
+const ATTESTATION_STEPS = [
+  { step: '01', title: 'Mine-Site IoT Telemetry', desc: 'EDMSU dry separation & PCE optical sensors capture real-time extraction weights and head grade data at the mine gate.' },
+  { step: '02', title: 'Independent Assayer Audit', desc: 'Bureau Veritas & SGS Group conduct physical batch assays and certify 99.99% pure ASTM B562 Grade 1 gold bar weights.' },
+  { step: '03', title: 'Dual-Regulated Vault Intake', desc: 'Bullion is transferred into FINMA-regulated Taurus (Geneva) and SC Malaysia-regulated Gambit institutional vaults.' },
+  { step: '04', title: 'Digital Twin Tokenization', desc: 'WO2015/142160 patent protocol mints tamper-proof digital certificates linked to specific physical serial numbers.' },
+  { step: '05', title: 'Coverage Ratio Engine', desc: 'On-chain smart contracts automatically recompute (Total Gold In Custody × 1e18) / (BKG × 197) to enforce 100%+ backing.' },
+];
+
 export default function GoldAssetsPage() {
-  const [selectedMine, setSelectedMine] = useState<number>(1);
-  const currentMine = MINES.find((m) => m.id === selectedMine) || MINES[0];
+  const [selectedConcession, setSelectedConcession] = useState<number>(1);
+  const current = CONCESSIONS.find((c) => c.id === selectedConcession) || CONCESSIONS[0];
 
   return (
     <>
@@ -101,19 +158,22 @@ export default function GoldAssetsPage() {
         <header className={styles.pageHeader}>
           <div className="container">
             <ScrollReveal>
-              <p className="section-label">// CONCESSION ASSETS & 3ZERO TECHNOLOGY</p>
-              <h1>PSV Nevada & <span className="text-gold">3Zero EcoMining™</span></h1>
+              <div className="badge badge-live" style={{ marginBottom: '12px' }}>
+                Multi-Concession Infrastructure · Sovereign Bullion Pipeline
+              </div>
+              <p className="section-label">// GLOBAL ASSET PORTFOLIO & RECOVERY ENGINE</p>
+              <h1>Concessions Portfolio & <span className="text-gold">Attestation Loop</span></h1>
               <p className={styles.headerSub}>
-                Bober Khan Wealth Holdings and BKW Tech license proprietary 3Zero Green Mining IP to PSV Nevada Mining Corp.
-                Scaling from 100 TPD to 2,600 TPD across the Vander and Lincoln 1 mines with zero water, zero cyanide, and zero waste.
+                Bober Khan Wealth Holdings tokenizes multi-mine gold production under the proprietary 3Zero EcoMining™ architecture.
+                From Tier-1 anchor operations in Nevada to global pipeline concessions in Madagascar and Romania, each mine expands the aggregate collateral backing of BKG.
               </p>
 
               {/* ── Summary Stats Bar ── */}
               <div className={styles.summaryBar}>
                 {[
-                  { label: 'Combined Throughput', value: '2,600 TPD', sub: 'Full design capacity' },
-                  { label: 'Year 2 GAAP Revenue', value: '$600.1M', sub: 'GAAP Model v3.0d' },
-                  { label: 'Refractory Au Recovery', value: '88–94%', sub: 'PCE thiourea/glycine' },
+                  { label: 'Anchor Throughput', value: '2,600 TPD', sub: 'PSV Nevada design capacity' },
+                  { label: 'Year 2 GAAP EBITDA', value: '$295.4M', sub: 'GAAP Model v3.0d' },
+                  { label: 'Target Gold Entitlement', value: '0.0197g', sub: 'Per BKG token' },
                   { label: 'Newcastle In-Situ Base', value: '$523.95B', sub: 'August 2026 spot deck' },
                 ].map((s) => (
                   <div key={s.label} className={styles.summaryItem}>
@@ -127,55 +187,58 @@ export default function GoldAssetsPage() {
           </div>
         </header>
 
-        {/* ── Interactive Mine Sites Explorer ── */}
-        <section className="section" aria-labelledby="mines-heading">
+        {/* ── Interactive Concessions Explorer ── */}
+        <section className="section" aria-labelledby="concessions-heading">
           <div className="container">
             <ScrollReveal>
               <div className={styles.sectionHeader}>
                 <div>
-                  <span className="badge badge-gold">Nevada Assets</span>
-                  <h2 id="mines-heading">Operational Concessions & Ore Resources</h2>
+                  <span className="badge badge-gold">GLOBAL PORTFOLIO</span>
+                  <h2 id="concessions-heading">Concessions & Pipeline Assets</h2>
                 </div>
                 <div className={styles.mineTabs}>
-                  {MINES.map((mine) => (
+                  {CONCESSIONS.map((c) => (
                     <button
-                      key={mine.id}
+                      key={c.id}
                       type="button"
-                      onClick={() => setSelectedMine(mine.id)}
-                      className={`${styles.mineTab} ${selectedMine === mine.id ? styles.mineTabActive : ''}`}
+                      onClick={() => setSelectedConcession(c.id)}
+                      className={`${styles.mineTab} ${selectedConcession === c.id ? styles.mineTabActive : ''}`}
                     >
-                      {mine.name.split('·')[0]}
+                      {c.name.split('·')[0]}
                     </button>
                   ))}
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Featured Selected Mine Explorer */}
+            {/* Featured Selected Concession Explorer */}
             <ScrollReveal delay={150}>
               <SpotlightCard className={styles.featuredMineCard} spotlightColor="rgba(232, 184, 75, 0.2)">
                 <div className={styles.mineTopRow}>
                   <div>
-                    <span className="badge badge-live">{currentMine.status}</span>
-                    <h3 className={styles.featuredMineTitle}>{currentMine.name}</h3>
-                    <p className={styles.featuredMineRegion}>📍 {currentMine.region} · <code>{currentMine.coords}</code></p>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
+                      <span className="badge badge-live">{current.tier}</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--gold-light)' }}>{current.code}</span>
+                    </div>
+                    <h3 className={styles.featuredMineTitle}>{current.name}</h3>
+                    <p className={styles.featuredMineRegion}>📍 {current.region}</p>
                   </div>
                   <div className={styles.reserveCrest}>
-                    <span className={styles.reserveNum}>{currentMine.annualYield.split(' ')[0]}</span>
-                    <span className={styles.reserveLabel}>{currentMine.annualYield}</span>
+                    <span className={styles.reserveNum}>{current.pctOfTotal}%</span>
+                    <span className={styles.reserveLabel}>Portfolio Weight</span>
                   </div>
                 </div>
 
-                <p className={styles.mineDescription}>{currentMine.description}</p>
+                <p className={styles.mineDescription}>{current.description}</p>
 
                 {/* Progress bar */}
                 <div className={styles.weightBarWrap}>
                   <div className={styles.weightBar}>
-                    <div className={styles.weightBarFill} style={{ width: `${currentMine.pctOfTotal}%` }} />
+                    <div className={styles.weightBarFill} style={{ width: `${current.pctOfTotal}%` }} />
                   </div>
                   <div className={styles.weightBarLabels}>
-                    <span>Target Grade: <strong>{currentMine.grade}</strong></span>
-                    <span>Cost Structure: <strong>{currentMine.costPerTonne}</strong></span>
+                    <span>Target Grade: <strong>{current.grade}</strong></span>
+                    <span>Technology: <strong>{current.tech}</strong></span>
                   </div>
                 </div>
 
@@ -183,24 +246,24 @@ export default function GoldAssetsPage() {
                 <div className={styles.mineTelemetryGrid}>
                   <div className={styles.teleBox}>
                     <span className={styles.teleLabel}>Target Tonnage / Reserves</span>
-                    <span className={styles.teleVal}>{currentMine.reserves}</span>
+                    <span className={styles.teleVal}>{current.reserves}</span>
                   </div>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Ore Grade (Au / Ag)</span>
-                    <span className={styles.teleVal}>{currentMine.grade}</span>
+                    <span className={styles.teleLabel}>Ore Grade (Head Grade)</span>
+                    <span className={styles.teleVal}>{current.grade}</span>
                   </div>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Operating Model</span>
-                    <span className={styles.teleVal}>{currentMine.auditor}</span>
+                    <span className={styles.teleLabel}>Auditing & Verification</span>
+                    <span className={styles.teleVal}>{current.auditor}</span>
                   </div>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Blended Unit Cost</span>
-                    <span className={styles.teleVal}>{currentMine.costPerTonne}</span>
+                    <span className={styles.teleLabel}>Bullion Contribution</span>
+                    <span className={styles.teleVal} style={{ color: 'var(--gold-light)' }}>{current.contribution}</span>
                   </div>
                 </div>
 
-                {/* If Newcastle is selected, show metal breakdown table */}
-                {selectedMine === 3 && (
+                {/* If Nevada is selected, show metal breakdown table */}
+                {selectedConcession === 1 && (
                   <div className={styles.resourceGrid}>
                     {NEWCASTLE_METALS.map((m) => (
                       <div key={m.metal} className={styles.resourceBox}>
@@ -211,7 +274,48 @@ export default function GoldAssetsPage() {
                     ))}
                   </div>
                 )}
+
+                {/* If Caneca is selected, show Caneca MRE breakdown table */}
+                {selectedConcession === 2 && (
+                  <div className={styles.resourceGrid}>
+                    {CANECA_METALS.map((m) => (
+                      <div key={m.metal} className={styles.resourceBox}>
+                        <span className={styles.resourceMetal}>{m.metal}</span>
+                        <span className={styles.resourceVal}>{m.grossValue}</span>
+                        <span className={styles.resourceSub}>{m.recoveryOz} @ {m.price} ({m.change})</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </SpotlightCard>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* ── 5-Step Attestation Loop (IoT -> Vault -> Blockchain) ── */}
+        <section className="section" style={{ background: 'var(--surface-raised)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+          <div className="container">
+            <ScrollReveal>
+              <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+                <p className="section-label">// PROOF OF RESERVES ARCHITECTURE</p>
+                <h2>The 5-Step <span className="text-gold">Attestation Loop</span></h2>
+                <p style={{ color: 'var(--text-muted)', maxWidth: '680px', margin: '8px auto 0' }}>
+                  How raw ore at the mine gate is verified, vaulted in FINMA & SC Malaysia facilities, and mathematically mapped to BKG tokens on-chain.
+                </p>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+                {ATTESTATION_STEPS.map((s) => (
+                  <SpotlightCard key={s.step} spotlightColor="rgba(200, 151, 58, 0.18)" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '1.2rem', fontWeight: 600, color: 'var(--gold-light)' }}>{s.step}</span>
+                      <span className="badge badge-gold">VERIFIED</span>
+                    </div>
+                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--ivory)', marginTop: '4px' }}>{s.title}</h3>
+                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.55' }}>{s.desc}</p>
+                  </SpotlightCard>
+                ))}
+              </div>
             </ScrollReveal>
           </div>
         </section>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/lib/theme/ThemeProvider';
 
 interface DotWaveCanvasProps {
   isHovered: boolean;
@@ -14,6 +15,17 @@ export default function DotWaveCanvas({ isHovered, mousePos }: DotWaveCanvasProp
   const timeRef = useRef<number>(0);
   const isRunningRef = useRef<boolean>(false);
   const fadeOutTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+  const isDarkRef = useRef<boolean>(isDark);
+
+  useEffect(() => {
+    isDarkRef.current = isDark;
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+    }
+  }, [isDark]);
 
   // Logical dimensions and DPR
   const sizeRef = useRef<{ width: number; height: number; dpr: number }>({
@@ -100,11 +112,14 @@ export default function DotWaveCanvas({ isHovered, mousePos }: DotWaveCanvasProp
     ctx.clearRect(0, 0, width, height);
 
     const step = 14;
+    const dark = isDarkRef.current;
     for (let x = step / 2; x <= width + step; x += step) {
       for (let y = step / 2; y <= height + step; y += step) {
         const wave = Math.sin(x * 0.03) * Math.cos(y * 0.03);
         const alpha = 0.12 + 0.2 * (wave * 0.5 + 0.5);
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = dark
+          ? `rgba(255, 255, 255, ${alpha.toFixed(3)})`
+          : `rgba(18, 19, 22, ${(alpha * 0.85).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(x, y, 1.1, 0, Math.PI * 2);
         ctx.fill();
@@ -148,6 +163,7 @@ export default function DotWaveCanvas({ isHovered, mousePos }: DotWaveCanvasProp
 
             // Spotlight radius centered on the mouse position (smooth radial falloff)
             const spotlightRadius = Math.max(Math.min(width, height) * 0.75, 260);
+            const dark = isDarkRef.current;
 
             for (let x = stepX / 2; x <= width + stepX; x += stepX) {
               for (let y = stepY / 2; y <= height + stepY; y += stepY) {
@@ -188,7 +204,11 @@ export default function DotWaveCanvas({ isHovered, mousePos }: DotWaveCanvasProp
                   const alpha = (0.15 + waveFactor * 0.42 + radialFactor * 0.40) * totalVisibility;
                   const radius = (0.85 + waveFactor * 0.65 + radialFactor * 0.9);
 
-                  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(alpha, 0.95).toFixed(3)})`;
+                  if (dark) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(alpha, 0.95).toFixed(3)})`;
+                  } else {
+                    ctx.fillStyle = `rgba(18, 19, 22, ${Math.min(alpha * 0.88, 0.88).toFixed(3)})`;
+                  }
                   ctx.beginPath();
                   ctx.arc(posX, posY, Math.max(radius, 0.6), 0, Math.PI * 2);
                   ctx.fill();
@@ -264,7 +284,9 @@ export default function DotWaveCanvas({ isHovered, mousePos }: DotWaveCanvasProp
         transition: visible
           ? 'opacity 350ms cubic-bezier(0.16, 1, 0.3, 1)'
           : 'opacity 500ms cubic-bezier(0.16, 1, 0.3, 1)',
-        background: 'linear-gradient(180deg, rgba(13, 16, 21, 0.85) 0%, rgba(10, 10, 10, 0.95) 100%)',
+        background: isDark
+          ? 'linear-gradient(180deg, rgba(13, 16, 21, 0.85) 0%, rgba(10, 10, 10, 0.95) 100%)'
+          : 'linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 245, 238, 0.98) 100%)',
       }}
     >
       <canvas

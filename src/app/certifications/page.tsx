@@ -11,13 +11,13 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 const CERTS = [
   {
     id: 'cert-1',
-    title: 'US Utility Patent Application (16 Claims)',
-    issuer: 'United States Patent & Trademark Office (USPTO)',
+    title: 'USPTO & IPOS Utility Patent Application (20 Claims)',
+    issuer: 'United States Patent & Trademark Office (USPTO) & IPOS Singapore',
     date: 'August 2026',
-    status: 'Filed & Pending · 16 Claims',
+    status: 'Filed & Pending · 20 Claims',
     category: 'Patent',
-    hash: 'US-PAT-APP-3ZERO-TIRS-2026',
-    summary: 'Integrated precious metals recovery system combining EDMSU dry separation + PCE electrochemical refining + Sulbet polymer concrete + blockchain Digital Twin.',
+    hash: 'USPTO-IPOS-3ZERO-RWA-2026-20CLAIMS',
+    summary: 'Comprehensive 20-claim patent covering system architecture (1-7), process methodology (8-14), Shariah-compliant venture participation (15-17), and collateral margin call management (18-20).',
   },
   {
     id: 'cert-2',
@@ -69,9 +69,69 @@ const CERTS = [
     hash: 'JV-FRAME-AGREEMENT-2025-04-12',
     summary: 'Grants Category A exclusive rights for all 3Zero EcoMining technologies (EDMSU, PCE, Sulbet, Digital Twin) across USA and Nevada operating concessions.',
   },
+  {
+    id: 'cert-7',
+    title: 'Singapore ACRA Live Corporate Entity Registration',
+    issuer: 'Accounting and Corporate Regulatory Authority (ACRA), Singapore',
+    date: '25 July 2024 · Live Entity',
+    status: 'Verified · Live Company (UEN: 202430326M)',
+    category: 'Regulatory & Legal',
+    hash: 'UEN: 202430326M · ACRA-SG-LIVE',
+    summary: 'BOBER KHAN WEALTH HOLDINGS PTE. LTD. is an active Exempt Private Company Limited by Shares registered under Singapore ACRA. Registered Office: Thong Chai Building, 50 Chin Swee Road #09-004, Singapore 169874. Primary Activity: Other Holding Companies (SSIC 64202).',
+  },
+  {
+    id: 'cert-8',
+    title: 'MRHB Shariah Governance Board Certification',
+    issuer: 'MRHB DeFi Global Shariah Governance Board',
+    date: 'Certified Q3 2026',
+    status: 'Verified · 100% Shariah Compliant',
+    category: 'Shariah & Governance',
+    hash: 'MRHB-SHARIAH-BKG-SUKUK-2026',
+    summary: 'Formal Islamic jurisprudence certification affirming the Mudarabah profit-sharing architecture (Rabb al-mal / Mudarib) and Digital Sukuk asset-backing, strictly eliminating riba (interest) and gharar (uncertainty).',
+  },
+  {
+    id: 'cert-9',
+    title: 'Taurus-PROTECT Dual-Custody & FINMA Regulation',
+    issuer: 'Taurus Group (Geneva & Zurich, Switzerland / FINMA Regulated)',
+    date: 'Institutional Mandate 2026',
+    status: 'Active · FINMA Supervised Vaulting',
+    category: 'Custody & Reserves',
+    hash: 'TAURUS-FINMA-SWISS-CUSTODY-2026',
+    summary: 'Institutional multi-signature vaulting and digital asset custody infrastructure with automated escrow API integration and physical gold segregation in Swiss deep-storage vaults.',
+  },
+  {
+    id: 'cert-10',
+    title: 'Gambit Custody Asset Registry & SC Malaysia Oversight',
+    issuer: 'Gambit Custody (Kuala Lumpur, Malaysia / SC Malaysia Regulated)',
+    date: 'Institutional Mandate 2026',
+    status: 'Active · SC Malaysia Supervised',
+    category: 'Custody & Reserves',
+    hash: 'GAMBIT-SC-MALAYSIA-VAULT-2026',
+    summary: 'Southeast Asian regional physical gold vaulting partner providing independent bar weight audits, quarterly reserve certificates, and real-time ledger attestation for BKG.',
+  },
+  {
+    id: 'cert-11',
+    title: 'CertiK & Hashlock Smart Contract Security Audits',
+    issuer: 'CertiK & Hashlock Blockchain Security',
+    date: 'Formally Verified 2026',
+    status: 'Passed · 0 Critical Vulnerabilities',
+    category: 'Security & Audits',
+    hash: '0x3F8aD19a27c09E973bA613E994B69Ac3f08B9B1E',
+    summary: 'Comprehensive mathematical formal verification of BKG ERC-20/BEP-20 smart contracts (Ethereum 0x3F8aD...08B9B1E), multi-sig treasury governance, and automated Mudarabah yield distribution contracts.',
+  },
+  {
+    id: 'cert-12',
+    title: 'NI 43-101 Qualified Person Geological Resource Certification',
+    issuer: 'Mexplore Minerals / Fernando Jiménez G. (Senior Geologist, QP)',
+    date: '27 December 2019',
+    status: 'CIM 2014 Compliant · Form 43-101F1',
+    category: 'Geological Compliance',
+    hash: 'NI-43-101-CANECA-MRE-V3R2',
+    summary: 'Independent technical evaluation certifying 259,389 oz Au Measured, 514,277 oz Au Indicated, and 1,197,849 oz Au Inferred resources (1.97M oz Au total) plus 213M oz Ag and 94.8k MT Zn/Pb across Caneca Claim #221621 (valid to March 2, 2054, Victoria Municipality, Tamaulipas, Mexico).',
+  },
 ];
 
-const CATEGORIES = ['All', 'Patent', 'Industrial Validation', 'Structural & Materials', 'Regulatory & Legal'];
+const CATEGORIES = ['All', 'Shariah & Governance', 'Custody & Reserves', 'Geological Compliance', 'Security & Audits', 'Patent', 'Industrial Validation', 'Regulatory & Legal'];
 
 export default function CertificationsPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
