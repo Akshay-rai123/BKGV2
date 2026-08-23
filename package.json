@@ -28,7 +28,7 @@
     "react-leaflet": "^5.0.0",
     "three": "^0.185.1",
     "viem": "^2.55.18",
-    "wagmi": "^3.7.6",
+    "wagmi": "^2.19.5",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
