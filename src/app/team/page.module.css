@@ -8,17 +8,19 @@
 }
 
 .headerSub {
+  font-family: var(--font-sans);
   font-size: 1.05rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.65;
   max-width: 720px;
   margin-top: 0.75rem;
 }
 
 .sectionTitle {
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--ivory);
   margin-bottom: 2rem;
 }
 
@@ -33,11 +35,18 @@
   padding: 28px 24px;
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 163, 90, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memberCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .memberTop {
@@ -48,56 +57,59 @@
 }
 
 .avatarCrest {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(211, 162, 78, 0.22) 0%, rgba(11, 15, 20, 0.95) 100%);
-  border: 1.5px solid var(--line-strong);
+  background: rgba(201, 163, 90, 0.12);
+  border: 1px solid var(--line-strong);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: var(--gold-light);
-  box-shadow: 0 0 16px rgba(211, 162, 78, 0.2);
 }
 
 .linkedinBtn {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--gold-light);
-  background: rgba(211, 162, 78, 0.1);
-  border: 1px solid var(--line);
+  background: rgba(201, 163, 90, 0.1);
+  border: 1px solid var(--line-strong);
   padding: 3px 10px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .linkedinBtn:hover {
-  background: rgba(211, 162, 78, 0.22);
-  border-color: var(--line-strong);
+  background: rgba(201, 163, 90, 0.2);
+  border-color: var(--gold);
 }
 
 .memberName {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ivory);
   margin-bottom: 4px;
 }
 
 .memberRole {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--gold-light);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
   margin-bottom: 12px;
 }
 
 .memberBio {
+  font-family: var(--font-sans);
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.6;
 }
 
@@ -116,49 +128,60 @@
   padding: 22px 20px;
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   display: flex;
   align-items: flex-start;
   gap: 16px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.advisorCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
 }
 
 .advisorAvatar {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background: rgba(211, 162, 78, 0.15);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-xs);
+  background: rgba(201, 163, 90, 0.12);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-light);
   flex-shrink: 0;
 }
 
 .advisorName {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ivory);
   margin-bottom: 2px;
 }
 
 .advisorRole {
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--gold-light);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .advisorOrg {
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   color: var(--text-faint);
   margin-top: 2px;
 }
 
 .advisorBio {
+  font-family: var(--font-sans);
   font-size: 0.825rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.5;
   margin-top: 6px;
 }
@@ -177,3 +200,4 @@
     grid-template-columns: 1fr;
   }
 }
+

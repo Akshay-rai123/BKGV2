@@ -264,7 +264,7 @@ export default function DotWaveCanvas({ isHovered, mousePos }: DotWaveCanvasProp
         transition: visible
           ? 'opacity 350ms cubic-bezier(0.16, 1, 0.3, 1)'
           : 'opacity 500ms cubic-bezier(0.16, 1, 0.3, 1)',
-        background: 'linear-gradient(180deg, rgba(8, 11, 16, 0.78) 0%, rgba(5, 8, 12, 0.88) 100%)',
+        background: 'linear-gradient(180deg, rgba(13, 16, 21, 0.85) 0%, rgba(10, 10, 10, 0.95) 100%)',
       }}
     >
       <canvas

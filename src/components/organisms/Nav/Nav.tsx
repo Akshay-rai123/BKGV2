@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import brandLogo from '@/assets/bkg-logo.png';
 import styles from './Nav.module.css';
 
 const NAV_LINKS = [
@@ -49,11 +51,14 @@ export default function Nav() {
           <div className={styles.glassBar}>
             {/* Logo */}
             <Link href="/" className={styles.logo} aria-label="BKG Home">
-              <div className={styles.logoBadge}>
-                <span className={styles.logoText}>BKG</span>
-              </div>
+              <Image
+                src={brandLogo}
+                alt="BKG Sovereign Gold"
+                height={36}
+                className={styles.logoImg}
+                priority
+              />
               <div className={styles.logoMeta}>
-                <span className={styles.logoTitle}>PLATFORM</span>
                 <span className={styles.logoStatus}>
                   <span className={styles.statusDot} />
                   100% BACKED
@@ -83,7 +88,7 @@ export default function Nav() {
 
             {/* Action CTAs */}
             <div className={styles.actions}>
-              <Link href="/dashboard" className="btn btn-ghost btn-sm">
+              <Link href="/dashboard" className={`btn btn-ghost btn-sm ${styles.desktopOnlyBtn}`}>
                 Dashboard
               </Link>
               <Link href="/dashboard" className="btn btn-primary btn-sm">
@@ -114,7 +119,13 @@ export default function Nav() {
         <div className={styles.mobileBackdrop} onClick={() => setMenuOpen(false)} />
         <div className={styles.mobileContent}>
           <div className={styles.mobileHeader}>
-            <span className={styles.mobileTitle}>BKG Platform Navigation</span>
+            <Image
+              src="/bkg-logo.png"
+              alt="BKG Halal Green Gold"
+              width={112}
+              height={35}
+              className={styles.logoImg}
+            />
             <button
               className={styles.mobileClose}
               onClick={() => setMenuOpen(false)}

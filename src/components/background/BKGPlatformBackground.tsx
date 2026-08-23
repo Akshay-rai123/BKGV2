@@ -1,223 +1,233 @@
 'use client';
 
-import { useRef, useEffect, useMemo, Suspense } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
-/* ── Coin Data Interface ── */
-interface CoinInstance {
-  x: number;
-  y: number;
-  z: number;
-  vx: number;
-  vy: number;
-  vz: number;
-  rx: number;
-  ry: number;
-  rz: number;
-  scale: number;
-  layer: 'bg' | 'mid' | 'fg';
-  phase: number;
-  delay: number;
+// ─────────────────────────────────────────────────────────────
+// 1. SOFT CIRCULAR PARTICLE TEXTURE GENERATOR
+// ─────────────────────────────────────────────────────────────
+function createCircleTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(0.25, 'rgba(246, 217, 147, 0.9)');
+    gradient.addColorStop(0.6, 'rgba(201, 163, 90, 0.4)');
+    gradient.addColorStop(1, 'rgba(201, 163, 90, 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 64, 64);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
 }
 
-/* ── 3D Falling Coins with 3-Layer Depth System ── */
-function FallingCoinsLayer({ mobile = false }: { mobile?: boolean }) {
-  const meshRef = useRef<THREE.InstancedMesh>(null!);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+// ─────────────────────────────────────────────────────────────
+// 2. 3D SOVEREIGN GOLD CRYSTAL & ORBITAL RECOVERY NODE
+// ─────────────────────────────────────────────────────────────
+function GoldCrystalGeode({ mobile = false }: { mobile?: boolean }) {
+  const groupRef = useRef<THREE.Group>(null!);
+  const ring1Ref = useRef<THREE.Mesh>(null!);
+  const ring2Ref = useRef<THREE.Mesh>(null!);
+  const coreLightRef = useRef<THREE.PointLight>(null!);
 
-  const totalCount = mobile ? 7 : 14;
+  // Geometries for multi-faceted gold crystals
+  const octaGeom = useMemo(() => new THREE.OctahedronGeometry(1, 0), []);
+  const dodecaGeom = useMemo(() => new THREE.DodecahedronGeometry(0.85, 0), []);
+  const icosaGeom = useMemo(() => new THREE.IcosahedronGeometry(0.65, 0), []);
+  const ringGeom = useMemo(() => new THREE.TorusGeometry(2.1, 0.016, 16, 100), []);
+  const outerRingGeom = useMemo(() => new THREE.TorusGeometry(2.9, 0.01, 16, 100), []);
 
-  const coins = useMemo<CoinInstance[]>(() => {
-    const list: CoinInstance[] = [];
-
-    // 1. Background Layer: small, dim, deep Z, slow fall
-    const bgCount = mobile ? 3 : 5;
-    for (let i = 0; i < bgCount; i++) {
-      list.push({
-        x: 0.6 + Math.random() * 3.8,
-        y: 6 + Math.random() * 8 + (i / bgCount) * 4,
-        z: -3.8 + Math.random() * 1.5,
-        vx: -0.002 - Math.random() * 0.003,
-        vy: -(0.012 + Math.random() * 0.012),
-        vz: (Math.random() - 0.5) * 0.002,
-        rx: (Math.random() - 0.5) * 0.02,
-        ry: 0.015 + Math.random() * 0.025,
-        rz: (Math.random() - 0.5) * 0.01,
-        scale: 0.35 + Math.random() * 0.12,
-        layer: 'bg',
-        phase: Math.random() * Math.PI * 2,
-        delay: Math.random() * 4,
-      });
-    }
-
-    // 2. Midground Layer: medium size, standard speed, realistic gold reflection
-    const midCount = mobile ? 2 : 5;
-    for (let i = 0; i < midCount; i++) {
-      list.push({
-        x: 1.0 + Math.random() * 3.4,
-        y: 6 + Math.random() * 8 + (i / midCount) * 4,
-        z: -1.8 + Math.random() * 1.8,
-        vx: -0.004 - Math.random() * 0.005,
-        vy: -(0.018 + Math.random() * 0.018),
-        vz: (Math.random() - 0.5) * 0.003,
-        rx: (Math.random() - 0.5) * 0.03,
-        ry: 0.02 + Math.random() * 0.035,
-        rz: (Math.random() - 0.5) * 0.015,
-        scale: 0.58 + Math.random() * 0.15,
-        layer: 'mid',
-        phase: Math.random() * Math.PI * 2,
-        delay: Math.random() * 5,
-      });
-    }
-
-    // 3. Foreground Layer: large, sharper, brighter, specular highlights
-    const fgCount = mobile ? 2 : 4;
-    for (let i = 0; i < fgCount; i++) {
-      list.push({
-        x: 1.4 + Math.random() * 3.0,
-        y: 7 + Math.random() * 8 + (i / fgCount) * 4,
-        z: 0.5 + Math.random() * 1.5,
-        vx: -0.005 - Math.random() * 0.007,
-        vy: -(0.024 + Math.random() * 0.022),
-        vz: (Math.random() - 0.5) * 0.004,
-        rx: (Math.random() - 0.5) * 0.04,
-        ry: 0.025 + Math.random() * 0.045,
-        rz: (Math.random() - 0.5) * 0.02,
-        scale: 0.88 + Math.random() * 0.22,
-        layer: 'fg',
-        phase: Math.random() * Math.PI * 2,
-        delay: Math.random() * 6,
-      });
-    }
-
-    return list;
-  }, [mobile]);
-
-  const stateRef = useRef(
-    coins.map((c) => ({
-      ...c,
-      currX: c.x,
-      currY: c.y,
-      currZ: c.z,
-      rotX: Math.random() * Math.PI * 2,
-      rotY: Math.random() * Math.PI * 2,
-      rotZ: Math.random() * Math.PI * 2,
-      age: 0,
-    }))
-  );
-
-  useFrame((_, delta) => {
-    if (!meshRef.current) return;
-    const dt = Math.min(delta, 0.05);
-
-    stateRef.current.forEach((c, i) => {
-      c.age += dt;
-
-      if (c.age < c.delay) {
-        dummy.position.set(999, 999, 999);
-        dummy.scale.setScalar(0);
-        dummy.updateMatrix();
-        meshRef.current.setMatrixAt(i, dummy.matrix);
-        return;
-      }
-
-      const accel = 1 + Math.min((c.age - c.delay) * 0.04, 0.6);
-      c.currY += c.vy * accel;
-      c.currX += c.vx + Math.sin(c.age * 0.4 + c.phase) * 0.0025;
-      c.currZ += c.vz;
-
-      // Wrap when fallen past viewport bottom
-      if (c.currY < -7.5) {
-        c.currY = 8.5 + Math.random() * 6.5;
-        // Keep protected content area on the left: spawn on center-right (x: 0.8 .. 4.2)
-        c.currX = 0.8 + Math.random() * 3.4;
-        c.currZ = c.layer === 'bg' ? -3.8 + Math.random() * 1.5 : c.layer === 'mid' ? -1.8 + Math.random() * 1.8 : 0.5 + Math.random() * 1.5;
-        c.delay = 0;
-      }
-
-      c.rotX += c.rx;
-      c.rotY += c.ry;
-      c.rotZ += c.rz;
-
-      dummy.position.set(c.currX, c.currY, c.currZ);
-      dummy.rotation.set(c.rotX, c.rotY, c.rotZ);
-      dummy.scale.setScalar(c.scale);
-      dummy.updateMatrix();
-      meshRef.current.setMatrixAt(i, dummy.matrix);
-    });
-
-    meshRef.current.instanceMatrix.needsUpdate = true;
-  });
-
-  // Beveled cylinder geometry
-  const geometry = useMemo(() => new THREE.CylinderGeometry(0.52, 0.52, 0.12, 64, 1), []);
-
-  // Premium Physical Metallic Material (Gold Tiers #C8973A, #E8B84B, #F5D98A)
-  const material = useMemo(
+  // Radiant Champagne Gold PBR Materials with high specular reflection
+  const goldMaterialPolished = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color(0xd4af37),
-        metalness: 0.98,
-        roughness: 0.18,
-        envMapIntensity: 2.2,
+        color: new THREE.Color(0xf7df9c),
+        metalness: 0.96,
+        roughness: 0.12,
+        emissive: new THREE.Color(0x6a4812),
+        emissiveIntensity: 0.38,
+        flatShading: true,
       }),
     []
   );
 
-  return <instancedMesh ref={meshRef} args={[geometry, material, totalCount]} castShadow />;
+  const goldMaterialWarm = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: new THREE.Color(0xdfbe7d),
+        metalness: 0.94,
+        roughness: 0.18,
+        emissive: new THREE.Color(0x4a320c),
+        emissiveIntensity: 0.3,
+        flatShading: true,
+      }),
+    []
+  );
+
+  const goldRingMaterial = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(0xdfbe7d),
+        transparent: true,
+        opacity: 0.4,
+      }),
+    []
+  );
+
+  const { viewport } = useThree();
+
+  // Position 3D Gold Geode prominently in the CENTER between left and right columns
+  const basePos = useMemo<[number, number, number]>(() => {
+    if (mobile || viewport.width < 9.0) {
+      return [0, -0.3, -2.2];
+    }
+    return [0, 0.05, -0.6];
+  }, [mobile, viewport.width]);
+
+  useFrame((state) => {
+    if (!groupRef.current) return;
+    const t = state.clock.elapsedTime;
+
+    // Cinematic entrance scale-in
+    const entranceProgress = Math.min(t / 1.8, 1);
+    const responsiveScale = mobile ? 0.75 : 1.15;
+    const entranceScale = (0.65 + 0.35 * (1 - Math.pow(1 - entranceProgress, 3))) * responsiveScale;
+    groupRef.current.scale.setScalar(entranceScale);
+
+    // Organic levitation & multi-axis rotation
+    groupRef.current.rotation.y = t * 0.1;
+    groupRef.current.rotation.x = Math.sin(t * 0.14) * 0.12 + 0.08;
+    groupRef.current.position.y = basePos[1] + Math.sin(t * 0.45) * 0.12;
+
+    // Counter-rotating orbital rings
+    if (ring1Ref.current) {
+      ring1Ref.current.rotation.x = Math.PI * 0.22 + Math.sin(t * 0.18) * 0.12;
+      ring1Ref.current.rotation.y = -t * 0.2;
+    }
+    if (ring2Ref.current) {
+      ring2Ref.current.rotation.x = -Math.PI * 0.32 + Math.cos(t * 0.14) * 0.1;
+      ring2Ref.current.rotation.z = t * 0.16;
+    }
+
+    // Inner heart-core breathing pulse with initial ignition
+    if (coreLightRef.current) {
+      const ignition = t < 2.0 ? Math.sin((t / 2.0) * Math.PI) * 2.5 : 0;
+      coreLightRef.current.intensity = 4.2 + ignition + Math.sin(t * 1.5) * 1.2;
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={basePos}>
+      {/* Internal warm core glow */}
+      <pointLight ref={coreLightRef} color="#ffe8b0" intensity={4.5} distance={12} decay={2} />
+
+      {/* Central Gold Crystal Geode */}
+      <mesh geometry={octaGeom} material={goldMaterialPolished} scale={[1.35, 1.6, 1.35]} position={[0, 0, 0]} />
+      <mesh geometry={dodecaGeom} material={goldMaterialWarm} scale={[1.05, 1.15, 1.05]} position={[0.35, 0.45, -0.25]} rotation={[0.4, 0.8, 0.2]} />
+      <mesh geometry={icosaGeom} material={goldMaterialPolished} scale={[0.85, 0.95, 0.85]} position={[-0.45, -0.35, 0.35]} rotation={[-0.5, 0.3, 0.6]} />
+
+      {/* Satellite Faceted Gold Shards in Orbit */}
+      <mesh geometry={octaGeom} material={goldMaterialPolished} position={[1.7, 0.7, 0.4]} scale={0.4} rotation={[0.6, 0.2, 0.4]} />
+      <mesh geometry={dodecaGeom} material={goldMaterialWarm} position={[-1.6, 0.5, -0.5]} scale={0.35} rotation={[-0.4, 0.9, 0.2]} />
+      <mesh geometry={icosaGeom} material={goldMaterialPolished} position={[0.6, -1.4, 0.7]} scale={0.42} rotation={[0.2, -0.5, 0.8]} />
+      <mesh geometry={octaGeom} material={goldMaterialPolished} position={[-1.1, -1.1, -0.4]} scale={0.32} rotation={[0.8, 0.4, -0.3]} />
+      <mesh geometry={dodecaGeom} material={goldMaterialWarm} position={[1.1, 1.5, -0.6]} scale={0.3} rotation={[-0.3, -0.6, 0.5]} />
+      <mesh geometry={icosaGeom} material={goldMaterialPolished} position={[-0.5, 1.7, 0.5]} scale={0.28} rotation={[0.5, 0.7, -0.2]} />
+
+      {/* Elegant Golden Orbital Filaments */}
+      <mesh ref={ring1Ref} geometry={ringGeom} material={goldRingMaterial} />
+      <mesh ref={ring2Ref} geometry={outerRingGeom} material={goldRingMaterial} />
+    </group>
+  );
 }
 
-/* ── Golden Stardust Particle Dust ── */
-function StardustParticles({ count = 350 }: { count?: number }) {
+// ─────────────────────────────────────────────────────────────
+// 3. VOLUMETRIC GOLD PARTICLES & DRIFTING DUST
+// ─────────────────────────────────────────────────────────────
+function GoldDustSystem({ count = 220, circleTex }: { count?: number; circleTex: THREE.Texture }) {
   const pointsRef = useRef<THREE.Points>(null!);
+  const posArray = useRef<Float32Array>(null!);
+  const velArray = useRef<Float32Array>(null!);
+  const phaseArray = useRef<Float32Array>(null!);
 
   const geo = useMemo(() => {
     const pos = new Float32Array(count * 3);
+    const vel = new Float32Array(count * 3);
+    const phase = new Float32Array(count);
+
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.25) * 16;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 16;
-      pos[i * 3 + 2] = -3.5 + Math.random() * 3.5;
+      pos[i * 3]     = -3 + Math.random() * 12;
+      pos[i * 3 + 1] = -6 + Math.random() * 12;
+      pos[i * 3 + 2] = -4 + Math.random() * 5.5;
+
+      vel[i * 3]     = (Math.random() - 0.5) * 0.003;
+      vel[i * 3 + 1] = 0.004 + Math.random() * 0.008;
+      vel[i * 3 + 2] = (Math.random() - 0.5) * 0.002;
+      phase[i]       = Math.random() * Math.PI * 2;
     }
-    const bg = new THREE.BufferGeometry();
-    bg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return bg;
+
+    posArray.current   = pos;
+    velArray.current   = vel;
+    phaseArray.current = phase;
+
+    const bufferGeo = new THREE.BufferGeometry();
+    bufferGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    return bufferGeo;
   }, [count]);
 
   const mat = useMemo(
     () =>
       new THREE.PointsMaterial({
-        color: 0xf5d98a,
-        size: 0.022,
+        color: new THREE.Color(0xf7df9c),
+        size: 0.09,
+        map: circleTex,
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.68,
         sizeAttenuation: true,
         blending: THREE.AdditiveBlending,
+        depthWrite: false,
       }),
-    []
+    [circleTex]
   );
 
-  const timerRef = useRef<THREE.Timer | null>(null);
-  if (!timerRef.current) {
-    timerRef.current = new THREE.Timer();
-  }
-
-  useFrame(() => {
+  useFrame((state, delta) => {
     if (!pointsRef.current) return;
-    const timer = timerRef.current!;
-    timer.update();
-    const elapsed = timer.getElapsed();
-    pointsRef.current.rotation.y = Math.sin(elapsed * 0.035) * 0.06;
-    pointsRef.current.rotation.x = Math.cos(elapsed * 0.025) * 0.03;
+    const dt = Math.min(delta, 0.05);
+    const t = state.clock.elapsedTime;
+    const pos = pointsRef.current.geometry.attributes.position.array as Float32Array;
+    const vel = velArray.current;
+    const ph = phaseArray.current;
+
+    for (let i = 0; i < count; i++) {
+      const wobble = Math.sin(t * 0.8 + ph[i]) * 0.003;
+      pos[i * 3]     += (vel[i * 3] + wobble) * dt * 60;
+      pos[i * 3 + 1] += vel[i * 3 + 1] * dt * 60;
+      pos[i * 3 + 2] += vel[i * 3 + 2] * dt * 60;
+
+      // Wrap smoothly
+      if (pos[i * 3 + 1] > 6.5) {
+        pos[i * 3 + 1] = -6;
+        pos[i * 3]     = -3 + Math.random() * 12;
+      }
+    }
+    pointsRef.current.geometry.attributes.position.needsUpdate = true;
   });
 
   return <points ref={pointsRef} geometry={geo} material={mat} />;
 }
 
-/* ── Mouse Parallax Rig with Smooth Camera Lerp ── */
-function ParallaxCameraRig({ disabled = false }: { disabled?: boolean }) {
+// ─────────────────────────────────────────────────────────────
+// 4. INTERACTIVE MOUSE RIG WITH SPECULAR LIGHT TRACKING
+// ─────────────────────────────────────────────────────────────
+function InteractiveCameraAndLight({ disabled = false }: { disabled?: boolean }) {
   const { camera } = useThree();
   const mouse = useRef({ x: 0, y: 0 });
+  const keyLightRef = useRef<THREE.PointLight>(null!);
 
   useEffect(() => {
     if (disabled) return;
@@ -231,15 +241,158 @@ function ParallaxCameraRig({ disabled = false }: { disabled?: boolean }) {
 
   useFrame(() => {
     if (disabled) return;
-    camera.position.x += (mouse.current.x * 0.16 - camera.position.x) * 0.04;
-    camera.position.y += (-mouse.current.y * 0.10 - camera.position.y) * 0.04;
-    camera.lookAt(1.2, 0, 0);
+    // Camera parallax
+    camera.position.x += (mouse.current.x * 0.22 - camera.position.x) * 0.04;
+    camera.position.y += (-mouse.current.y * 0.15 - camera.position.y) * 0.04;
+    camera.lookAt(0, 0, 0);
+
+    // Key light follows cursor to illuminate gold facets dynamically
+    if (keyLightRef.current) {
+      keyLightRef.current.position.x = 4.0 + mouse.current.x * 2.0;
+      keyLightRef.current.position.y = 3.0 - mouse.current.y * 1.5;
+    }
   });
 
-  return null;
+  return (
+    <>
+      <pointLight ref={keyLightRef} position={[5.0, 3.5, 3.5]} intensity={4.8} color="#fff6e0" distance={20} decay={2} />
+    </>
+  );
 }
 
-/* ── Main Exported BKGPlatformBackground Component ── */
+// ─────────────────────────────────────────────────────────────
+// 5. 3D SCENE CONTAINER
+// ─────────────────────────────────────────────────────────────
+function HeroScene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
+  const circleTex = useMemo(() => createCircleTexture(), []);
+
+  return (
+    <>
+      {/* Ambient Fill */}
+      <ambientLight intensity={0.65} color="#2a2216" />
+
+      {/* Main Luxury Directional Key Light */}
+      <directionalLight position={[7, 8, 6]} intensity={3.2} color="#fbf4e4" />
+
+      {/* Front-Fill Light for Specular Facet Shimmer */}
+      <directionalLight position={[1, 2, 5]} intensity={1.8} color="#dfbe7d" />
+
+      {/* Gold Backlight Rim */}
+      <pointLight position={[6, -2, -3]} intensity={4.0} color="#c9a35a" distance={18} decay={2} />
+
+      {/* Cool Obsidian Contrast Light */}
+      <directionalLight position={[-6, 2, 2]} intensity={0.4} color="#303b4d" />
+
+      {/* Mouse Interaction Rig */}
+      <InteractiveCameraAndLight disabled={mobile || reduced} />
+
+      {/* Core 3D Elements */}
+      <GoldCrystalGeode mobile={mobile} />
+      <GoldDustSystem count={mobile ? 90 : 210} circleTex={circleTex} />
+    </>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. CSS GEOLOGICAL BACKDROP & AESTHETIC VIGNETTES
+// ─────────────────────────────────────────────────────────────
+function GeologicalAtmosphere() {
+  return (
+    <>
+      {/* Deep Obsidian Radial Substrate */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(ellipse 90% 80% at 80% 35%, #19140b 0%, #0d1015 45%, #0a0a0a 100%)',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Luminous Champagne Radial Flare Behind Crystal Node */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '-10%',
+          right: '2%',
+          width: '780px',
+          height: '115%',
+          background:
+            'radial-gradient(circle at 65% 40%, rgba(246, 217, 147, 0.18) 0%, rgba(201, 163, 90, 0.09) 35%, rgba(13, 16, 21, 0) 70%)',
+          filter: 'blur(45px)',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Conic Aurora Light Shaft */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '-25%',
+          right: '8%',
+          width: '650px',
+          height: '1000px',
+          background:
+            'conic-gradient(from 182deg at 58% 0%, transparent 142deg, rgba(201, 163, 90, 0.08) 166deg, rgba(246, 217, 147, 0.16) 180deg, rgba(201, 163, 90, 0.08) 194deg, transparent 218deg)',
+          filter: 'blur(52px)',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Fine Mineral Bedrock Striations */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: `
+            repeating-linear-gradient(
+              160deg,
+              rgba(201, 163, 90, 0.018) 0px, rgba(201, 163, 90, 0.018) 1px,
+              transparent 1px, transparent 32px
+            ),
+            repeating-linear-gradient(
+              130deg,
+              rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 1px,
+              transparent 1px, transparent 44px
+            )
+          `,
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Left Column Narrative Readability Protection (Deep Obsidian Gradient) */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(90deg, rgba(10, 10, 10, 0.97) 0%, rgba(10, 10, 10, 0.85) 42%, rgba(10, 10, 10, 0.3) 72%, transparent 100%)',
+          zIndex: 1,
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Top & Bottom Cinematic Edge Vignette */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(180deg, rgba(10, 10, 10, 0.8) 0%, transparent 18%, transparent 82%, rgba(10, 10, 10, 0.9) 100%)',
+          zIndex: 1,
+          pointerEvents: 'none',
+        }}
+      />
+    </>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. EXPORTED COMPONENT
+// ─────────────────────────────────────────────────────────────
 export default function BKGPlatformBackground({
   mobile = false,
   reducedMotion = false,
@@ -248,19 +401,28 @@ export default function BKGPlatformBackground({
   reducedMotion?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
 
-  // Scroll parallax effect
   useEffect(() => {
+    setMounted(true);
+
     if (reducedMotion) return;
     const el = containerRef.current;
     if (!el) return;
 
+    let ticking = false;
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY < 1200) {
-        el.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0)`;
-        el.style.opacity = String(Math.max(0, 1 - scrollY / 900));
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        if (scrollY < 1200) {
+          const progress = scrollY / 1200;
+          el.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0)`;
+          el.style.opacity   = String(Math.max(0, 1 - progress * 1.15));
+        }
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -280,74 +442,43 @@ export default function BKGPlatformBackground({
         overflow: 'hidden',
         pointerEvents: 'none',
         zIndex: 0,
+        opacity: mounted ? 1 : 0,
+        transition: 'opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1)',
         willChange: 'transform, opacity',
       }}
     >
-      {/* ─── Atmosphere 1: Warm Golden Radial Beam & Spotlight ─── */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-15%',
-          right: '5%',
-          width: '580px',
-          height: '920px',
-          background:
-            'conic-gradient(from 175deg at 50% 0%, transparent 140deg, rgba(200, 151, 58, 0.16) 168deg, rgba(232, 184, 75, 0.30) 180deg, rgba(200, 151, 58, 0.16) 192deg, transparent 220deg)',
-          filter: 'blur(60px)',
-          opacity: 0.9,
-          zIndex: 0,
-        }}
-      />
+      {/* Background Atmosphere */}
+      <GeologicalAtmosphere />
 
-      {/* ─── Atmosphere 2: Subtle Emerald Accent Glow on Lower Right ─── */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '5%',
-          right: '-5%',
-          width: '500px',
-          height: '500px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%)',
-          filter: 'blur(70px)',
-          opacity: 0.8,
-          zIndex: 0,
-        }}
-      />
-
-      {/* ─── Atmosphere 3: Depth Vignette Overlay ─── */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(circle at 75% 35%, rgba(200, 151, 58, 0.08) 0%, transparent 60%), radial-gradient(circle at 20% 50%, rgba(5, 6, 10, 0.9) 0%, rgba(5, 6, 10, 0.2) 100%)',
-          zIndex: 0,
-        }}
-      />
-
-      {/* ─── 3D Falling Coins & Particles Canvas ─── */}
+      {/* 3D WebGL Canvas */}
       {!reducedMotion && (
-        <div style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
+        <div style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
           <Canvas
-            camera={{ position: [0, 0, 8], fov: 48 }}
+            camera={{ position: [0, 0, 7.2], fov: 48 }}
             dpr={[1, mobile ? 1.5 : 2]}
-            style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
-            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+            style={{ width: '100%', height: '100%' }}
+            gl={{
+              antialias: !mobile,
+              alpha: true,
+              powerPreference: 'high-performance',
+            }}
           >
-            {/* Cinematic 4-Point Gold Lighting */}
-            <directionalLight position={[4, 6, 5]} intensity={2.9} color="#FFE8A3" />
-            <pointLight position={[6, 2, -3]} intensity={4.5} color="#C8973A" distance={18} />
-            <ambientLight intensity={0.35} color="#1A1208" />
-            <directionalLight position={[-3, 4, 2]} intensity={0.9} color="#FFF8E7" />
-
-            <Suspense fallback={null}>
-              <ParallaxCameraRig disabled={mobile} />
-              <StardustParticles count={mobile ? 150 : 350} />
-              <FallingCoinsLayer mobile={mobile} />
-            </Suspense>
+            <HeroScene mobile={mobile} reduced={reducedMotion} />
           </Canvas>
         </div>
+      )}
+
+      {/* Static Reduced Motion Fallback */}
+      {reducedMotion && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 2,
+            background: 'radial-gradient(ellipse 65% 55% at 75% 40%, rgba(246, 217, 147, 0.14) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
       )}
     </div>
   );

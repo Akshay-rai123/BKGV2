@@ -50,8 +50,8 @@ export default function PrivacyPage() {
                 <section className={styles.section}>
                   <h2>1. Commitment to User Privacy</h2>
                   <p>
-                    BKG Platform Ltd. respects the privacy of our visitors and token holders.
-                    We adhere to the European General Data Protection Regulation (GDPR) and institutional data minimization standards.
+                    Bober Khan Wealth Holdings Pte. Ltd. and BKW Tech Pte Ltd respect the privacy of our visitors, institutional partners, and token holders.
+                    We adhere to international data minimization standards and GDPR principles.
                   </p>
                 </section>
 

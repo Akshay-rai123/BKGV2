@@ -7,25 +7,25 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 
 const NEWS = [
   {
-    tag: 'Press Release',
-    date: 'August 12, 2025',
-    headline: 'BKG Secures Third Gold Mining Concession in West Africa',
-    excerpt: 'The new concession adds an estimated 4,200 kg of accessible gold reserves to the BKG portfolio, expanding BKGT backing capacity by 33%.',
+    tag: 'Patent Filing',
+    date: 'August 2026',
+    headline: 'US Utility Patent Application Filed for 3Zero EcoMining™ System',
+    excerpt: 'Comprehensive 16-claim patent filed covering the integration of EDMSU dry magnetic separation, PCE cyanide-free refining, Sulbet concrete, and blockchain Digital Twin.',
     readTime: '3 min read',
   },
   {
-    tag: 'Partnership',
-    date: 'July 28, 2025',
-    headline: 'Chainlink Integration Brings Decentralized Gold Price Oracle to BKGT',
-    excerpt: 'BKG has integrated Chainlink price feeds to provide tamper-proof, real-time gold valuations directly on the blockchain.',
-    readTime: '2 min read',
+    tag: 'Operations',
+    date: 'August 2026',
+    headline: 'PSV Nevada Scales to 2,600 TPD Across Vander & Lincoln 1 Mines',
+    excerpt: 'Dual-mine production strategy in Nevada bridges initial high-grade cash flow from Month 3 to $295.4M Year 2 EBITDA at full design capacity.',
+    readTime: '4 min read',
   },
   {
-    tag: 'Regulatory',
-    date: 'July 5, 2025',
-    headline: 'BKG Receives Digital Asset Service Provider Authorization',
-    excerpt: 'Following an extensive compliance review, BKG has been granted DASP authorization, enabling compliant institutional operations across Europe.',
-    readTime: '4 min read',
+    tag: 'IP Licensing',
+    date: 'April 2025',
+    headline: 'Category A Exclusive US Licence Executed with BKW Tech Pte Ltd',
+    excerpt: 'Strategic JV Framework Agreement secures exclusive US operating rights for NANO TECH SP Z O O electrochemical IP across Nevada mining operations.',
+    readTime: '2 min read',
   },
 ];
 

@@ -17,17 +17,17 @@
   top: calc(var(--nav-height) + 40px);
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   padding: 20px;
 }
 
 .sidebarTitle {
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 9.5px;
+  font-weight: 500;
   text-transform: uppercase;
   color: var(--gold-light);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   margin-bottom: 14px;
 }
 
@@ -40,18 +40,19 @@
 
 .sidebarLink {
   display: block;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text);
   text-decoration: none;
   padding: 8px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   transition: all 0.2s ease;
 }
 
 .sidebarLink:hover, .sidebarActive {
-  background: rgba(211, 162, 78, 0.15);
-  color: var(--gold-light);
+  background: rgba(201, 163, 90, 0.12);
+  color: var(--ivory);
   border: 1px solid var(--line-strong);
 }
 
@@ -59,9 +60,9 @@
 .article {
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   padding: clamp(2rem, 5vw, 3.5rem);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 163, 90, 0.08);
 }
 
 .header {
@@ -72,7 +73,7 @@
 
 .updated {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--text-faint);
   margin-top: 8px;
 }
@@ -84,15 +85,17 @@
 }
 
 .section h2 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ivory);
   margin-bottom: 10px;
 }
 
 .section p {
+  font-family: var(--font-sans);
   font-size: 0.95rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.7;
 }
 
@@ -105,3 +108,4 @@
     position: static;
   }
 }
+

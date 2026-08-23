@@ -15,10 +15,10 @@ const WALLET_PROVIDERS = [
 ];
 
 const TRANSACTIONS = [
-  { id: 'tx-1', type: 'Reward Distributed', bkgt: '+142.50 BKGT', usd: '+$405.70', date: 'Aug 17, 2025 · 14:22 UTC', hash: '0x8f2a...91ce', status: 'Confirmed' },
-  { id: 'tx-2', type: 'Quarterly Gold Audit Verification', bkgt: '12,800 kg', usd: '100% Backed', date: 'Aug 15, 2025 · 09:00 UTC', hash: '0x3c1b...724a', status: 'Oracle Verified' },
-  { id: 'tx-3', type: 'Buyback & Burn Event #4', bkgt: '-450,000 BKGT', usd: '$1.28M Deflationary', date: 'Aug 01, 2025 · 18:45 UTC', hash: '0x991e...44ff', status: 'Burned' },
-  { id: 'tx-4', type: 'Token Purchase (Uniswap v3)', bkgt: '+5,000.00 BKGT', usd: '$14,235.00', date: 'Jul 28, 2025 · 11:15 UTC', hash: '0x12bb...882c', status: 'Confirmed' },
+  { id: 'tx-1', type: 'On-Chain NSR Royalty Settlement', bkg: '+142.50 BKG', usd: '+$405.70', date: 'Aug 17, 2026 · 14:22 UTC', hash: '0x8f2a...91ce', status: 'Confirmed' },
+  { id: 'tx-2', type: 'Sulbet 77 MPa Batch Verification', bkg: '77 MPa Concrete', usd: 'WAT Certified', date: 'Aug 15, 2026 · 09:00 UTC', hash: '0x3c1b...724a', status: 'Oracle Verified' },
+  { id: 'tx-3', type: 'Quarterly NSR Buyback & Burn', bkg: '-450,000 BKG', usd: '$1.28M Deflationary', date: 'Aug 01, 2026 · 18:45 UTC', hash: '0x991e...44ff', status: 'Burned' },
+  { id: 'tx-4', type: 'PCE Bullion Yield Recorded', bkg: '99.99% Purity', usd: 'ASTM B562 Grade 1', date: 'Jul 28, 2026 · 11:15 UTC', hash: '0x12bb...882c', status: 'Confirmed' },
 ];
 
 export default function DashboardPage() {
@@ -27,17 +27,29 @@ export default function DashboardPage() {
   const [stakeAmount, setStakeAmount] = useState<number>(5000);
   const [stakeDuration, setStakeDuration] = useState<number>(12); // months
 
+  const handleStakeChange = (val: number) => {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return;
+    setStakeAmount(Math.max(1000, Math.min(50000, num)));
+  };
+
+  const handleDurationChange = (months: number) => {
+    if ([3, 6, 12].includes(months)) {
+      setStakeDuration(months);
+    }
+  };
+
   const walletAddress = '0x71C...4e92';
-  const holdingsBKGT = 15420;
+  const holdingsBKG = 15420;
   const tokenPriceUSD = 2.847;
-  const totalUSD = (holdingsBKGT * tokenPriceUSD).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const goldMassGrams = (holdingsBKGT * 0.0436).toFixed(2);
+  const totalUSD = (holdingsBKG * tokenPriceUSD).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const goldMassGrams = (holdingsBKG * 0.0436).toFixed(2);
   const goldMassOz = (parseFloat(goldMassGrams) / 31.1035).toFixed(2);
 
   // Staking yield calculation
   const aprPct = stakeDuration === 3 ? 4.5 : stakeDuration === 6 ? 6.2 : 8.4;
-  const estimatedYieldBKGT = ((stakeAmount * (aprPct / 100) * (stakeDuration / 12))).toFixed(2);
-  const estimatedYieldUSD = (parseFloat(estimatedYieldBKGT) * tokenPriceUSD).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const estimatedYieldBKG = ((stakeAmount * (aprPct / 100) * (stakeDuration / 12))).toFixed(2);
+  const estimatedYieldUSD = (parseFloat(estimatedYieldBKG) * tokenPriceUSD).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <>
@@ -87,9 +99,9 @@ export default function DashboardPage() {
           <div className={styles.metricsGrid}>
             <ScrollReveal delay={50}>
               <SpotlightCard className={styles.metricCard} spotlightColor="rgba(232, 184, 75, 0.2)">
-                <span className={styles.metricLabel}>Your BKGT Balance</span>
+                <span className={styles.metricLabel}>Your BKG Balance</span>
                 <div className={styles.metricValue}>
-                  {isConnected ? `${holdingsBKGT.toLocaleString('en-US')} BKGT` : '••••••'}
+                  {isConnected ? `${holdingsBKG.toLocaleString('en-US')} BKG` : '••••••'}
                 </div>
                 <span className={styles.metricSub}>
                   {isConnected ? `≈ $${totalUSD} USD` : 'Connect wallet to view'}
@@ -111,26 +123,26 @@ export default function DashboardPage() {
 
             <ScrollReveal delay={150}>
               <SpotlightCard className={styles.metricCard} spotlightColor="rgba(16, 185, 129, 0.2)">
-                <span className={styles.metricLabel}>Global Reserve Backing</span>
-                <div className={styles.metricValue}>100.00%</div>
+                <span className={styles.metricLabel}>Nevada Platform Scaling</span>
+                <div className={styles.metricValue}>2,600 TPD</div>
                 <span className={styles.metricSub}>
-                  12,800 kg Total Reserves Verified
+                  Vander & Lincoln 1 Mines (Model v3.0d)
                 </span>
               </SpotlightCard>
             </ScrollReveal>
 
             <ScrollReveal delay={200}>
               <SpotlightCard className={styles.metricCard} spotlightColor="rgba(245, 217, 138, 0.2)">
-                <span className={styles.metricLabel}>Live Gold Peg (XAU)</span>
-                <div className={styles.metricValue}>$2,031.40</div>
+                <span className={styles.metricLabel}>Gold Spot Price (XAU)</span>
+                <div className={styles.metricValue}>$4,400.00</div>
                 <span className={styles.metricSub}>
-                  Chainlink Oracle · Sub-second update
+                  August 2026 Spot · Kitco/Umicore Feed
                 </span>
               </SpotlightCard>
             </ScrollReveal>
           </div>
 
-          {/* ── Two Column: Staking Simulator & Proof of Reserves (Matching Interactive Simulator Card) ── */}
+          {/* ── Two Column: Staking Simulator & Proof of Reserves ── */}
           <div className={styles.contentLayout}>
             {/* Left: Staking Simulator */}
             <ScrollReveal delay={250}>
@@ -150,7 +162,7 @@ export default function DashboardPage() {
                 <div className={styles.sliderSection}>
                   <div className={styles.sliderLabelRow}>
                     <span className={styles.sliderLabel}>Stake Amount</span>
-                    <span className={styles.sliderValue}>{stakeAmount.toLocaleString('en-US')} BKGT</span>
+                    <span className={styles.sliderValue}>{stakeAmount.toLocaleString('en-US')} BKG</span>
                   </div>
                   <input
                     type="range"
@@ -158,14 +170,14 @@ export default function DashboardPage() {
                     max="50000"
                     step="500"
                     value={stakeAmount}
-                    onChange={(e) => setStakeAmount(Number(e.target.value))}
+                    onChange={(e) => handleStakeChange(Number(e.target.value))}
                     className={styles.rangeInput}
-                    aria-label="BKGT Staking Amount Slider"
+                    aria-label="BKG Staking Amount Slider"
                   />
                   <div className={styles.sliderTicks}>
-                    <span>1,000 BKGT</span>
-                    <span>25,000 BKGT</span>
-                    <span>50,000 BKGT</span>
+                    <span>1,000 BKG</span>
+                    <span>25,000 BKG</span>
+                    <span>50,000 BKG</span>
                   </div>
 
                   {/* Lock Duration Selector */}
@@ -176,7 +188,7 @@ export default function DashboardPage() {
                         <button
                           key={m}
                           type="button"
-                          onClick={() => setStakeDuration(m)}
+                          onClick={() => handleDurationChange(m)}
                           className={`${styles.durBtn} ${stakeDuration === m ? styles.durBtnActive : ''}`}
                         >
                           {m} Months ({m === 3 ? '4.5%' : m === 6 ? '6.2%' : '8.4%'} APR)
@@ -190,13 +202,13 @@ export default function DashboardPage() {
                 <div className={styles.calcResults}>
                   <div className={styles.resultBox}>
                     <span className={styles.resultLabel}>Estimated Token Yield</span>
-                    <span className={styles.resultNumber}>+{estimatedYieldBKGT} BKGT</span>
+                    <span className={styles.resultNumber}>+{estimatedYieldBKG} BKG</span>
                     <span className={styles.resultSub}>Based on {aprPct}% Annualized APR</span>
                   </div>
                   <div className={styles.resultBox}>
                     <span className={styles.resultLabel}>Estimated Asset Value</span>
                     <span className={styles.resultNumber}>+${estimatedYieldUSD}</span>
-                    <span className={styles.resultSub}>Based on $2.847 / BKGT</span>
+                    <span className={styles.resultSub}>Based on $2.847 / BKG</span>
                   </div>
                 </div>
 
@@ -204,10 +216,10 @@ export default function DashboardPage() {
                 <div className={styles.calcFooter}>
                   <div className={styles.calcProofItem}>
                     <span className={styles.calcProofDot} />
-                    <span>Compounding Yield: <strong>Quarterly Automated Buyback & Burn</strong></span>
+                    <span>Compounding Yield: <strong>On-Chain NSR Buyback & Burn</strong></span>
                   </div>
                   <button className="btn btn-primary btn-lg" style={{ width: '100%', marginTop: '14px' }}>
-                    Stake BKGT for Gold Yield →
+                    Stake BKG for Gold Yield →
                   </button>
                 </div>
               </SpotlightCard>
@@ -221,39 +233,39 @@ export default function DashboardPage() {
                     <span className={styles.calcBadge}>On-Chain Proof</span>
                     <span className={styles.calcLive}>● Live Telemetry</span>
                   </div>
-                  <h3 className={styles.calcHeading}>Reserve Telemetry & Vault Hash</h3>
+                  <h3 className={styles.calcHeading}>3Zero Operational Telemetry</h3>
                   <p className={styles.calcSub}>
-                    Direct cryptographic verification of physical gold bullion stored in regulated global vaults.
+                    Direct cryptographic verification of 3Zero closed-loop mining telemetry and PSV Nevada operations.
                   </p>
                 </div>
 
                 <div className={styles.telemetryRows}>
                   <div className={styles.teleRow}>
-                    <span className={styles.teleLabel}>Active Mines in Pool:</span>
-                    <span className={styles.teleVal}>3 (Ghana, Kazakhstan, Peru)</span>
+                    <span className={styles.teleLabel}>Active Nevada Concessions:</span>
+                    <span className={styles.teleVal}>Vander Mine & Lincoln 1 Mine</span>
                   </div>
                   <div className={styles.teleRow}>
-                    <span className={styles.teleLabel}>Total Vaulted Bullion:</span>
-                    <span className={styles.teleValGold}>12,800.00 kg</span>
+                    <span className={styles.teleLabel}>Pre-Concentration (EDMSU):</span>
+                    <span className={styles.teleValGold}>50 t/h · 15 kW · 0L Water</span>
                   </div>
                   <div className={styles.teleRow}>
-                    <span className={styles.teleLabel}>Last Audit Certificate:</span>
-                    <span className={styles.teleVal}>Bureau Veritas · Q2 2025</span>
+                    <span className={styles.teleLabel}>Refinery Efficiency (PCE):</span>
+                    <span className={styles.teleVal}>&gt;98% Current Efficiency · 0 Cyanide</span>
                   </div>
                   <div className={styles.teleRow}>
-                    <span className={styles.teleLabel}>Oracle Feed:</span>
-                    <span className={styles.teleValMono}>Chainlink XAU/USD / ETH</span>
+                    <span className={styles.teleLabel}>Tailings Conversion (Sulbet):</span>
+                    <span className={styles.teleValMono}>100% Converted · 77 MPa Concrete</span>
                   </div>
                   <div className={styles.teleRow}>
-                    <span className={styles.teleLabel}>Smart Contract Hash:</span>
-                    <span className={styles.teleValMono}>0x3F8a...9B1E</span>
+                    <span className={styles.teleLabel}>Digital Twin / NSR Engine:</span>
+                    <span className={styles.teleValMono}>WO2015/142160 Osman Patent</span>
                   </div>
                 </div>
 
                 <div className={styles.calcFooter}>
                   <div className={styles.calcProofItem}>
                     <span className={styles.calcProofDot} />
-                    <span>Independent Assays: <strong>Bureau Veritas & SGS Group</strong></span>
+                    <span>Industrial Validation: <strong>KGHM Polska Miedź & ENAMI Chile</strong></span>
                   </div>
                   <Link href="/certifications" className="btn btn-primary btn-lg" style={{ width: '100%', marginTop: '14px' }}>
                     View Official Audit Certificates →
@@ -290,7 +302,7 @@ export default function DashboardPage() {
                     {TRANSACTIONS.map((tx) => (
                       <tr key={tx.id}>
                         <td className={styles.txType}>{tx.type}</td>
-                        <td className={styles.txBkgt}>{tx.bkgt}</td>
+                        <td className={styles.txBkg}>{tx.bkg}</td>
                         <td className={styles.txUsd}>{tx.usd}</td>
                         <td className={styles.txDate}>{tx.date}</td>
                         <td className={styles.txHash}>
@@ -326,7 +338,7 @@ export default function DashboardPage() {
               </button>
             </div>
             <p className={styles.modalSub}>
-              Connect your secure wallet to access your BKGT holdings, execute staking, and verify your gold backing.
+              Connect your secure wallet to access your BKG holdings, execute staking, and verify your gold backing.
             </p>
 
             <div className={styles.walletList}>

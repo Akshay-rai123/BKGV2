@@ -7,11 +7,11 @@ import SpotlightCard from '@/lib/motion/SpotlightCard';
 import ScrollReveal from '@/lib/motion/ScrollReveal';
 
 const ALLOCATIONS = [
-  { id: 'public', label: 'Public Sale', pct: 40, tokens: '40,000,000', color: '#C8973A', vesting: 'No lock-up, immediate circulation' },
-  { id: 'reserve', label: 'Reserve Fund', pct: 20, tokens: '20,000,000', color: '#E8B84B', vesting: '24-month locked treasury backing' },
-  { id: 'team', label: 'Team & Advisors', pct: 15, tokens: '15,000,000', color: '#8C6826', vesting: '36-month linear vesting, 12-month cliff' },
-  { id: 'ecosystem', label: 'Ecosystem Growth', pct: 15, tokens: '15,000,000', color: '#10B981', vesting: '18-month gradual development release' },
-  { id: 'partners', label: 'Strategic Partners', pct: 10, tokens: '10,000,000', color: '#F5D98A', vesting: '12-month lock, 12-month linear vesting' },
+  { id: 'public', label: 'Public Sale', pct: 40, tokens: '40,000,000', color: '#C9A35A', vesting: 'No lock-up, immediate circulation' },
+  { id: 'reserve', label: 'Reserve Fund', pct: 20, tokens: '20,000,000', color: '#DFBE7D', vesting: '24-month locked treasury backing' },
+  { id: 'team', label: 'Team & Advisors', pct: 15, tokens: '15,000,000', color: '#8C6E33', vesting: '36-month linear vesting, 12-month cliff' },
+  { id: 'ecosystem', label: 'Ecosystem Growth', pct: 15, tokens: '15,000,000', color: '#6A5B40', vesting: '18-month gradual development release' },
+  { id: 'partners', label: 'Strategic Partners', pct: 10, tokens: '10,000,000', color: '#E5D1AA', vesting: '12-month lock, 12-month linear vesting' },
 ];
 
 export default function TokenomicsSnapshot() {
@@ -31,13 +31,13 @@ export default function TokenomicsSnapshot() {
       <div className="container">
         <ScrollReveal>
           <div className={styles.headerBlock}>
-            <p className="section-label">// 02 · ON-CHAIN TOKENOMICS</p>
+            <p className={styles.sectionLabel}>// 02 · ON-CHAIN TOKENOMICS & NSR</p>
             <h2 id="tokenomics-heading">
               Transparent <span className="text-gold">Token Distribution</span>
             </h2>
             <p className={styles.lead}>
-              BKGT is engineered for institutional sustainability and deflationary appreciation.
-              Fixed 100M total supply with quarterly automated buyback-and-burn mechanics.
+              BKG is directly backed by physical bullion from PSV Nevada and global 3Zero operations.
+              Fixed 100M total supply with quarterly automated buyback-and-burn mechanics powered by on-chain NSR royalties.
             </p>
           </div>
         </ScrollReveal>
@@ -55,7 +55,7 @@ export default function TokenomicsSnapshot() {
                 <div className={styles.donutHole}>
                   <span className={styles.donutBadge}>{activeAlloc.pct}%</span>
                   <span className={styles.donutLabel}>{activeAlloc.label}</span>
-                  <span className={styles.donutSub}>{activeAlloc.tokens} BKGT</span>
+                  <span className={styles.donutSub}>{activeAlloc.tokens} BKG</span>
                 </div>
               </div>
 
@@ -92,7 +92,7 @@ export default function TokenomicsSnapshot() {
                           <span className={styles.legendLabel}>{a.label}</span>
                         </div>
                         <div className={styles.legendMetrics}>
-                          <span className={styles.legendTokens}>{a.tokens} BKGT</span>
+                          <span className={styles.legendTokens}>{a.tokens} BKG</span>
                           <span className={styles.legendPct}>{a.pct}%</span>
                         </div>
                       </div>

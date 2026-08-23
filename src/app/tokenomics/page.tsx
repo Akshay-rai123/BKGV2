@@ -16,20 +16,39 @@ const ALLOCATIONS = [
   { label: 'Strategic Institutional Partners', pct: 10, tokens: '10,000,000', color: '#F5D98A', vesting: '12-month lock followed by 12-month linear vesting schedule.' },
 ];
 
-const TOKEN_FACTS = [
-  { label: 'Token Name', value: 'BKG Gold Token' },
-  { label: 'Ticker Symbol', value: 'BKGT' },
-  { label: 'Token Standard', value: 'ERC-20 (Ethereum)' },
-  { label: 'Total Supply Cap', value: '100,000,000 BKGT (Fixed)' },
-  { label: 'Circulating Supply', value: '42,500,000 BKGT' },
-  { label: 'Smart Contract', value: '0x3F8aD19a27c09E973bA613E994B69Ac3f08B9B1E', mono: true },
-  { label: 'Custody Framework', value: 'Fireblocks Institutional Multi-Sig' },
-  { label: 'Deflationary Model', value: 'Quarterly Net-Revenue Buyback & Burn' },
+interface TokenFact {
+  label: string;
+  value: string;
+  mono?: boolean;
+}
+
+const TOKEN_FACTS: TokenFact[] = [
+  { label: 'Token Name', value: 'BKG Sovereign Gold Token' },
+  { label: 'Ticker Symbol', value: 'BKG' },
+  { label: 'Asset Backing', value: '3Zero EcoMining™ (Vander & Lincoln 1 Mines)' },
+  { label: 'Gold Purity Standard', value: '99.99% ASTM B562 Grade 1' },
+  { label: 'Total Supply Cap', value: '100,000,000 BKG (Fixed Cap)' },
+  { label: 'On-Chain NSR Protocol', value: 'Digital Twin Telemetry (WO2015/142160)', mono: true },
+  { label: 'Operational Scaling', value: '100 → 2,600 TPD (Model v3.0d)' },
+  { label: 'Secondary Revenue', value: 'Sulbet 77 MPa Polymer Concrete Sales' },
+  { label: 'Deflationary Model', value: 'On-Chain Net Smelter Return (NSR) Buyback' },
 ];
 
 export default function TokenomicsPage() {
   const [selectedAlloc, setSelectedAlloc] = useState<number>(0);
   const [burnSimQuarter, setBurnSimQuarter] = useState<number>(4);
+
+  const handleQuarterChange = (val: number) => {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return;
+    setBurnSimQuarter(Math.max(1, Math.min(12, num)));
+  };
+
+  const handleSelectAlloc = (idx: number) => {
+    if (idx >= 0 && idx < ALLOCATIONS.length) {
+      setSelectedAlloc(idx);
+    }
+  };
 
   // Conic gradient calculation
   let cumulative = 0;
@@ -53,11 +72,11 @@ export default function TokenomicsPage() {
         <header className={styles.pageHeader}>
           <div className="container">
             <ScrollReveal>
-              <p className="section-label">// MATHEMATICAL SPECIFICATION</p>
-              <h1>BKGT <span className="text-gold">Tokenomics</span></h1>
+              <p className="section-label">// ON-CHAIN NSR & REVENUE ARCHITECTURE</p>
+              <h1>BKG <span className="text-gold">Tokenomics</span></h1>
               <p className={styles.headerSub}>
-                A transparent, mathematically auditable distribution model engineered to preserve capital,
-                compound physical gold backing, and enforce sustainable deflationary mechanics.
+                A transparent, mathematically auditable distribution model backed by PSV Nevada commercial bullion production,
+                on-chain Net Smelter Return (NSR) royalties, and secondary Sulbet construction revenues.
               </p>
             </ScrollReveal>
           </div>
@@ -102,7 +121,7 @@ export default function TokenomicsPage() {
                         key={a.label}
                         className={`${styles.allocationRow} ${selectedAlloc === idx ? styles.allocationActive : ''}`}
                         spotlightColor={a.color}
-                        onClick={() => setSelectedAlloc(idx)}
+                        onClick={() => handleSelectAlloc(idx)}
                       >
                         <div className={styles.allocationHeader}>
                           <div className={styles.labelBlock}>
@@ -110,7 +129,7 @@ export default function TokenomicsPage() {
                             <span className={styles.allocationLabel}>{a.label}</span>
                           </div>
                           <div className={styles.metricBlock}>
-                            <span className={styles.allocationTokens}>{a.tokens} BKGT</span>
+                            <span className={styles.allocationTokens}>{a.tokens} BKG</span>
                             <span className={styles.allocationPct}>{a.pct}%</span>
                           </div>
                         </div>
@@ -154,15 +173,15 @@ export default function TokenomicsPage() {
             <ScrollReveal>
               <div className={styles.burnLayout}>
                 <div className={styles.burnInfo}>
-                  <p className="section-label">// VALUE ACCRUAL MECHANISM</p>
-                  <h2 id="burn-heading">Quarterly <span className="text-gold">Deflationary Burn</span></h2>
+                  <p className="section-label">// ON-CHAIN NSR VALUE ACCRUAL</p>
+                  <h2 id="burn-heading">Quarterly <span className="text-gold">NSR Deflationary Burn</span></h2>
                   <p className={styles.burnLead}>
-                    BKG dedicates a fixed percentage of mining revenues and platform fees to buy back BKGT from open markets
-                    and burn it permanently on-chain.
+                    BKG smart contracts execute automated buybacks and permanent on-chain burns funded by real-time Net Smelter Returns (NSR)
+                    and secondary Sulbet building material revenue.
                   </p>
                   <p className={styles.burnSub}>
-                    Because our physical gold reserves remain locked in custody while circulating supply contracts,
-                    every remaining BKGT token gains an increasing backing share of physical gold over time.
+                    As PSV Nevada throughput scales from 100 TPD to 2,600 TPD generating $295.4M Year 2 EBITDA,
+                    buyback volume accelerates while locked bullion backing compounds per remaining circulating token.
                   </p>
                 </div>
 
@@ -177,18 +196,19 @@ export default function TokenomicsPage() {
                     min="1"
                     max="12"
                     value={burnSimQuarter}
-                    onChange={(e) => setBurnSimQuarter(Number(e.target.value))}
+                    onChange={(e) => handleQuarterChange(Number(e.target.value))}
                     className={styles.rangeInput}
+                    aria-label="Quarterly Burn Horizon Simulator"
                   />
 
                   <div className={styles.burnMetricsGrid}>
                     <div className={styles.burnMetricItem}>
                       <span className={styles.burnMetricLabel}>Estimated Total Burned</span>
-                      <span className={styles.burnMetricVal}>{simulatedBurn.toLocaleString('en-US')} BKGT</span>
+                      <span className={styles.burnMetricVal}>{simulatedBurn.toLocaleString('en-US')} BKG</span>
                     </div>
                     <div className={styles.burnMetricItem}>
                       <span className={styles.burnMetricLabel}>Remaining Supply</span>
-                      <span className={styles.burnMetricVal}>{remainingSupply.toLocaleString('en-US')} BKGT</span>
+                      <span className={styles.burnMetricVal}>{remainingSupply.toLocaleString('en-US')} BKG</span>
                     </div>
                     <div className={styles.burnMetricItem} style={{ gridColumn: 'span 2' }}>
                       <span className={styles.burnMetricLabel}>Gold Backing Increase Per Token</span>

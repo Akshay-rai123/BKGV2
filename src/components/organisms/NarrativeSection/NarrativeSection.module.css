@@ -9,16 +9,19 @@
 
 .heading {
   margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
   font-size: clamp(2.25rem, 4vw, 3.5rem);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.055em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ivory);
 }
 
 .lead {
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   line-height: 1.7;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .layout {
@@ -37,9 +40,10 @@
 
 .pillarCard {
   padding: 22px 26px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.7), rgba(11, 14, 18, 0.75));
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 .pillarHeader {
@@ -51,24 +55,27 @@
 
 .pillarNum {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--gold-light);
-  background: rgba(211, 162, 78, 0.12);
-  border: 1px solid var(--line);
+  background: rgba(201, 163, 90, 0.12);
+  border: 1px solid var(--line-strong);
   padding: 3px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
 .pillarTitle {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ivory);
 }
 
 .pillarBody {
+  font-family: var(--font-sans);
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.65;
 }
 
@@ -77,8 +84,8 @@
   padding: 28px;
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 .calcTop {
@@ -95,41 +102,43 @@
 .calcBadge {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-light);
-  background: rgba(211, 162, 78, 0.1);
-  border: 1px solid var(--line);
+  background: rgba(201, 163, 90, 0.1);
+  border: 1px solid var(--line-strong);
   padding: 2px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
 }
 
 .calcLive {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   color: #34D399;
 }
 
 .calcHeading {
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ivory);
   margin-bottom: 6px;
 }
 
 .calcSub {
+  font-family: var(--font-sans);
   font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.55;
+  color: var(--text);
+  line-height: 1.6;
 }
 
 /* ── Slider ── */
 .sliderSection {
   margin-bottom: 20px;
-  background: rgba(8, 11, 16, 0.6);
+  background: rgba(10, 10, 10, 0.7);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   padding: 16px;
 }
 
@@ -142,23 +151,23 @@
 
 .sliderLabel {
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
 
 .sliderValue {
   font-family: var(--font-mono);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
   color: var(--gold-light);
 }
 
 .rangeInput {
   width: 100%;
-  height: 6px;
+  height: 4px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-full);
   outline: none;
@@ -168,20 +177,20 @@
 
 .rangeInput::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--gold-light);
-  box-shadow: 0 0 10px var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(201, 163, 90, 0.5);
   cursor: pointer;
-  border: 2px solid #05080c;
+  border: 2px solid #0A0A0A;
 }
 
 .sliderTicks {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
   color: var(--text-faint);
   margin-top: 8px;
 }
@@ -195,9 +204,9 @@
 }
 
 .resultBox {
-  background: rgba(8, 11, 16, 0.8);
+  background: rgba(10, 10, 10, 0.8);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -207,22 +216,22 @@
   font-family: var(--font-mono);
   font-size: 9px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--text-faint);
   margin-bottom: 4px;
 }
 
 .resultNumber {
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ivory);
   line-height: 1.15;
 }
 
 .resultSub {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -238,31 +247,36 @@
   align-items: center;
   gap: 8px;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--text);
+}
+
+.calcProofItem strong {
+  color: var(--ivory);
 }
 
 .calcProofDot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--gold);
 }
 
-/* ── Proof Matrix (design.md Section 6) ── */
+/* ── Proof Matrix ── */
 .proofMatrix {
   margin-top: 4rem;
   padding: 20px 28px;
-  background: rgba(11, 15, 20, 0.5);
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 .proofTitle {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-weight: 400;
   margin-bottom: 14px;
   text-align: center;
 }
@@ -278,13 +292,13 @@
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 400;
+  color: var(--text);
 }
 
 .proofCheck {
   color: #34D399;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 1024px) {
@@ -304,3 +318,4 @@
     grid-template-columns: 1fr;
   }
 }
+

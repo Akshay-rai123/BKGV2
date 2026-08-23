@@ -1,10 +1,10 @@
 .bar {
-  background: rgba(11, 15, 20, 0.9);
+  background: rgba(13, 16, 21, 0.9);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-block: 1px solid var(--line);
   overflow: hidden;
-  padding-block: 1.25rem;
+  padding-block: 1.15rem;
   position: relative;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 }
@@ -58,30 +58,31 @@
 }
 
 .value {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--ivory);
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .badge {
   font-family: var(--font-mono);
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   color: var(--gold-light);
-  background: rgba(211, 162, 78, 0.12);
-  border: 1px solid var(--line);
+  background: rgba(201, 163, 90, 0.12);
+  border: 1px solid var(--line-strong);
   padding: 2px 7px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   text-transform: uppercase;
 }
 
 .label {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-faint);
   white-space: nowrap;
@@ -91,3 +92,4 @@
   0%   { transform: translateX(0); }
   100% { transform: translateX(calc(-100% / 3)); }
 }
+

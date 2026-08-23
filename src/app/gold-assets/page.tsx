@@ -11,53 +11,82 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 const MINES = [
   {
     id: 1,
-    name: 'Concession Alpha · Tarkwa Basin',
-    region: 'Western Region, Ghana',
-    reserves: '6,200 kg',
-    grade: '2.4 g/t Au',
-    status: 'Active Commercial Extraction',
-    lastAudit: 'June 2025',
-    auditor: 'Bureau Veritas',
-    coords: '5.3018° N, 1.9930° W',
-    annualYield: '1,450 kg/yr',
-    pctOfTotal: 48.4,
-    description: 'High-grade open-pit and underground gold concession operating under long-term mineral rights granted by the Minerals Commission of Ghana.',
+    name: 'Vander Mine · The Cash Bridge',
+    region: 'Nevada, USA (Surface-Accessible)',
+    reserves: '46,750 t (Y1) · 165,000 t (Y2)',
+    grade: '9.0 g/t Au · 6.0 oz/t Ag',
+    status: 'High-Grade Commercial Bridge',
+    lastAudit: 'August 2026 Model v3.0d',
+    auditor: 'US GAAP v3.0d / PSV Nevada',
+    coords: 'Mine-Gate Value >$1,100 / t',
+    annualYield: '100 → 600 TPD Scaling',
+    pctOfTotal: 24.0,
+    costPerTonne: '$280 / tonne blended',
+    description: 'High-grade surface-accessible deposit that self-funds enterprise development by generating immediate, robust operational cash flow starting in Month 3 of operations.',
   },
   {
     id: 2,
-    name: 'Concession Beta · Stepnogorsk District',
-    region: 'Akmola Region, Kazakhstan',
-    reserves: '4,100 kg',
-    grade: '3.1 g/t Au',
-    status: 'Active Commercial Extraction',
-    lastAudit: 'May 2025',
-    auditor: 'SGS Group',
-    coords: '52.3512° N, 71.8845° E',
-    annualYield: '980 kg/yr',
-    pctOfTotal: 32.0,
-    description: 'Tier-1 refractory ore deposit with established state-of-the-art carbon-in-leach processing facility and strict environmental compliance.',
+    name: 'Lincoln 1 Mine · The Growth Engine',
+    region: 'Nevada, USA (Underground-Accessible)',
+    reserves: '88,825 t (Y1) · 522,500 t (Y2)',
+    grade: '5.0 g/t Au · 7.0 oz/t Ag',
+    status: 'Primary Volume Scaling Engine',
+    lastAudit: 'August 2026 Model v3.0d',
+    auditor: 'US GAAP v3.0d / PSV Nevada',
+    coords: 'Underground Ore Body',
+    annualYield: '20 → 2,000 TPD Scaling',
+    pctOfTotal: 76.0,
+    costPerTonne: '$245 / tonne blended',
+    description: 'High-volume underground deposit driving hyper-scale to 2,600 TPD combined design capacity, unlocking $295.4M Year 2 EBITDA with superior operating leverage.',
   },
   {
     id: 3,
-    name: 'Concession Gamma · Pataz Province',
-    region: 'La Libertad, Peru',
-    reserves: '2,500 kg',
-    grade: '1.8 g/t Au',
-    status: 'Development & Expansion',
-    lastAudit: 'July 2025',
-    auditor: 'Bureau Veritas',
-    coords: '7.7342° S, 77.5891° W',
-    annualYield: '620 kg/yr (Projected)',
-    pctOfTotal: 19.6,
-    description: 'Vein-hosted high-sulfidation gold system undergoing secondary exploration with significant upside reserve expansion potential.',
+    name: 'Newcastle Claim · $524B Inferred Resource',
+    region: 'Nevada, USA (10,000,000 Feed Tons)',
+    reserves: '$523.95 Billion Gross In-Situ',
+    grade: '0.618 oz/t Au · 7.1 oz/t Ag · PGM Rich',
+    status: 'Inferred Resource Asset Base',
+    lastAudit: 'August 17, 2026 Spot Deck',
+    auditor: 'Kitco / Umicore / JM Bullion Deck',
+    coords: 'Newcastle Mining Concession',
+    annualYield: '6.45M oz Au · 74.1M oz Ag · 31.3M oz Ir',
+    pctOfTotal: 100.0,
+    costPerTonne: 'Multi-Metal PGM & Au Endowment',
+    description: 'Major multi-metal deposit comprising $33.28B in Gold & Silver, and $490.67B in Platinum Group Metals (Iridium $247.4B, Rhodium $147.0B, Platinum $88.2B, Palladium $8.1B).',
   },
 ];
 
-const AUDIT_TRAIL = [
-  { date: 'Q2 2025', auditor: 'Bureau Veritas', total: '12,800 kg', certId: 'BV-GOLD-2025-Q2', hash: '0x4e29...912a', verified: true },
-  { date: 'Q1 2025', auditor: 'SGS Group', total: '11,400 kg', certId: 'SGS-XAU-2025-Q1', hash: '0x7b11...33d8', verified: true },
-  { date: 'Q4 2024', auditor: 'Bureau Veritas', total: '9,800 kg', certId: 'BV-GOLD-2024-Q4', hash: '0x1c88...66fa', verified: true },
-  { date: 'Q3 2024', auditor: 'SGS Group', total: '8,200 kg', certId: 'SGS-XAU-2024-Q3', hash: '0x9d44...21b0', verified: true },
+const NEWCASTLE_METALS = [
+  { metal: 'Gold (Au)', recoveryOz: '6,451,920 oz', price: '$4,400 / oz', grossValue: '$28.39 Billion', change: '+193.3%' },
+  { metal: 'Silver (Ag)', recoveryOz: '74,124,000 oz', price: '$66 / oz', grossValue: '$4.89 Billion', change: '+266.7%' },
+  { metal: 'Iridium (Ir)', recoveryOz: '31,320,000 oz', price: '$7,900 / oz', grossValue: '$247.43 Billion', change: '+426.7%' },
+  { metal: 'Rhodium (Rh)', recoveryOz: '16,704,000 oz', price: '$8,800 / oz', grossValue: '$147.00 Billion', change: '-25.4%' },
+  { metal: 'Platinum (Pt)', recoveryOz: '50,112,000 oz', price: '$1,760 / oz', grossValue: '$88.20 Billion', change: '+76.0%' },
+  { metal: 'Palladium (Pd)', recoveryOz: '6,055,200 oz', price: '$1,330 / oz', grossValue: '$8.05 Billion', change: '-50.7%' },
+];
+
+const COMPARISON_ROWS = [
+  { param: 'Water Consumption', threeZero: 'ZERO (fully dry EDMSU process)', conv: 'Millions of litres/yr; contaminated effluent' },
+  { param: 'Cyanide Usage', threeZero: 'ZERO (thiourea/glycine reagents)', conv: 'Tonnes of sodium cyanide/yr; lethal toxicity' },
+  { param: 'Tailings Disposal', threeZero: 'ZERO waste — Sulbet 77 MPa concrete', conv: 'Tailings dams; catastrophic failure risks' },
+  { param: 'Refractory Gold Recovery', threeZero: '88–94% recovery rate', conv: '45–65% with cyanide' },
+  { param: 'Refined Gold Purity', threeZero: '99.9–99.99% (ASTM B562 Grade 1)', conv: 'Variable; requires secondary refinery' },
+  { param: 'Energy (Pre-Concentration)', threeZero: '15 kW per 50 t/h (EDMSU)', conv: '200–500 kW per 50 t/h (flotation)' },
+  { param: 'Processing Timeline', threeZero: 'Hours (PCE + Sulbet 1-2h cure)', conv: 'Weeks to months (heap leaching)' },
+  { param: 'Deployment Speed', threeZero: 'Containerised modular — 48 hours', conv: 'Fixed plant; 12–24 months construction' },
+  { param: 'Permitting Timeline', threeZero: '45–60 days (Vanderbilt model)', conv: '6–18 months typically' },
+  { param: 'CO₂ Footprint', threeZero: 'Minimal (low power; Sulbet < Portland)', conv: 'High: energy & chemical intensive' },
+  { param: 'ESG Compliance', threeZero: 'Transformative: eliminates top-3 ESG risks', conv: 'Persistent water, cyanide, dam risks' },
+  { param: 'Reclamation Liability', threeZero: 'Near-zero: 0 tailings, 0 contamination', conv: 'Millions to billions in bonded liabilities' },
+  { param: 'Secondary Revenue', threeZero: 'High-strength 77 MPa Sulbet sales', conv: 'None — waste is a pure cost center' },
+  { param: 'Data Integrity', threeZero: 'Blockchain-verified, on-chain NSR', conv: 'Manual reporting; audit-dependent' },
+];
+
+const TIRS_MODULES = [
+  { step: '01', title: 'EDMSU Pre-Concentration', desc: 'Water-free magnetic separation at 3,000 RPM. 50 t/h throughput, 15 kW draw, >70% inert dry backfill.' },
+  { step: '02', title: 'PCE Electrochemical Refining', desc: 'Potential-Controlled Electrolysis with thiourea/glycine. 88–94% recovery, 99.99% ASTM B562 Grade 1 gold.' },
+  { step: '03', title: 'Sulbet Molecular Lock', desc: '100% tailings converted into 77 MPa polymer concrete in 1–2 hours. Exceeds C55 bridge-grade standards with zero water.' },
+  { step: '04', title: 'Digital Twin Telemetry', desc: 'Permissioned blockchain ledger calculating real-time on-chain Net Smelter Returns (NSR) and AI process tuning.' },
 ];
 
 export default function GoldAssetsPage() {
@@ -72,20 +101,20 @@ export default function GoldAssetsPage() {
         <header className={styles.pageHeader}>
           <div className="container">
             <ScrollReveal>
-              <p className="section-label">// PROOF OF PHYSICAL RESERVES</p>
-              <h1>Gold Reserve <span className="text-gold">Portfolio</span></h1>
+              <p className="section-label">// CONCESSION ASSETS & 3ZERO TECHNOLOGY</p>
+              <h1>PSV Nevada & <span className="text-gold">3Zero EcoMining™</span></h1>
               <p className={styles.headerSub}>
-                BKG holds direct operational mining concessions across three continents.
-                Every physical ounce of extracted and vaulted gold is verified quarterly by global testing agencies.
+                Bober Khan Wealth Holdings and BKW Tech license proprietary 3Zero Green Mining IP to PSV Nevada Mining Corp.
+                Scaling from 100 TPD to 2,600 TPD across the Vander and Lincoln 1 mines with zero water, zero cyanide, and zero waste.
               </p>
 
               {/* ── Summary Stats Bar ── */}
               <div className={styles.summaryBar}>
                 {[
-                  { label: 'Total Vaulted Reserves', value: '12,800 kg', sub: '411,530 Troy Oz' },
-                  { label: 'Active Mine Concessions', value: '3 Sites', sub: 'Ghana · Kazakhstan · Peru' },
-                  { label: 'Backing Ratio', value: '100.00%', sub: 'Real-time Oracle feed' },
-                  { label: 'Latest Verification', value: 'Q2 2025', sub: 'Bureau Veritas certified' },
+                  { label: 'Combined Throughput', value: '2,600 TPD', sub: 'Full design capacity' },
+                  { label: 'Year 2 GAAP Revenue', value: '$600.1M', sub: 'GAAP Model v3.0d' },
+                  { label: 'Refractory Au Recovery', value: '88–94%', sub: 'PCE thiourea/glycine' },
+                  { label: 'Newcastle In-Situ Base', value: '$523.95B', sub: 'August 2026 spot deck' },
                 ].map((s) => (
                   <div key={s.label} className={styles.summaryItem}>
                     <span className={styles.summaryValue}>{s.value}</span>
@@ -104,8 +133,8 @@ export default function GoldAssetsPage() {
             <ScrollReveal>
               <div className={styles.sectionHeader}>
                 <div>
-                  <span className="badge badge-gold">Geological Concessions</span>
-                  <h2 id="mines-heading">Operational Mine Concessions</h2>
+                  <span className="badge badge-gold">Nevada Assets</span>
+                  <h2 id="mines-heading">Operational Concessions & Ore Resources</h2>
                 </div>
                 <div className={styles.mineTabs}>
                   {MINES.map((mine) => (
@@ -129,133 +158,122 @@ export default function GoldAssetsPage() {
                   <div>
                     <span className="badge badge-live">{currentMine.status}</span>
                     <h3 className={styles.featuredMineTitle}>{currentMine.name}</h3>
-                    <p className={styles.featuredMineRegion}>📍 {currentMine.region} · Coords: <code>{currentMine.coords}</code></p>
+                    <p className={styles.featuredMineRegion}>📍 {currentMine.region} · <code>{currentMine.coords}</code></p>
                   </div>
                   <div className={styles.reserveCrest}>
-                    <span className={styles.reserveNum}>{currentMine.reserves}</span>
-                    <span className={styles.reserveLabel}>{currentMine.pctOfTotal}% of Total Portfolio</span>
+                    <span className={styles.reserveNum}>{currentMine.annualYield.split(' ')[0]}</span>
+                    <span className={styles.reserveLabel}>{currentMine.annualYield}</span>
                   </div>
                 </div>
 
                 <p className={styles.mineDescription}>{currentMine.description}</p>
 
-                {/* Progress bar of concession weight */}
+                {/* Progress bar */}
                 <div className={styles.weightBarWrap}>
                   <div className={styles.weightBar}>
                     <div className={styles.weightBarFill} style={{ width: `${currentMine.pctOfTotal}%` }} />
                   </div>
                   <div className={styles.weightBarLabels}>
-                    <span>Portfolio Share: <strong>{currentMine.pctOfTotal}%</strong></span>
-                    <span>Annual Extraction Rate: <strong>{currentMine.annualYield}</strong></span>
+                    <span>Target Grade: <strong>{currentMine.grade}</strong></span>
+                    <span>Cost Structure: <strong>{currentMine.costPerTonne}</strong></span>
                   </div>
                 </div>
 
                 {/* Grid of Technical Ore Metrics */}
                 <div className={styles.mineTelemetryGrid}>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Certified Reserves</span>
+                    <span className={styles.teleLabel}>Target Tonnage / Reserves</span>
                     <span className={styles.teleVal}>{currentMine.reserves}</span>
                   </div>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Average Ore Grade</span>
+                    <span className={styles.teleLabel}>Ore Grade (Au / Ag)</span>
                     <span className={styles.teleVal}>{currentMine.grade}</span>
                   </div>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Inspection Authority</span>
+                    <span className={styles.teleLabel}>Operating Model</span>
                     <span className={styles.teleVal}>{currentMine.auditor}</span>
                   </div>
                   <div className={styles.teleBox}>
-                    <span className={styles.teleLabel}>Last Physical Audit</span>
-                    <span className={styles.teleVal}>{currentMine.lastAudit}</span>
+                    <span className={styles.teleLabel}>Blended Unit Cost</span>
+                    <span className={styles.teleVal}>{currentMine.costPerTonne}</span>
                   </div>
                 </div>
+
+                {/* If Newcastle is selected, show metal breakdown table */}
+                {selectedMine === 3 && (
+                  <div className={styles.resourceGrid}>
+                    {NEWCASTLE_METALS.map((m) => (
+                      <div key={m.metal} className={styles.resourceBox}>
+                        <span className={styles.resourceMetal}>{m.metal}</span>
+                        <span className={styles.resourceVal}>{m.grossValue}</span>
+                        <span className={styles.resourceSub}>{m.recoveryOz} @ {m.price} ({m.change})</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </SpotlightCard>
             </ScrollReveal>
           </div>
         </section>
 
-        {/* ── Quarterly Audit Trail ── */}
-        <section className={`section ${styles.auditSection}`} aria-labelledby="audit-heading">
+        {/* ── 15-Parameter Comparison Table ── */}
+        <section className="section" aria-labelledby="compare-heading" style={{ paddingTop: 0 }}>
           <div className="container">
             <ScrollReveal>
-              <div className={styles.auditLayout}>
-                <div className={styles.auditInfo}>
-                  <p className="section-label">// AUDIT INTEGRITY</p>
-                  <h2 id="audit-heading">Quarterly <span className="text-gold">Audit Trail</span></h2>
-                  <p className={styles.auditLead}>
-                    BKG engages internationally recognized independent inspection agencies (Bureau Veritas and SGS Group)
-                    to conduct quarterly on-site assay testing, vault physical weighing, and purity validation.
-                  </p>
-                  <div className={styles.auditStatsBox}>
-                    <div className={styles.auditStatItem}>
-                      <span className={styles.auditStatNum}>100%</span>
-                      <span className={styles.auditStatLabel}>Historical Pass Rate</span>
-                    </div>
-                    <div className={styles.auditStatItem}>
-                      <span className={styles.auditStatNum}>4 Qtrs</span>
-                      <span className={styles.auditStatLabel}>Continuous Verification</span>
-                    </div>
-                  </div>
+              <div className={styles.sectionHeader}>
+                <div>
+                  <span className="badge badge-gold">Technology Benchmark</span>
+                  <h2 id="compare-heading">3Zero EcoMining™ vs. Conventional Mining</h2>
                 </div>
+              </div>
 
-                <div className={styles.auditList}>
-                  {AUDIT_TRAIL.map((a) => (
-                    <SpotlightCard key={a.date} className={styles.auditRow} spotlightColor="rgba(200, 151, 58, 0.18)">
-                      <div className={styles.auditRowTop}>
-                        <div>
-                          <span className={styles.auditDate}>{a.date} Audit Report</span>
-                          <span className={styles.auditCertId}>Cert: {a.certId}</span>
-                        </div>
-                        <span className="badge badge-success">Verified Physical Gold ✓</span>
-                      </div>
-
-                      <div className={styles.auditRowMeta}>
-                        <div>
-                          <span className={styles.metaLabel}>Auditor:</span>{' '}
-                          <span className={styles.metaVal}>{a.auditor}</span>
-                        </div>
-                        <div>
-                          <span className={styles.metaLabel}>Verified Total:</span>{' '}
-                          <span className={styles.metaValGold}>{a.total}</span>
-                        </div>
-                        <div>
-                          <span className={styles.metaLabel}>Hash:</span>{' '}
-                          <code className={styles.hashVal}>{a.hash}</code>
-                        </div>
-                      </div>
-                    </SpotlightCard>
-                  ))}
-                </div>
+              <div className={styles.tableSection}>
+                <table className={styles.compareTable}>
+                  <thead>
+                    <tr>
+                      <th>Parameter</th>
+                      <th>3Zero EcoMining™ (BKW Tech)</th>
+                      <th>Conventional Mining</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPARISON_ROWS.map((row) => (
+                      <tr key={row.param}>
+                        <td className={styles.compareParam}>{row.param}</td>
+                        <td className={styles.compare3Zero}>✓ {row.threeZero}</td>
+                        <td className={styles.compareConv}>{row.conv}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </ScrollReveal>
           </div>
         </section>
 
-        {/* ── 4-Step Peg Mechanics ── */}
-        <section className={`section ${styles.pegSection}`} aria-labelledby="peg-heading">
+        {/* ── TIRS 5-Step Process Circuit ── */}
+        <section className={`section ${styles.pegSection}`} aria-labelledby="tirs-heading">
           <div className="container">
             <ScrollReveal>
               <div className={styles.pegHeader}>
-                <p className="section-label">// ON-CHAIN PEG ARCHITECTURE</p>
-                <h2 id="peg-heading">The Gold-to-Token <span className="text-gold">Peg Mechanism</span></h2>
+                <p className="section-label">// TOTAL INTEGRATED RECOVERY SYSTEM (TIRS)</p>
+                <h2 id="tirs-heading">Closed-Loop <span className="text-gold">TIRS Architecture</span></h2>
                 <p className={styles.pegLead}>
-                  How physical gold from our active mining operations translates into an immutable, liquid digital asset.
+                  Raw Ore → EDMSU (dry separation) → PCE (electrochemical refining) → Sulbet (77 MPa concrete) → Digital Twin (on-chain verification).
+                  Nothing enters a tailings dam. Nothing enters a waterway. Everything is tracked.
                 </p>
               </div>
             </ScrollReveal>
 
-            <div className={styles.pegSteps}>
-              {[
-                { step: '01', title: 'Extraction & Vaulting', desc: 'Raw ore is refined to 99.99% pure bullion and deposited into insured, regulated vaults.' },
-                { step: '02', title: 'Independent Physical Audit', desc: 'Bureau Veritas & SGS physically assay and weigh all bullion, issuing certified proof documents.' },
-                { step: '03', title: 'Decentralized Oracle Feed', desc: 'Chainlink decentralized nodes relay certified reserve weights and cryptographic hashes on-chain.' },
-                { step: '04', title: 'Algorithmic 100% Backing', desc: 'BKGT smart contracts continuously balance circulating supply against verified vault reserves.' },
-              ].map((s, idx) => (
-                <ScrollReveal key={s.step} delay={idx * 100} direction="up">
+            <div className={styles.pegGrid}>
+              {TIRS_MODULES.map((s, idx) => (
+                <ScrollReveal key={s.step} delay={idx * 80} direction="up">
                   <SpotlightCard className={styles.pegCard} spotlightColor="rgba(232, 184, 75, 0.2)">
-                    <span className={styles.pegStepNum}>{s.step}</span>
-                    <h3 className={styles.pegStepTitle}>{s.title}</h3>
-                    <p className={styles.pegStepDesc}>{s.desc}</p>
+                    <div className={styles.pegCardHeader}>
+                      <span className={styles.pegNum}>{s.step}</span>
+                      <h3 className={styles.pegTitle}>{s.title}</h3>
+                    </div>
+                    <p className={styles.pegBody}>{s.desc}</p>
                   </SpotlightCard>
                 </ScrollReveal>
               ))}

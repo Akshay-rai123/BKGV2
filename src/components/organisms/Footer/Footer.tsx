@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import brandLogo from '@/assets/bkg-logo.png';
 import styles from './Footer.module.css';
 
 const FOOTER_LINKS = {
@@ -34,13 +36,23 @@ const SOCIALS = [
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail('');
+    const sanitizedEmail = email.trim().toLowerCase();
+    
+    // RFC 5322 compliant regex check & length boundary
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+    
+    if (!sanitizedEmail || sanitizedEmail.length > 254 || !emailRegex.test(sanitizedEmail)) {
+      setError('Please provide a valid institutional email address.');
+      return;
     }
+
+    setError('');
+    setSubscribed(true);
+    setEmail('');
   };
 
   return (
@@ -53,14 +65,16 @@ export default function Footer() {
           {/* Brand Column */}
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logo} aria-label="BKG Home">
-              <div className={styles.logoBadge}>
-                <span>BKG</span>
-              </div>
-              <span className={styles.logoName}>PLATFORM</span>
+              <Image
+                src={brandLogo}
+                alt="BKG Sovereign Gold"
+                height={42}
+                className={styles.logoImg}
+              />
             </Link>
 
             <p className={styles.tagline}>
-              Institutional gold mining operations bridged into an on-chain, 100% verified digital asset standard.
+              3Zero EcoMining™ — Zero Water, Zero Cyanide, Zero Waste. Proprietary TIRS green mining technology bridged with on-chain sovereign digital asset verification.
             </p>
 
             {/* Newsletter Subscription */}
@@ -76,14 +90,25 @@ export default function Footer() {
                     type="email"
                     placeholder="institutional@fund.com"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError('');
+                    }}
+                    maxLength={254}
                     required
+                    autoComplete="email"
+                    spellCheck="false"
                     className={styles.newsletterInput}
                   />
                   <button type="submit" className="btn btn-primary btn-sm">
                     Subscribe
                   </button>
                 </form>
+              )}
+              {error && (
+                <p style={{ color: '#ef4444', fontSize: '11px', marginTop: '6px', fontFamily: 'var(--font-mono)' }}>
+                  {error}
+                </p>
               )}
             </div>
 
@@ -125,16 +150,15 @@ export default function Footer() {
         <div className={styles.bottomBar}>
           <div className={styles.bottomLeft}>
             <span className={styles.copy}>
-              © {new Date().getFullYear()} BKG Platform Ltd. All rights reserved.
+              © {new Date().getFullYear()} Bober Khan Wealth Holdings Pte. Ltd. & BKW Tech Pte Ltd. All rights reserved.
             </span>
             <div className={styles.badgeLiveWrap}>
-              <span className="badge badge-live">BKGT Protocol Online</span>
+              <span className="badge badge-live">3Zero Protocol Online</span>
             </div>
           </div>
 
           <p className={styles.disclaimer}>
-            BKGT tokens represent a verifiable fractional claim on physical gold bullion stored in regulated vaults.
-            Digital asset investments carry inherent risks. Physical audits provided by Bureau Veritas & SGS Group.
+            BKG tokens represent a verifiable fractional claim on physical gold bullion produced via the 3Zero EcoMining™ Total Integrated Recovery System (TIRS). Operating rights licensed to PSV Nevada Mining Corp. Digital asset investments carry inherent commodity risks.
           </p>
         </div>
       </div>

@@ -16,19 +16,57 @@ const BKGPlatformBackground = dynamic(
 
 /* Live Telemetry Data */
 const LIVE_METRICS = {
-  bkgtPrice: 2.847,
+  bkgPrice: 2.847,
   change24h: 4.23,
-  goldSpot: 2031.40,
-  reservesKg: '12,800',
-  backingPct: '100.00%',
+  goldSpot: 4400.00,
+  inSituValue: '$523.95B',
+  goldPurity: '99.99%',
+  recoveryRate: '88–94%',
   circulating: '42,500,000',
   totalSupply: '100,000,000',
-  lastAudit: 'Q2 2025 · Bureau Veritas',
+  nevadaThroughput: '100 → 2,600 TPD',
+  patentStatus: 'US Patent Pending · 16 Claims',
 };
+
+function useCountUp(target: number, durationMs = 1400, delayMs = 600, decimals = 2) {
+  const [val, setVal] = useState(target);
+
+  useEffect(() => {
+    let start: number | null = null;
+    let raf = 0;
+    const timeout = setTimeout(() => {
+      const step = (timestamp: number) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / durationMs, 1);
+        // Easing: cubic-bezier out
+        const ease = 1 - Math.pow(1 - progress, 3);
+        setVal(Number((target * ease).toFixed(decimals)));
+
+        if (progress < 1) {
+          raf = requestAnimationFrame(step);
+        } else {
+          setVal(target);
+        }
+      };
+      raf = requestAnimationFrame(step);
+    }, delayMs);
+
+    return () => {
+      clearTimeout(timeout);
+      cancelAnimationFrame(raf);
+    };
+  }, [target, durationMs, delayMs, decimals]);
+
+  return val;
+}
 
 export default function HeroSection() {
   const [mobile, setMobile] = useState(false);
   const [reduced, setReduced] = useState(false);
+
+  const animatedBkgPrice = useCountUp(LIVE_METRICS.bkgPrice, 1200, 700, 3);
+  const animatedChange = useCountUp(LIVE_METRICS.change24h, 1000, 800, 2);
+  const animatedGoldSpot = useCountUp(LIVE_METRICS.goldSpot, 1400, 600, 0);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -54,91 +92,91 @@ export default function HeroSection() {
         <div className={styles.layout}>
           {/* ── Left Column: Editorial & Conversion Narrative ── */}
           <div className={styles.narrativeCol}>
-            {/* Eyebrow Label (design.md Section 2) */}
+            {/* Eyebrow Label */}
             <div className={styles.eyebrowRow}>
-              <span className="badge badge-live">Live Asset</span>
-              <span className={styles.eyebrowText}>BKGT · On-Chain Gold Standard</span>
+              <span className="badge badge-live">3Zero EcoMining™</span>
+              <span className={styles.eyebrowText}>Zero Water · Zero Cyanide · Zero Waste</span>
             </div>
 
-            {/* Headline with Serif Italic Emphasis (design.md Section 2) */}
+            {/* Headline with Serif Italic Emphasis */}
             <h1 className={styles.headline}>
-              Gold, <em>engineered for the chain.</em>
+               Sovereign Gold, <em>engineered for the chain.</em>
             </h1>
 
             {/* Supporting Copy */}
             <p className={styles.subhead}>
-              BKG tokenizes verified physical gold reserves from operational mining concessions directly into BKGT — a transparent, institutionally audited digital asset.
+              Bober Khan Wealth Holdings and BKW Tech deploy the proprietary Total Integrated Recovery System (TIRS) across PSV Nevada and global concessions — tokenizing 99.99% pure gold with zero water and zero cyanide.
             </p>
 
-            {/* Primary Action & Secondary Action (design.md Section 8) */}
+            {/* Primary Action & Secondary Action */}
             <div className={styles.ctaRow}>
               <Link href="/tokenomics" className="btn btn-primary btn-lg">
-                Explore BKGT
+                Explore BKG
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </Link>
               <Link href="/documents" className={styles.secondaryLink}>
-                Whitepaper v2.1 <span className={styles.linkArrow}>→</span>
+                3Zero Tech Explainer <span className={styles.linkArrow}>→</span>
               </Link>
             </div>
 
-            {/* Compact Live Price Oracle Chip (design.md Section 5) */}
+            {/* Compact Live Price Oracle Chip */}
             <div className={styles.priceOracleChip}>
               <div className={styles.priceItem}>
-                <span className={styles.priceLabel}>BKGT / USD</span>
-                <span className={styles.priceValue}>${LIVE_METRICS.bkgtPrice.toFixed(3)}</span>
-                <span className={styles.priceGain}>+{LIVE_METRICS.change24h}%</span>
+                <span className={styles.priceLabel}>BKG / USD</span>
+                <span className={styles.priceValue}>${animatedBkgPrice.toFixed(3)}</span>
+                <span className={styles.priceGain}>+{animatedChange.toFixed(2)}%</span>
               </div>
               <div className={styles.priceDivider} aria-hidden="true" />
               <div className={styles.priceItem}>
                 <span className={styles.priceLabel}>Gold Spot (XAU)</span>
-                <span className={styles.priceValue}>${LIVE_METRICS.goldSpot.toLocaleString('en-US')}/oz</span>
+                <span className={styles.priceValue}>${animatedGoldSpot.toLocaleString('en-US')}/oz</span>
               </div>
               <div className={styles.priceDivider} aria-hidden="true" />
               <div className={styles.priceItem}>
-                <span className={styles.priceLabel}>Reserve Backing</span>
-                <span className={styles.priceRatio}>100.0%</span>
+                <span className={styles.priceLabel}>Gold Purity</span>
+                <span className={styles.priceRatio}>{LIVE_METRICS.goldPurity}</span>
               </div>
             </div>
           </div>
 
-          {/* ── Right Column: Telemetry HUD Cards (design.md Section 5 & 6) ── */}
+          {/* ── Right Column: Telemetry HUD Cards ── */}
           <div className={styles.hudCol}>
             <div className={styles.hudGrid}>
               <SpotlightCard className={styles.hudCard} spotlightColor="rgba(246, 217, 147, 0.2)">
                 <div className={styles.hudHeader}>
-                  <span className={styles.hudTitle}>Reserve Backing</span>
-                  <span className="badge badge-success">100% Certified</span>
+                  <span className={styles.hudTitle}>3Zero Green Mining</span>
+                  <span className="badge badge-success">0L Water · 0 Cyanide</span>
                 </div>
                 <div className={styles.progressBar}>
                   <div className={styles.progressFill} style={{ width: '100%' }} />
                 </div>
                 <div className={styles.hudMetaRow}>
-                  <span className={styles.hudSub}>Reserve: 12,800 kg Vaulted</span>
-                  <span className={styles.hudSub}>42.5M BKGT Circulating</span>
+                  <span className={styles.hudSub}>Refractory Recovery: 88–94%</span>
+                  <span className={styles.hudSub}>Tailings: 100% Sulbet (77 MPa)</span>
                 </div>
               </SpotlightCard>
 
               <SpotlightCard className={styles.hudCard} spotlightColor="rgba(211, 162, 78, 0.2)">
                 <div className={styles.hudHeader}>
-                  <span className={styles.hudTitle}>Proof of Reserves</span>
-                  <span className={styles.hudBadgeMono}>Chainlink Oracle</span>
+                  <span className={styles.hudTitle}>PSV Nevada Platform</span>
+                  <span className={styles.hudBadgeMono}>{LIVE_METRICS.nevadaThroughput}</span>
                 </div>
-                <div className={styles.hudStatBig}>12,800 kg</div>
+                <div className={styles.hudStatBig}>{LIVE_METRICS.inSituValue}</div>
                 <div className={styles.hudMetaRow}>
-                  <span className={styles.hudSub}>3 Active Mine Concessions</span>
-                  <span className={styles.hudSub}>Quarterly Assay Audited</span>
+                  <span className={styles.hudSub}>Vander & Lincoln 1 Mines</span>
+                  <span className={styles.hudSub}>Newcastle Inferred Asset Base</span>
                 </div>
               </SpotlightCard>
 
               <SpotlightCard className={styles.hudCard} spotlightColor="rgba(211, 162, 78, 0.15)">
                 <div className={styles.hudHeader}>
-                  <span className={styles.hudTitle}>Audit & Custody</span>
-                  <span className="badge badge-gold">Q2 2025</span>
+                  <span className={styles.hudTitle}>Proprietary IP & Moat</span>
+                  <span className="badge badge-gold">US Patent Filed</span>
                 </div>
                 <p className={styles.hudDetail}>
-                  Assayed by <strong>Bureau Veritas</strong> & <strong>SGS Group</strong>. Smart contracts formally verified by <strong>CertiK</strong>.
+                  Integrated <strong>EDMSU + PCE + Sulbet + Digital Twin</strong> with 16 novel claims. Validated at <strong>KGHM Polska Miedź</strong> and <strong>ENAMI Chile</strong>.
                 </p>
               </SpotlightCard>
             </div>

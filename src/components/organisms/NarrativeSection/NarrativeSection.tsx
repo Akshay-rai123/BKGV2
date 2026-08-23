@@ -9,37 +9,44 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 const PILLARS = [
   {
     num: '01',
-    title: 'Real Gold. Active Mines.',
-    body: 'BKG owns direct mining concessions across Ghana, Kazakhstan, and Peru. Independent global auditors inspect reserves quarterly, creating an immutable on-chain chain of custody.',
+    title: 'Zero Water — EDMSU Dry Separation',
+    body: 'Electrodynamic Magnetic Separation operates 100% dry at 50 tonnes/hour with twin counter-rotating rotors at 3,000 RPM. Consumes just 15 kW per 50 t/h with zero freshwater intake and zero effluent.',
   },
   {
     num: '02',
-    title: '1 BKGT = Verifiable Gold Claim',
-    body: 'Every token minted is backed 1:1 by physical, vaulted gold bullion. Live backing ratios and reserve hashes are broadcast transparently to Ethereum via decentralized oracles.',
+    title: 'Zero Cyanide — PCE Electrochemistry',
+    body: 'Potential-Controlled Electrolysis replaces lethal cyanide with thiourea/glycine reagents. Delivers 88–94% recovery from refractory ores (vs. 45–65% with cyanide) and 99.99% ASTM B562 Grade 1 purity.',
   },
   {
     num: '03',
-    title: 'Institutional-Grade Custody',
-    body: 'Regulated institutional vaulting partners with multi-signature governance, automated buyback & burn mechanics, and full legal recourse for institutional holders.',
+    title: 'Zero Waste — Sulbet 77 MPa Concrete',
+    body: 'Patented Molecular Lock physically immobilizes 100% of process tailings into certified bridge-grade polymer concrete in 1–2 hours. Eliminates toxic tailings dams and converts waste into secondary revenue.',
   },
 ];
 
 const PROOF_PARTNERS = [
-  'Chainlink Decentralized Oracle',
-  'Bureau Veritas Physical Audits',
-  'SGS Global Inspection',
-  'CertiK Smart Contract Verified',
-  'Fireblocks Institutional Custody',
-  'ISO 27001 Security Standard',
+  'US Utility Patent Application (16 Claims)',
+  'KGHM Polska Miedź Industrial Validation',
+  'ENAMI Chile 2020 Validation',
+  'WAT Tested 77 MPa (Exceeds C55 Concrete)',
+  'Osman Patent WO2015/142160 (Digital Twin)',
+  'Category A Exclusive USA Licence (PSV Nevada)',
 ];
 
 export default function NarrativeSection() {
   const [tokenAmount, setTokenAmount] = useState<number>(5000);
-  const goldPricePerGram = 65.32; // USD approx
-  const gramsPerToken = 0.0436; // 12,800 kg / 100M tokens approx ratio
+
+  const handleTokenChange = (val: number) => {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return;
+    setTokenAmount(Math.max(500, Math.min(100000, num)));
+  };
+
+  const goldPricePerGram = 141.46; // $4,400 / 31.1035g (August 2026 Spot)
+  const gramsPerToken = 0.0436;
   const totalGrams = (tokenAmount * gramsPerToken).toFixed(2);
   const totalOunces = (parseFloat(totalGrams) / 31.1035).toFixed(3);
-  const totalUsdValue = (tokenAmount * 2.847).toLocaleString('en-US', {
+  const totalUsdValue = (parseFloat(totalOunces) * 4400).toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -50,13 +57,13 @@ export default function NarrativeSection() {
         {/* ── Section Header ── */}
         <ScrollReveal>
           <div className={styles.headerBlock}>
-            <p className="section-label">// 01 · INSTITUTIONAL ARCHITECTURE</p>
+            <p className="section-label">// 01 · 3ZERO ECOMINING™ PARADIGM</p>
             <h2 id="narrative-heading" className={styles.heading}>
-              The Bridge Between <span className="text-gold">Physical Gold</span> and Digital Finance
+              The Closed-Loop <span className="text-gold">Total Integrated Recovery</span> System
             </h2>
             <p className={styles.lead}>
-              For millennia, gold has anchored global wealth. BKG makes physical gold programmable,
-              liquid, and verifiable on the blockchain without sacrificing the sovereign security of vaulted hard assets.
+              Conventional mining relies on cyanide leaching, millions of litres of water, and catastrophic tailings dams.
+              BKW Tech’s 3Zero EcoMining platform replaces this outdated paradigm with a closed-loop, zero-emission circuit.
             </p>
           </div>
         </ScrollReveal>
@@ -88,7 +95,7 @@ export default function NarrativeSection() {
                 </div>
                 <h3 className={styles.calcHeading}>Calculate Your Gold Backing</h3>
                 <p className={styles.calcSub}>
-                  Simulate your BKGT holding to calculate the exact physical gold mass and current bullion value.
+                  Simulate your BKG holding to calculate the exact physical gold mass and current bullion value.
                 </p>
               </div>
 
@@ -96,7 +103,7 @@ export default function NarrativeSection() {
               <div className={styles.sliderSection}>
                 <div className={styles.sliderLabelRow}>
                   <span className={styles.sliderLabel}>Holding Amount</span>
-                  <span className={styles.sliderValue}>{tokenAmount.toLocaleString('en-US')} BKGT</span>
+                  <span className={styles.sliderValue}>{tokenAmount.toLocaleString('en-US')} BKG</span>
                 </div>
                 <input
                   type="range"
@@ -104,14 +111,14 @@ export default function NarrativeSection() {
                   max="100000"
                   step="500"
                   value={tokenAmount}
-                  onChange={(e) => setTokenAmount(Number(e.target.value))}
+                  onChange={(e) => handleTokenChange(Number(e.target.value))}
                   className={styles.rangeInput}
-                  aria-label="BKGT Token Amount Slider"
+                  aria-label="BKG Token Amount Slider"
                 />
                 <div className={styles.sliderTicks}>
-                  <span>500 BKGT</span>
-                  <span>50,000 BKGT</span>
-                  <span>100,000 BKGT</span>
+                  <span>500 BKG</span>
+                  <span>50,000 BKG</span>
+                  <span>100,000 BKG</span>
                 </div>
               </div>
 
@@ -125,7 +132,7 @@ export default function NarrativeSection() {
                 <div className={styles.resultBox}>
                   <span className={styles.resultLabel}>Estimated Asset Value</span>
                   <span className={styles.resultNumber}>${totalUsdValue}</span>
-                  <span className={styles.resultSub}>Based on $2.847 / BKGT</span>
+                  <span className={styles.resultSub}>Based on $2.847 / BKG</span>
                 </div>
               </div>
 

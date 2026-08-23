@@ -50,7 +50,7 @@ export default function TermsPage() {
                 <section className={styles.section}>
                   <h2>1. Acceptance of Terms & Governance</h2>
                   <p>
-                    By accessing or interacting with the BKG Platform, its smart contracts, or holding the BKGT digital asset
+                    By accessing or interacting with the BKG Platform, its smart contracts, or holding the BKG digital asset
                     (collectively, the "Platform"), you unequivocally agree to be bound by these Terms of Service.
                     If you do not agree to these terms in their entirety, you are strictly prohibited from using the Platform.
                   </p>
@@ -66,10 +66,10 @@ export default function TermsPage() {
                 </section>
 
                 <section className={styles.section}>
-                  <h2>3. Nature of BKGT & Gold Backing Claims</h2>
+                  <h2>3. Nature of BKG & Gold Backing Claims</h2>
                   <p>
-                    BKGT represents an immutable, fractional claim on physical, vaulted gold bullion certified by independent
-                    third-party assayers (Bureau Veritas and SGS Group). BKGT does not confer equity ownership in the underlying
+                    BKG represents an immutable, fractional claim on physical, vaulted gold bullion certified by independent
+                    third-party assayers (Bureau Veritas and SGS Group). BKG does not confer equity ownership in the underlying
                     mining entities. All redemptions into physical bullion are subject to institutional minimum lot sizes,
                     vault logistics, and strict AML/KYC verification.
                   </p>
@@ -87,17 +87,14 @@ export default function TermsPage() {
                 <section className={styles.section}>
                   <h2>5. Limitation of Liability</h2>
                   <p>
-                    To the maximum extent permitted under applicable law, BKG Platform Ltd., its directors, employees,
-                    and custodians shall not be liable for any indirect, incidental, punitive, or consequential damages
-                    arising from gas fee volatility, network congestion, or private key loss.
+                    To the maximum extent permitted under applicable law, Bober Khan Wealth Holdings Pte. Ltd., BKW Tech Pte Ltd, PSV Nevada Mining Corp., their directors, and affiliated technology licensors shall not be liable for any indirect, incidental, punitive, or consequential damages arising from blockchain network latency, gas volatility, or unauthorized private key compromise.
                   </p>
                 </section>
 
                 <section className={styles.section}>
-                  <h2>6. Governing Law & Dispute Resolution</h2>
+                  <h2>6. Governing Law & Corporate Jurisdiction</h2>
                   <p>
-                    These Terms shall be governed by and construed in accordance with the substantive laws of France and the
-                    European Union, in alignment with our DASP compliance authorization.
+                    These Terms shall be governed by and construed in accordance with the substantive laws of Singapore and the State of Delaware (USA) regarding US concession operations and commercial agreements.
                   </p>
                 </section>
               </div>

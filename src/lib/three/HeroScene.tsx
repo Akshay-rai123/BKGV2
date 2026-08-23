@@ -43,10 +43,10 @@ function ParticleField() {
         <bufferAttribute attach="attributes-size" args={[scales, 1]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.035}
-        color="#F5D98A"
+        size={0.03}
+        color="#DFBE7D"
         transparent
-        opacity={0.65}
+        opacity={0.45}
         sizeAttenuation
         blending={THREE.AdditiveBlending}
       />
@@ -100,23 +100,23 @@ function GoldCoin() {
         <mesh ref={coinRef} castShadow receiveShadow>
           <cylinderGeometry args={[2.3, 2.3, 0.32, 128]} />
           <meshPhysicalMaterial
-            color="#C8973A"
-            metalness={0.96}
-            roughness={0.14}
-            clearcoat={0.6}
-            clearcoatRoughness={0.08}
+            color="#C9A35A"
+            metalness={0.94}
+            roughness={0.2}
+            clearcoat={0.4}
+            clearcoatRoughness={0.1}
             reflectivity={1}
-            envMapIntensity={2.8}
+            envMapIntensity={2.0}
           />
 
           {/* Chamfered Outer Bezel Rim */}
           <mesh position={[0, 0, 0]}>
             <torusGeometry args={[2.3, 0.06, 24, 128]} />
             <meshPhysicalMaterial
-              color="#F5D98A"
-              metalness={1}
-              roughness={0.08}
-              envMapIntensity={3.2}
+              color="#DFBE7D"
+              metalness={0.98}
+              roughness={0.12}
+              envMapIntensity={2.4}
             />
           </mesh>
 
@@ -124,10 +124,10 @@ function GoldCoin() {
           <mesh position={[0, 0.17, 0]}>
             <torusGeometry args={[1.9, 0.04, 16, 96]} />
             <meshPhysicalMaterial
-              color="#E8B84B"
-              metalness={0.98}
-              roughness={0.1}
-              envMapIntensity={3}
+              color="#DFBE7D"
+              metalness={0.96}
+              roughness={0.14}
+              envMapIntensity={2.2}
             />
           </mesh>
 
@@ -135,10 +135,10 @@ function GoldCoin() {
           <mesh position={[0, -0.17, 0]}>
             <torusGeometry args={[1.9, 0.04, 16, 96]} />
             <meshPhysicalMaterial
-              color="#E8B84B"
-              metalness={0.98}
-              roughness={0.1}
-              envMapIntensity={3}
+              color="#DFBE7D"
+              metalness={0.96}
+              roughness={0.14}
+              envMapIntensity={2.2}
             />
           </mesh>
 
@@ -146,10 +146,10 @@ function GoldCoin() {
           <mesh position={[0, 0.175, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <circleGeometry args={[1.75, 64]} />
             <meshPhysicalMaterial
-              color="#D4A347"
+              color="#C9A35A"
               metalness={0.92}
-              roughness={0.2}
-              envMapIntensity={2.4}
+              roughness={0.22}
+              envMapIntensity={2.0}
             />
           </mesh>
 
@@ -157,18 +157,18 @@ function GoldCoin() {
           <mesh position={[0, -0.175, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <circleGeometry args={[1.75, 64]} />
             <meshPhysicalMaterial
-              color="#D4A347"
+              color="#C9A35A"
               metalness={0.92}
-              roughness={0.2}
-              envMapIntensity={2.4}
+              roughness={0.22}
+              envMapIntensity={2.0}
             />
           </mesh>
         </mesh>
 
         {/* Orbiting Golden Energy Halo */}
         <mesh ref={ringRef} rotation={[Math.PI / 3, 0, 0]}>
-          <torusGeometry args={[3.2, 0.015, 16, 128]} />
-          <meshBasicMaterial color="#E8B84B" transparent opacity={0.35} />
+          <torusGeometry args={[3.2, 0.012, 16, 128]} />
+          <meshBasicMaterial color="#DFBE7D" transparent opacity={0.25} />
         </mesh>
       </Float>
     </group>
@@ -179,16 +179,16 @@ function GoldCoin() {
 function SceneLights() {
   return (
     <>
-      {/* Warm Golden Key Light */}
-      <directionalLight position={[6, 7, 5]} intensity={2.8} color="#FFE6A3" />
-      {/* Sapphire Cool Rim Light */}
-      <directionalLight position={[-7, -3, -5]} intensity={1.2} color="#38BDF8" />
-      {/* Crisp White Top Rim Light */}
-      <directionalLight position={[0, 9, -4]} intensity={1.5} color="#FFFFFF" />
+      {/* Warm Key Light */}
+      <directionalLight position={[6, 7, 5]} intensity={2.2} color="#F4EFE5" />
+      {/* Subtle Rim Light */}
+      <directionalLight position={[-7, -3, -5]} intensity={0.8} color="#C9A35A" />
+      {/* Crisp Top Rim Light */}
+      <directionalLight position={[0, 9, -4]} intensity={1.2} color="#F4EFE5" />
       {/* Ambient Base Light */}
-      <ambientLight intensity={0.25} color="#05060A" />
+      <ambientLight intensity={0.2} color="#0D1015" />
       {/* Underside Gold Point Glow */}
-      <pointLight position={[0, -4, 2]} intensity={1.8} color="#C8973A" distance={12} />
+      <pointLight position={[0, -4, 2]} intensity={1.4} color="#C9A35A" distance={12} />
     </>
   );
 }
@@ -211,3 +211,4 @@ export default function HeroScene() {
     </Canvas>
   );
 }
+

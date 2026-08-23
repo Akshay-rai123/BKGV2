@@ -13,7 +13,7 @@ import ClosingCTA from '@/components/organisms/ClosingCTA/ClosingCTA';
 export const metadata: Metadata = {
   title: 'BKG — Sovereign Gold-Backed Digital Asset Standard',
   description:
-    'Institutional gold mining operations tokenized into an on-chain, 100% audited digital asset. Explore BKGT reserves, tokenomics, and live backing ratios.',
+    'Institutional gold mining operations tokenized into an on-chain, 100% audited digital asset. Explore BKG reserves, tokenomics, and live backing ratios.',
 };
 
 export default function HomePage() {

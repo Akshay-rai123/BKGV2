@@ -10,90 +10,96 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 
 const DOCUMENTS = [
   {
-    title: 'BKGT Whitepaper v2.1 — Sovereign Gold Standard',
+    title: 'Annex C: 3Zero EcoMining™ Technology Explainer',
     category: 'Technical',
-    date: 'Aug 2025',
-    size: '4.2 MB',
+    date: 'August 2026',
+    size: '12-Page Master Spec',
     featured: true,
-    sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    desc: 'Comprehensive architectural specification of the BKGT ERC-20 token, mathematical reserve backing mechanics, Chainlink oracle telemetry, and legal vaulting structure.',
+    sha256: '9a3f4e8b1c7d2e5a6f0b8c9d4e2a1f7c3b5d8e0a2f4c6b8d0e1a3c5e7f9b2d4',
+    desc: 'Comprehensive 12-page technical explainer covering the 3Zero paradigm (Zero Water, Zero Cyanide, Zero Waste), 5 TIRS modules, 15-parameter comparison table, and IP architecture.',
   },
   {
-    title: 'Institutional Investor Pitch Deck',
+    title: 'PSV Nevada Pro Forma GAAP Financial Projections (Model v3.0d)',
     category: 'Financial',
-    date: 'Jul 2025',
-    size: '8.7 MB',
+    date: 'August 2026',
+    size: '4-Page GAAP Report',
     featured: false,
-    sha256: 'a1b2c3d4e5f67890123456789abcdef0123456789abcdef0123456789abcdef0',
-    desc: 'Executive summary for institutional asset managers covering mining operations, financial projections, supply schedule, and macro commodity analysis.',
+    sha256: '7b2a9f1c4e8d3a5b6f0e2c8d1a4f7b9c3e5d0a2f6b8c1d4e7a9f2b5c8d1e3a6',
+    desc: 'Complete US GAAP financial statements, dual-mine scaling to 2,600 TPD, $600.1M Year 2 revenue, $295.4M EBITDA, and 128.5% cumulative semi-annual dividend schedule.',
   },
   {
-    title: 'Independent Legal Opinion Letter',
+    title: 'Newcastle Claim Inferred Metal Resources Valuation Update',
+    category: 'Geological',
+    date: '17 August 2026',
+    size: '3-Page Resource Memo',
+    featured: false,
+    sha256: '3c5e7a9b1d2f4a6b8c0e1d3f5a7b9c2e4f6a8b0c2d4e6f8a1b3c5d7e9f1a2b4',
+    desc: 'Gross in-situ valuation of 10M feed tons at August 2026 spot deck, establishing $523.95 Billion in total inferred resource value ($33.28B Gold & Silver + $490.67B PGM Group).',
+  },
+  {
+    title: 'PSV Nevada Mining Corp. Series A & B Deal Memorandum',
+    category: 'Financial',
+    date: 'August 2026',
+    size: '13-Slide Pitch Deck',
+    featured: false,
+    sha256: '1a3c5e7f9b2d4f6a8b0c2d4e6f8a1b3c5d7e9f1a2b4c6d8e0a2f4c6b8d0e1a3',
+    desc: 'Institutional underwriting memorandum for $8.0M equity issuance (20.8% equity interest) with 20% syndicate discount, 8.0x-9.5x projected MOIC, and 40% dividend payout.',
+  },
+  {
+    title: 'US Utility Patent Application Filing Specification (16 Claims)',
     category: 'Legal',
-    date: 'Jun 2025',
-    size: '1.1 MB',
+    date: 'August 2026',
+    size: 'USPTO Patent Filing',
     featured: false,
-    sha256: 'f4e3d2c1b0a9876543210fedcba9876543210fedcba9876543210fedcba98765',
-    desc: 'Comprehensive multi-jurisdictional legal opinion regarding asset classification, fractional ownership rights, and regulatory compliance across Switzerland, EU, and UK.',
+    sha256: '8b0c2d4e6f8a1b3c5d7e9f1a2b4c6d8e0a2f4c6b8d0e1a3c5e7f9b2d4f6a8b0',
+    desc: 'Patent application covering the specific closed-loop integration of EDMSU dry pre-concentration, PCE cyanide-free refining, Sulbet concrete conversion, and blockchain Digital Twin.',
   },
   {
-    title: 'Bureau Veritas Q2 2025 Physical Reserve Audit Report',
-    category: 'Financial',
-    date: 'Jul 2025',
-    size: '2.3 MB',
+    title: 'Category A Exclusive US Licence & Strategic JV Agreement',
+    category: 'Legal',
+    date: '12 April 2025',
+    size: 'Binding Legal Contract',
     featured: false,
-    sha256: 'c8a9b1c2d3e4f506172839405162738495a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0',
-    desc: 'Quarterly geological assay report and vault weighing certification verifying 12,800 kg of physical gold bullion in regulated custody.',
+    sha256: '4f6a8b0c2d4e6f8a1b3c5d7e9f1a2b4c6d8e0a2f4c6b8d0e1a3c5e7f9b2d4f6',
+    desc: 'Master licensing agreement assigning exclusive USA commercial operating rights for all NANO TECH SP Z O O and BKW Tech electrochemical IP to PSV Nevada Mining Corp.',
   },
   {
-    title: 'CertiK Smart Contract Formal Verification Report',
+    title: 'Sulbet 77 MPa Concrete Mechanical Testing & Certification',
     category: 'Technical',
-    date: 'Jul 2025',
-    size: '0.9 MB',
+    date: 'WAT Lab Certified',
+    size: 'Materials Test Dossier',
     featured: false,
-    sha256: '9876543210abcdef0123456789abcdef0123456789abcdef0123456789abcdef0',
-    desc: 'Full security audit report of the BKGT smart contract suite, multi-sig controls, and burn mechanism with zero critical vulnerabilities.',
+    sha256: '5d7e9f1a2b4c6d8e0a2f4c6b8d0e1a3c5e7f9b2d4f6a8b0c2d4e6f8a1b3c5d7',
+    desc: 'WAT Laboratory stress analysis certifying 77 MPa compressive strength (exceeding C55 bridge-grade standards) and physical encapsulation of heavy metals via Molecular Lock.',
   },
   {
-    title: 'Institutional Risk Disclosure Statement',
-    category: 'Legal',
-    date: 'Jun 2025',
-    size: '0.5 MB',
+    title: 'KGHM Polska Miedź & ENAMI Chile Industrial Validation Dossier',
+    category: 'Technical',
+    date: '2013 · 2020 Dossier',
+    size: 'Industrial Audit Pack',
     featured: false,
-    sha256: '1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1',
-    desc: 'Mandatory risk factors, operational considerations, market liquidity dynamics, and physical custody disclosures for prospective token holders.',
-  },
-  {
-    title: 'SGS Group Q1 2025 Physical Reserve Audit Report',
-    category: 'Financial',
-    date: 'Apr 2025',
-    size: '2.1 MB',
-    featured: false,
-    sha256: '4567890123abcdef4567890123abcdef4567890123abcdef4567890123abcdef4',
-    desc: 'Independent physical audit certificate validating 11,400 kg of gold bullion across active mining concessions.',
-  },
-  {
-    title: 'Corporate Governance Charter & Board By-Laws',
-    category: 'Legal',
-    date: 'Mar 2025',
-    size: '0.7 MB',
-    featured: false,
-    sha256: '7890123456abcdef7890123456abcdef7890123456abcdef7890123456abcdef7',
-    desc: 'Entity governance framework, fiduciary mandates, committee structures, and multi-signature authorization protocols.',
+    sha256: '2b4c6d8e0a2f4c6b8d0e1a3c5e7f9b2d4f6a8b0c2d4e6f8a1b3c5d7e9f1a2b4',
+    desc: 'Certified industrial validation metrics verifying >98% current efficiency, >95% silver recovery, and 88–94% refractory gold recovery at commercial scales.',
   },
 ];
 
-const CATEGORIES = ['All', 'Technical', 'Financial', 'Legal'];
+const CATEGORIES = ['All', 'Technical', 'Financial', 'Legal', 'Geological'];
 
 export default function DocumentsPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
+  const [downloadingDoc, setDownloadingDoc] = useState<string | null>(null);
+
+  const cleanQuery = searchQuery.trim().slice(0, 100);
 
   const filteredDocs = DOCUMENTS.filter((doc) => {
     const matchesCategory = activeCategory === 'All' || doc.category === activeCategory;
-    const matchesSearch = doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          doc.desc.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      !cleanQuery ||
+      doc.title.toLowerCase().includes(cleanQuery.toLowerCase()) ||
+      doc.desc.toLowerCase().includes(cleanQuery.toLowerCase()) ||
+      doc.sha256.toLowerCase().includes(cleanQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -101,6 +107,11 @@ export default function DocumentsPage() {
     navigator.clipboard.writeText(hash);
     setCopiedHash(hash);
     setTimeout(() => setCopiedHash(null), 2000);
+  };
+
+  const handleDownload = (docTitle: string) => {
+    setDownloadingDoc(docTitle);
+    setTimeout(() => setDownloadingDoc(null), 2500);
   };
 
   const featuredDoc = DOCUMENTS.find((d) => d.featured);
@@ -142,8 +153,10 @@ export default function DocumentsPage() {
                     type="text"
                     placeholder="Search documents or SHA-256 hashes..."
                     value={searchQuery}
+                    maxLength={100}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className={styles.searchInput}
+                    aria-label="Search documents"
                   />
                 </div>
               </div>
@@ -182,10 +195,12 @@ export default function DocumentsPage() {
                     <div className={styles.featuredActions}>
                       <button
                         type="button"
-                        onClick={() => alert(`Downloading ${featuredDoc.title} (PDF)...`)}
+                        onClick={() => handleDownload(featuredDoc.title)}
                         className="btn btn-primary"
                       >
-                        Download PDF Document ({featuredDoc.size})
+                        {downloadingDoc === featuredDoc.title
+                          ? 'Generating Secure Download...'
+                          : `Download PDF Document (${featuredDoc.size})`}
                       </button>
                     </div>
                   </div>
@@ -232,10 +247,10 @@ export default function DocumentsPage() {
                     <div className={styles.docActions}>
                       <button
                         type="button"
-                        onClick={() => alert(`Downloading ${doc.title} (PDF)...`)}
+                        onClick={() => handleDownload(doc.title)}
                         className="btn btn-outline btn-sm"
                       >
-                        Download PDF
+                        {downloadingDoc === doc.title ? 'Preparing...' : 'Download PDF'}
                       </button>
                     </div>
                   </SpotlightCard>

@@ -8,8 +8,9 @@
 }
 
 .headerSub {
+  font-family: var(--font-sans);
   font-size: 1.05rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.65;
   max-width: 720px;
   margin-top: 0.75rem;
@@ -18,28 +19,30 @@
 /* ── Filter Tabs ── */
 .filters {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin-top: 2.5rem;
   flex-wrap: wrap;
 }
 
 .filterBtn {
-  background: rgba(8, 11, 16, 0.6);
+  background: rgba(10, 10, 10, 0.7);
   border: 1px solid var(--line);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   padding: 6px 16px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .filterBtn:hover, .filterActive {
-  background: rgba(211, 162, 78, 0.18);
+  background: rgba(201, 163, 90, 0.12);
   border-color: var(--line-strong);
-  color: var(--gold-light);
+  color: var(--ivory);
 }
 
 /* ── Timeline List ── */
@@ -66,8 +69,8 @@
 }
 
 .nodeWrapper {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,54 +78,53 @@
 }
 
 .nodeComplete {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(52, 211, 153, 0.15);
-  border: 1.5px solid #34D399;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid #34D399;
   color: #34D399;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+  font-weight: 600;
+  font-size: 0.8rem;
 }
 
 .nodeCurrent {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(211, 162, 78, 0.25);
-  border: 1.5px solid var(--gold-light);
+  background: rgba(201, 163, 90, 0.15);
+  border: 1px solid var(--gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 20px rgba(211, 162, 78, 0.5);
+  box-shadow: 0 0 16px rgba(201, 163, 90, 0.35);
   position: relative;
 }
 
 .currentPulse {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--gold-light);
-  animation: livePulse 2s infinite;
+  box-shadow: 0 0 8px var(--gold);
 }
 
 .nodeUpcoming {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .connLine {
-  width: 2px;
+  width: 1px;
   flex-grow: 1;
-  background: linear-gradient(180deg, rgba(211, 162, 78, 0.3) 0%, rgba(211, 162, 78, 0.08) 100%);
-  margin-top: 8px;
+  background: linear-gradient(180deg, rgba(201, 163, 90, 0.3) 0%, rgba(201, 163, 90, 0.05) 100%);
+  margin-top: 6px;
 }
 
 /* Card */
@@ -130,8 +132,15 @@
   padding: 30px 26px;
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(211, 162, 78, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 163, 90, 0.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.phaseCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .cardTop {
@@ -139,6 +148,8 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .phaseMeta {
@@ -149,29 +160,32 @@
 
 .phaseNumber {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 500;
   color: var(--gold-light);
   text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .phasePeriod {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--text-faint);
 }
 
 .phaseTitle {
+  font-family: var(--font-serif);
   font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--ivory);
   margin-bottom: 8px;
 }
 
 .phaseDesc {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.65;
   margin-bottom: 24px;
 }
 
@@ -186,21 +200,20 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(8, 11, 16, 0.8);
+  background: rgba(10, 10, 10, 0.8);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   padding: 12px 14px;
 }
 
 .milestoneDone {
   border-color: rgba(52, 211, 153, 0.25);
-  background: rgba(52, 211, 153, 0.06);
+  background: rgba(52, 211, 153, 0.04);
 }
 
 .milestoneIcon {
   font-size: 0.85rem;
   color: var(--gold);
-  font-weight: 700;
   margin-top: 1px;
 }
 
@@ -215,9 +228,10 @@
 }
 
 .milestoneTitle {
+  font-family: var(--font-sans);
   font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--ivory);
 }
 
 .milestoneDate {
@@ -237,3 +251,4 @@
     grid-template-columns: 1fr;
   }
 }
+

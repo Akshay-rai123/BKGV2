@@ -6,11 +6,11 @@
   padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 60px);
   background: linear-gradient(145deg, rgba(31, 30, 24, 0.85), rgba(11, 14, 18, 0.9));
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   position: relative;
   overflow: hidden;
   text-align: center;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 30px rgba(211, 162, 78, 0.08);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7), 0 0 30px rgba(201, 163, 90, 0.08);
 }
 
 .ambientBeam {
@@ -21,7 +21,7 @@
   width: 600px;
   height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(211, 162, 78, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(201, 163, 90, 0.12) 0%, transparent 70%);
   filter: blur(80px);
   pointer-events: none;
 }
@@ -35,19 +35,21 @@
 }
 
 .heading {
+  font-family: var(--font-serif);
   font-size: clamp(2.2rem, 4.5vw, 3.8rem);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.055em;
-  color: var(--text);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ivory);
   margin-top: 14px;
   margin-bottom: 16px;
   max-width: 780px;
 }
 
 .subtext {
+  font-family: var(--font-sans);
   font-size: 1.05rem;
-  color: var(--text-muted);
+  color: var(--text);
   line-height: 1.7;
   max-width: 620px;
   margin-bottom: 28px;
@@ -66,9 +68,9 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(8, 11, 16, 0.8);
+  background: rgba(10, 10, 10, 0.85);
   border: 1px solid var(--line);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   padding: 8px 18px;
   flex-wrap: wrap;
   justify-content: center;
@@ -77,31 +79,31 @@
 .contractLabel {
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-faint);
 }
 
 .contractCode {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--gold-light);
 }
 
 .copyBtn {
-  background: rgba(211, 162, 78, 0.12);
-  border: 1px solid var(--line);
+  background: rgba(201, 163, 90, 0.12);
+  border: 1px solid var(--line-strong);
   color: var(--gold-light);
   font-family: var(--font-mono);
   font-size: 9.5px;
   padding: 3px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .copyBtn:hover {
-  background: rgba(211, 162, 78, 0.25);
-  border-color: var(--line-strong);
+  background: rgba(201, 163, 90, 0.25);
+  border-color: var(--gold);
 }
 
 @media (max-width: 640px) {
@@ -113,6 +115,7 @@
     width: 100%;
   }
   .contractChip {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xs);
   }
 }
+

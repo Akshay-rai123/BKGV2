@@ -50,7 +50,7 @@ export default function RiskPage() {
                 <section className={styles.section}>
                   <h2>1. Commodity Market Volatility</h2>
                   <p>
-                    The value of BKGT is pegged to physical gold reserves. Spot gold prices (XAU/USD) fluctuate based on
+                    The value of BKG is pegged to physical gold reserves. Spot gold prices (XAU/USD) fluctuate based on
                     macroeconomic conditions, inflation rates, interest rates, currency fluctuations, and geopolitical events.
                     BKG does not guarantee price appreciation.
                   </p>
@@ -59,9 +59,7 @@ export default function RiskPage() {
                 <section className={styles.section}>
                   <h2>2. Physical Mining & Operational Risks</h2>
                   <p>
-                    While BKG holds legal mineral concessions and verified proven reserves across Ghana, Kazakhstan, and Peru,
-                    gold extraction is subject to geological unpredictability, equipment availability, environmental regulations,
-                    and sovereign jurisdictional policies.
+                    While PSV Nevada Mining Corp. holds commercial extraction rights and verified reserves across the Vander and Lincoln 1 mine sites in Nevada (alongside the BKW global pipeline), mineral extraction is subject to geological parameters, equipment scaling, weather, and permitting timelines.
                   </p>
                 </section>
 

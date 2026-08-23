@@ -7,28 +7,28 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 
 const MILESTONES = [
   {
-    phase: 'Phase 1 · Q1–Q2 2025',
-    title: 'Foundation & Reserves',
+    phase: 'Phase 1 · 2013–2024',
+    title: 'IP Genesis & Industrial Validation',
     status: 'complete',
-    items: ['Company incorporation & multi-jurisdiction entity', 'Mine concession #1 acquired (Ghana)', 'Auditor agreements signed with Bureau Veritas'],
+    items: ['KGHM Polska Miedź validation (>98% efficiency)', 'Osman Patent (WO2015/142160) assigned to Bober Khan', 'Sulbet 77 MPa polymer concrete certified (WAT)'],
   },
   {
-    phase: 'Phase 2 · Q3 2025',
-    title: 'Token Launch & Oracle',
+    phase: 'Phase 2 · 2025–Q1 2026',
+    title: 'Category A US Licence & Patents',
     status: 'complete',
-    items: ['Smart contracts audited by CertiK (0 critical)', 'Public sale opening & liquidity provisioning', 'Chainlink decentralized proof-of-reserve oracle'],
+    items: ['Category A exclusive US JV Agreement executed', 'US Utility Patent Application filed (16 Claims)', 'Newcastle Claim $523.95B Inferred Resource update'],
   },
   {
-    phase: 'Phase 3 · Q4 2025',
-    title: 'Platform & Mine Expansion',
+    phase: 'Phase 3 · Q2–Q4 2026',
+    title: 'PSV Nevada Commercial Deployment',
     status: 'current',
-    items: ['Investor Dashboard launch with Web3 wallet support', 'Second mine site activated (Kazakhstan)', 'First quarterly buyback & deflationary burn'],
+    items: ['Vander Mine Month 3 cash bridge (100 → 600 TPD)', 'Lincoln 1 Mine underground ramp (20 → 2,000 TPD)', 'Digital Twin on-chain NSR telemetry deployment'],
   },
   {
-    phase: 'Phase 4 · H1 2026',
-    title: 'Global Scale & Multi-Chain',
+    phase: 'Phase 4 · 2027',
+    title: 'Full Design Scale & Dividend Yield',
     status: 'upcoming',
-    items: ['Third mine site operational (Peru)', 'Multi-chain bridge (BSC / Arbitrum)', 'Institutional commodity fund allocations'],
+    items: ['2,600 TPD combined design capacity reached', '$600.1M Year 2 revenue ($295.4M EBITDA)', '128.5% cumulative cash dividend distribution'],
   },
 ];
 

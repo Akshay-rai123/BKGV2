@@ -8,9 +8,10 @@
 }
 
 .lead {
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   line-height: 1.7;
-  color: var(--text-muted);
+  color: var(--text);
   margin-top: 12px;
 }
 
@@ -24,9 +25,10 @@
 /* ── Donut Card ── */
 .donutCard {
   padding: 32px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.7), rgba(11, 14, 18, 0.75));
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.8), rgba(11, 14, 18, 0.85));
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -58,23 +60,24 @@
 }
 
 .donutBadge {
-  font-family: var(--font-sans);
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
 }
 
 .donutLabel {
+  font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
   margin-top: 2px;
 }
 
 .donutSub {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--text-faint);
   margin-top: 2px;
 }
@@ -82,9 +85,9 @@
 /* ── Inspector ── */
 .inspectorBox {
   width: 100%;
-  background: rgba(8, 11, 16, 0.8);
+  background: rgba(10, 10, 10, 0.8);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   padding: 14px 18px;
 }
 
@@ -96,25 +99,27 @@
 }
 
 .inspectorDot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
 .inspectorTitle {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ivory);
 }
 
 .inspectorPct {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--gold-light);
   margin-left: auto;
 }
 
 .inspectorVesting {
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   color: var(--text-muted);
   line-height: 1.5;
@@ -136,15 +141,15 @@
 
 .legendItem {
   padding: 14px 18px;
-  background: linear-gradient(145deg, rgba(31, 30, 24, 0.5), rgba(11, 14, 18, 0.6));
+  background: linear-gradient(145deg, rgba(31, 30, 24, 0.65), rgba(11, 14, 18, 0.7));
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .legendItem:hover, .legendItemActive {
-  background: rgba(211, 162, 78, 0.1);
+  background: rgba(201, 163, 90, 0.1);
   border-color: var(--line-strong);
   transform: translateX(4px);
 }
@@ -163,15 +168,16 @@
 }
 
 .legendDot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
 .legendLabel {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ivory);
 }
 
 .legendMetrics {
@@ -182,20 +188,20 @@
 
 .legendTokens {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-muted);
 }
 
 .legendPct {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--gold-light);
 }
 
 .legendBar {
   width: 100%;
-  height: 4px;
+  height: 3px;
   background: rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -220,3 +226,4 @@
     gap: 2rem;
   }
 }
+
