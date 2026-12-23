@@ -4,7 +4,8 @@ import { useState, FormEvent, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import brandLogo from "@/assets/bkg-logo.png";
+import brandLogoDark from "@/assets/bkg-logo.png";
+import brandLogoLight from "@/assets/bkg-logo-light.png";
 import { useAuthStore } from "@/lib/store/authStore";
 import OtpInput from "@/components/atoms/OtpInput/OtpInput";
 import styles from "../auth.module.css";
@@ -52,7 +53,8 @@ export default function ResetPasswordPage() {
     <div className={styles.authPage}>
       <div className={styles.authCard}>
         <Link href="/" className={styles.logoWrap} aria-label="Bober Khan Gold Home">
-          <Image src={brandLogo} alt="Bober Khan Gold" className={styles.logoImg} preload />
+          <Image src={brandLogoDark} alt="Bober Khan Gold" className={`${styles.logoImg} ${styles.logoDark}`} fetchPriority="high" />
+          <Image src={brandLogoLight} alt="Bober Khan Gold" className={`${styles.logoImg} ${styles.logoLight}`} fetchPriority="high" />
           <span className={styles.logoSub}>Sovereign Gold Platform</span>
         </Link>
 

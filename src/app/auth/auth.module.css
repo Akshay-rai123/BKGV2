@@ -60,8 +60,26 @@
   filter: drop-shadow(0 2px 16px rgba(232, 184, 75, 0.45));
 }
 
-:global([data-theme="light"]) .logoImg {
-  filter: drop-shadow(0 1px 3px rgba(100, 65, 10, 0.35)) contrast(1.08) saturate(1.12);
+.logoDark {
+  display: block;
+}
+
+.logoLight {
+  display: none;
+}
+
+:global([data-theme="light"]) .logoDark {
+  display: none;
+}
+
+:global([data-theme="light"]) .logoLight {
+  display: block;
+  filter: none;
+}
+
+:global([data-theme="light"]) .logoWrap:hover .logoLight {
+  transform: scale(1.03);
+  filter: drop-shadow(0 2px 10px rgba(140, 100, 28, 0.22));
 }
 
 .logoMark {
@@ -129,7 +147,8 @@
   border-radius: 6px;
   color: var(--ivory);
   font-family: var(--font-sans);
-  font-size: 16px; /* Must be ≥16px to prevent iOS Safari zoom */
+  font-size: 16px;
+  /* Must be ≥16px to prevent iOS Safari zoom */
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   min-height: 44px;
@@ -226,7 +245,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ── Divider ── */
@@ -315,12 +336,15 @@
     padding: 24px 16px;
     border-radius: 12px;
   }
+
   .submitBtn {
     min-height: 44px;
   }
+
   .subheading {
     font-size: 14px;
   }
+
   .footerLink {
     min-height: 44px;
     display: flex;
@@ -416,4 +440,3 @@
   border-color: rgba(5, 150, 105, 0.25);
   color: #047857;
 }
-

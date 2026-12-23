@@ -46,8 +46,11 @@
 }
 
 :global([data-theme="light"]) .glassBar {
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 8px 32px rgba(18, 19, 22, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .scrolled .glassBar {
@@ -56,8 +59,11 @@
 }
 
 :global([data-theme="light"]) .scrolled .glassBar {
-  background: rgba(247, 245, 238, 0.96);
-  border-color: var(--line-strong);
+  background: rgba(247, 245, 238, 0.92);
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* ── Logo ── */
@@ -86,14 +92,31 @@
   filter: drop-shadow(0 2px 8px rgba(200, 151, 58, 0.28));
 }
 
-:global([data-theme="light"]) .logoImg,
-:global([data-theme="light"]) .mobileLogoImg {
-  filter: drop-shadow(0 1px 2px rgba(100, 65, 10, 0.35)) contrast(1.08) saturate(1.12);
+.logoDark {
+  display: block;
+}
+
+.logoLight {
+  display: none;
+}
+
+:global([data-theme="light"]) .logoDark {
+  display: none;
+}
+
+:global([data-theme="light"]) .logoLight {
+  display: block;
+  filter: none;
 }
 
 .logo:hover .logoImg {
   transform: scale(1.04);
   filter: drop-shadow(0 2px 14px rgba(232, 184, 75, 0.45));
+}
+
+:global([data-theme="light"]) .logo:hover .logoLight {
+  transform: scale(1.04);
+  filter: drop-shadow(0 2px 8px rgba(140, 100, 28, 0.22));
 }
 
 .logoMeta {
@@ -128,6 +151,16 @@
   border-radius: 50%;
   background: #34D399;
   box-shadow: 0 0 5px #34D399;
+}
+
+:global([data-theme="light"]) .logoStatus {
+  color: #059669;
+  font-weight: 500;
+}
+
+:global([data-theme="light"]) .statusDot {
+  background: #059669;
+  box-shadow: none;
 }
 
 /* ── Desktop Nav Links (IBM Plex Mono Micro-Label Navigation) ── */

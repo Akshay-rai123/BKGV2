@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import brandLogo from '@/assets/bkg-logo.png';
+import brandLogoDark from '@/assets/bkg-logo.png';
+import brandLogoLight from '@/assets/bkg-logo-light.png';
 import styles from './Footer.module.css';
 
 const FOOTER_LINKS = {
@@ -59,9 +60,14 @@ export default function Footer() {
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logo} aria-label="Bober Khan Gold Home">
               <Image
-                src={brandLogo}
+                src={brandLogoDark}
                 alt="Bober Khan Gold"
-                className={styles.logoImg}
+                className={`${styles.logoImg} ${styles.logoDark}`}
+              />
+              <Image
+                src={brandLogoLight}
+                alt="Bober Khan Gold"
+                className={`${styles.logoImg} ${styles.logoLight}`}
               />
             </Link>
 

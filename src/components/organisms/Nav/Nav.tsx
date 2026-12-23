@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
-import brandLogo from '@/assets/bkg-logo-horizontal.png';
+import brandLogoDark from '@/assets/bkg-logo-horizontal.png';
+import brandLogoLight from '@/assets/bkg-logo-horizontal-light.png';
 import ThemeToggle from '@/components/atoms/ThemeToggle/ThemeToggle';
 import { useAuthStore } from '@/lib/store/authStore';
 import styles from './Nav.module.css';
@@ -75,10 +76,16 @@ export default function Nav() {
             {/* Logo */}
             <Link href="/" className={styles.logo} aria-label="Bober Khan Gold Home">
               <Image
-                src={brandLogo}
+                src={brandLogoDark}
                 alt="Bober Khan Gold"
-                className={styles.logoImg}
-                preload
+                className={`${styles.logoImg} ${styles.logoDark}`}
+                fetchPriority="high"
+              />
+              <Image
+                src={brandLogoLight}
+                alt="Bober Khan Gold"
+                className={`${styles.logoImg} ${styles.logoLight}`}
+                fetchPriority="high"
               />
               <div className={styles.logoMeta}>
                 <span className={styles.logoStatus}>
@@ -232,9 +239,14 @@ export default function Nav() {
         <div className={styles.mobileContent}>
           <div className={styles.mobileHeader}>
             <Image
-              src={brandLogo}
+              src={brandLogoDark}
               alt="Bober Khan Gold"
-              className={styles.mobileLogoImg}
+              className={`${styles.mobileLogoImg} ${styles.logoDark}`}
+            />
+            <Image
+              src={brandLogoLight}
+              alt="Bober Khan Gold"
+              className={`${styles.mobileLogoImg} ${styles.logoLight}`}
             />
             <div className={styles.mobileHeaderRight}>
               <ThemeToggle />
