@@ -235,32 +235,44 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+}
+
+.factCard :global(.spotlight-content) {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  justify-content: flex-start;
+  height: auto;
 }
 
 .factLabel {
+  display: block;
   font-family: var(--font-mono);
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--text-faint);
+  line-height: 1.3;
 }
 
 .factValue {
+  display: block;
   font-family: var(--font-serif);
   font-size: 1.2rem;
   font-weight: 500;
   color: var(--ivory);
+  line-height: 1.35;
 }
 
 .factValueMono {
+  display: block;
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--gold-light);
   word-break: break-all;
+  line-height: 1.4;
 }
+
 
 /* ── Burn Section ── */
 .burnSection {
@@ -403,6 +415,99 @@
   .burnMetricsGrid {
     grid-template-columns: 1fr;
   }
+  .burnSimCard {
+    padding: 20px 16px;
+  }
+  .burnMetricVal,
+  .burnMetricValGold {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.15rem, 5vw, 1.35rem);
+  }
+  .factValue {
+    font-size: clamp(1rem, 4.5vw, 1.15rem);
+  }
+  .rangeInput {
+    padding: 12px 0;
+    min-height: 44px;
+  }
+
+  /* ── Rule 1: Table to stacked cards on mobile ── */
+  .tableWrap {
+    overflow-x: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  .compareTable {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+  .compareTable thead {
+    display: none;
+  }
+  .compareTable tbody,
+  .compareTable tr,
+  .compareTable td {
+    display: block;
+    width: 100%;
+  }
+  .compareTable tr {
+    background: var(--surface-card);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .compareTable td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid var(--line-subtle);
+    font-size: 0.85rem;
+    text-align: right;
+  }
+  .compareTable td:last-child {
+    border-bottom: none;
+  }
+  .compareFeature {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gold-light) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 8px;
+    text-align: left !important;
+    display: block !important;
+  }
+  .compareFeature::before {
+    display: none !important;
+  }
+  .compareBkg {
+    background: rgba(201, 163, 90, 0.08);
+    border-radius: 4px;
+    padding: 6px 8px !important;
+    border: 1px solid rgba(201, 163, 90, 0.25) !important;
+    color: var(--gold-light) !important;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+  .compareTable td:not(.compareFeature)::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    flex-shrink: 0;
+    margin-right: 12px;
+    text-align: left;
+  }
 }
 
 /* ── Gold Comparison Table ── */
@@ -454,4 +559,83 @@
   border-left: 1px solid rgba(201, 163, 90, 0.2);
   border-right: 1px solid rgba(201, 163, 90, 0.2);
 }
+
+/* ── Minimal Summary Overview ── */
+.summaryOverviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.summaryOverviewCard {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(200, 151, 58, 0.2);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.summaryOverviewCard:hover {
+  border-color: rgba(200, 151, 58, 0.4);
+  background: rgba(200, 151, 58, 0.05);
+}
+
+.summaryCardLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.summaryCardValue {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 0.4rem;
+}
+
+.summaryCardDesc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Logged In Active Banner ── */
+.investorActiveBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(200, 151, 58, 0.15), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ivory);
+}
+
+.bannerLockIcon {
+  color: #10b981;
+  font-size: 1.1rem;
+}
+
+.bannerName {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
 

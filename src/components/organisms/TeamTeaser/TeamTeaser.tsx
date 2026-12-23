@@ -8,26 +8,26 @@ import ScrollReveal from '@/lib/motion/ScrollReveal';
 const TEAM = [
   {
     name: 'Bober Khan',
-    role: 'Founder & Group Chairman',
-    bio: 'Chairman of Bober Khan Wealth Holdings (BKWH). Architect of the 3Zero EcoMining platform and assignee of the Osman Digital Twin Patent (WO2015/142160).',
+    role: 'Founder & Group Chairman · Individual',
+    bio: 'Chairman of Bober Khan Wealth Holdings Pte. Ltd. (UEN 202430326M) and assignee of the Digital Twin patent (WO2015/142160). Verified headshot & profile pending.',
     initials: 'BK',
   },
   {
     name: 'Michał Gieroń',
-    role: 'Chief Inventor & Technology Licensor',
-    bio: 'Pioneer in Potential-Controlled Electrolysis (PCE) and electrochemical metallurgy. Founder of NANO TECH SP Z O O and PCE Brain Trust (Poland).',
+    role: 'Chief Inventor & Licensor · Individual',
+    bio: 'Lead inventor of the electrochemical extraction process and founder of NANO TECH SP Z O O (Poland). Verified headshot & profile pending.',
     initials: 'MG',
   },
   {
-    name: 'BKW Tech Engineering',
-    role: 'Metallurgical Technology Division',
-    bio: 'Engineering consortium overseeing the containerized deployment of EDMSU dry separation, PCE refineries, and Sulbet polymer concrete units.',
+    name: 'BKW Tech Pte Ltd',
+    role: 'Technology Division · Company',
+    bio: 'Engineering entity overseeing modular dry-separation units, electrochemical refineries, and tailings-concrete deployment.',
     initials: 'BT',
   },
   {
-    name: 'PSV Nevada Leadership',
-    role: 'Nevada Project Operator',
-    bio: 'Operational leadership team driving the Vander and Lincoln 1 mines from 100 TPD to 2,600 TPD design throughput under US GAAP rigor.',
+    name: 'PSV Nevada Mining Corp.',
+    role: 'US Operating Partner · Company',
+    bio: 'Nevada project operator responsible for permitting and staged pilot commissioning (100 TPD target prior to expansion).',
     initials: 'PN',
   },
 ];
@@ -38,13 +38,12 @@ export default function TeamTeaser() {
       <div className="container">
         <ScrollReveal>
           <div className={styles.header}>
-            <p className="section-label">// 04 · PROPRIETARY IP & LEADERSHIP</p>
+            <p className="section-label">PEOPLE &amp; OPERATING PARTNERS</p>
             <h2 id="team-heading">
-              The Innovators Behind <span className="text-gold">3Zero EcoMining™</span>
+              Who Is Behind <span className="text-gold">Bober Khan Gold</span>
             </h2>
             <p className={styles.sub}>
-              Uniting world-class electrochemical inventors, institutional resource asset managers,
-              and operational mining engineers across Singapore, Poland, and the United States.
+              We distinguish clearly between named individuals and corporate operating partners. Full bios, photos, and verified profiles are being prepared for publication.
             </p>
           </div>
         </ScrollReveal>

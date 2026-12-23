@@ -5,14 +5,9 @@ import Link from 'next/link';
 import styles from './TokenomicsSnapshot.module.css';
 import SpotlightCard from '@/lib/motion/SpotlightCard';
 import ScrollReveal from '@/lib/motion/ScrollReveal';
+import { TOKEN_ALLOCATIONS, TOKEN } from '@/lib/data/siteTruth';
 
-const ALLOCATIONS = [
-  { id: 'presale', label: 'Pre-Sale & Institutional Allocation', pct: 35, tokens: '1,400,000,000', color: '#C9A35A', vesting: 'Multi-tier presale with 10–20% TGE unlock & linear vesting' },
-  { id: 'reserve', label: 'Gold Bullion Reserve Vaulting', pct: 25, tokens: '1,000,000,000', color: '#DFBE7D', vesting: 'Secured under Taurus FINMA (Geneva) and Gambit SC Malaysia' },
-  { id: 'mudarabah', label: 'Mudarabah Liquidity & Yield Pool', pct: 15, tokens: '600,000,000', color: '#10B981', vesting: '1–25% operational profit-sharing yield to token holders' },
-  { id: 'concessions', label: 'Multi-Mine Concessions Pipeline', pct: 15, tokens: '600,000,000', color: '#8C6E33', vesting: 'Gradual expansion across Nevada, Madagascar, and Romania' },
-  { id: 'team', label: 'Core Team & Governance', pct: 10, tokens: '400,000,000', color: '#E5D1AA', vesting: '36-month linear vesting with 12-month initial cliff' },
-];
+const ALLOCATIONS = TOKEN_ALLOCATIONS;
 
 export default function TokenomicsSnapshot() {
   const [activeIdx, setActiveIdx] = useState<number>(0);
@@ -31,13 +26,12 @@ export default function TokenomicsSnapshot() {
       <div className="container">
         <ScrollReveal>
           <div className={styles.headerBlock}>
-            <p className={styles.sectionLabel}>// 02 · ON-CHAIN TOKENOMICS & MUDARABAH</p>
+            <p className={styles.sectionLabel}>TOKENOMICS · SINGLE SOURCE OF TRUTH</p>
             <h2 id="tokenomics-heading">
               BKG <span className="text-gold">Token Distribution</span>
             </h2>
             <p className={styles.lead}>
-              BKG is an institutional sovereign gold token carrying a fixed entitlement of <strong>0.0197g pure gold per token</strong>.
-              Fixed 4.0B total supply with 1–25% Mudarabah profit-sharing yield, MRHB Shariah certification, and dual-custody vaulting.
+              Fixed cap of <strong>{TOKEN.totalSupplyFormatted}</strong>, matching our Whitepaper v2.1 executive summary. Each token targets <strong>{TOKEN.goldGramsPerToken}g of physical gold</strong> after the first verified pour.
             </p>
           </div>
         </ScrollReveal>
@@ -119,8 +113,8 @@ export default function TokenomicsSnapshot() {
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </Link>
-                <Link href="/documents" className="btn btn-outline btn-lg">
-                  Smart Contract Audit
+                <Link href="/certifications" className="btn btn-outline btn-lg">
+                  Audit &amp; Proof Status
                 </Link>
               </div>
             </div>

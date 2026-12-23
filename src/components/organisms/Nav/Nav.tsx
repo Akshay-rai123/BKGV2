@@ -3,26 +3,27 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
-import brandLogo from '@/assets/bkg-logo.png';
+import { useState, useEffect, useRef } from 'react';
+import brandLogo from '@/assets/bkg-logo-horizontal.png';
 import ThemeToggle from '@/components/atoms/ThemeToggle/ThemeToggle';
+import { useAuthStore } from '@/lib/store/authStore';
 import styles from './Nav.module.css';
 
-const NAV_LINKS = [
-  { href: '/presale', label: 'Pre-Sale', live: true },
-  { href: '/gold-assets', label: 'Concessions' },
-  { href: '/tokenomics', label: 'Tokenomics' },
-  { href: '/roadmap', label: 'Roadmap' },
-  { href: '/team', label: 'Leadership' },
-  { href: '/certifications', label: 'Compliance' },
-  { href: '/documents', label: 'Vault' },
-  { href: '/news', label: 'News' },
+const BASE_NAV_LINKS = [
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/gold-assets', label: 'The mine' },
+  { href: '/certifications', label: 'Proof' },
+  { href: '/team', label: 'Team' },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const { user, isAuthenticated, logout } = useAuthStore();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 25);
@@ -30,9 +31,10 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on route change or screen resize
+  // Close menus on route change
   useEffect(() => {
     setMenuOpen(false);
+    setUserMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -43,6 +45,25 @@ export default function Nav() {
     return () => window.removeEventListener('resize', close);
   }, []);
 
+  // Close user dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
+    };
+    if (userMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [userMenuOpen]);
+
+  const navLinks = isAuthenticated
+    ? [{ href: '/dashboard', label: 'Dashboard' }, ...BASE_NAV_LINKS]
+    : BASE_NAV_LINKS;
+
+  const initials = user?.name ? user.name.slice(0, 2).toUpperCase() : 'U';
+
   return (
     <>
       <header
@@ -52,18 +73,17 @@ export default function Nav() {
         <div className={styles.container}>
           <div className={styles.glassBar}>
             {/* Logo */}
-            <Link href="/" className={styles.logo} aria-label="BKG Home">
+            <Link href="/" className={styles.logo} aria-label="Bober Khan Gold Home">
               <Image
                 src={brandLogo}
-                alt="BKG Sovereign Gold"
-                height={36}
+                alt="Bober Khan Gold"
                 className={styles.logoImg}
-                priority
+                preload
               />
               <div className={styles.logoMeta}>
                 <span className={styles.logoStatus}>
                   <span className={styles.statusDot} />
-                  100% BACKED
+                  SEED OPEN
                 </span>
               </div>
             </Link>
@@ -71,15 +91,14 @@ export default function Nav() {
             {/* Desktop Navigation Links */}
             <nav className={styles.desktopNav} aria-label="Primary Navigation">
               <ul className={styles.linkList} role="list">
-                {NAV_LINKS.map((link) => {
+                {navLinks.map((link) => {
                   const isActive = pathname === link.href;
                   return (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${link.live ? styles.liveLink : ''}`}
+                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                       >
-                        {link.live && <span className={styles.liveDot} aria-hidden="true" />}
                         {link.label}
                         {isActive && <span className={styles.activePill} aria-hidden="true" />}
                       </Link>
@@ -92,12 +111,101 @@ export default function Nav() {
             {/* Action CTAs */}
             <div className={styles.actions}>
               <ThemeToggle />
-              <Link href="/presale" className={`btn btn-primary btn-sm ${styles.presaleBtn}`}>
-                Pre-Sale Live
-              </Link>
-              <Link href="/dashboard" className={`btn btn-ghost btn-sm ${styles.desktopOnlyBtn}`}>
-                Dashboard
-              </Link>
+
+              {isAuthenticated ? (
+                <>
+                  {/* Holdings Pill Badge */}
+                  <Link
+                    href="/dashboard"
+                    className={styles.holdingsBadge}
+                    id="nav-holdings-badge"
+                    title="View your portfolio and gold holdings"
+                  >
+                    <span>🪙</span>
+                    <span>{user?.holdingsBKG ? user.holdingsBKG.toLocaleString() : '75,000'} BKGT</span>
+                  </Link>
+
+                  {/* User Profile Button & Dropdown */}
+                  <div className={styles.userDropdownWrap} ref={dropdownRef}>
+                    <button
+                      type="button"
+                      className={styles.userBtn}
+                      onClick={() => setUserMenuOpen((prev) => !prev)}
+                      id="nav-user-profile-btn"
+                      aria-expanded={userMenuOpen}
+                    >
+                      <div className={styles.avatar}>{initials}</div>
+                      <span className={styles.userName}>{user?.name || 'Investor'}</span>
+                      <span style={{ fontSize: 9 }}>▾</span>
+                    </button>
+
+                    {userMenuOpen && (
+                      <div className={styles.dropdownMenu}>
+                        <div className={styles.dropdownHeader}>
+                          <span className={styles.dropdownTitle}>{user?.name}</span>
+                          <span className={styles.dropdownEmail}>{user?.email}</span>
+                        </div>
+
+                        <Link
+                          href="/dashboard"
+                          className={styles.dropdownLink}
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <span>📊 Investor Dashboard</span>
+                          <span>→</span>
+                        </Link>
+
+                        <Link
+                          href="/presale"
+                          className={styles.dropdownLink}
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <span>🪙 Buy BKGT Tokens</span>
+                          <span>→</span>
+                        </Link>
+
+                        <Link
+                          href="/documents"
+                          className={styles.dropdownLink}
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <span>📑 Custodial Vault</span>
+                          <span>→</span>
+                        </Link>
+
+                        <button
+                          type="button"
+                          className={styles.dropdownLogout}
+                          onClick={() => {
+                            logout();
+                            setUserMenuOpen(false);
+                          }}
+                          id="nav-logout-btn"
+                        >
+                          Sign Out
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/auth/login"
+                    className={`btn btn-ghost btn-sm ${styles.loginBtn}`}
+                    id="nav-login-btn"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/presale"
+                    className={`btn btn-primary btn-sm ${styles.presaleBtn}`}
+                    id="nav-buy-btn"
+                  >
+                    Buy
+                  </Link>
+                </>
+              )}
 
               {/* Mobile Hamburger Button */}
               <button
@@ -125,10 +233,8 @@ export default function Nav() {
           <div className={styles.mobileHeader}>
             <Image
               src={brandLogo}
-              alt="BKG Sovereign Gold"
-              width={112}
-              height={35}
-              className={styles.logoImg}
+              alt="Bober Khan Gold"
+              className={styles.mobileLogoImg}
             />
             <div className={styles.mobileHeaderRight}>
               <ThemeToggle />
@@ -142,8 +248,18 @@ export default function Nav() {
             </div>
           </div>
 
+          {/* If authenticated in mobile drawer */}
+          {isAuthenticated && user && (
+            <div className={styles.mobileUserCard}>
+              <div className={styles.mobileUserName}>{user.name}</div>
+              <div className={styles.mobileUserHoldings}>
+                Holding: {user.holdingsBKG?.toLocaleString()} BKGT ({user.goldGrams}g Gold)
+              </div>
+            </div>
+          )}
+
           <ul className={styles.mobileList} role="list">
-            {NAV_LINKS.map((link, idx) => {
+            {navLinks.map((link, idx) => {
               const isActive = pathname === link.href;
               return (
                 <li
@@ -166,22 +282,50 @@ export default function Nav() {
           </ul>
 
           <div className={styles.mobileCtas}>
-            <Link
-              href="/dashboard"
-              className="btn btn-outline"
-              onClick={() => setMenuOpen(false)}
-              style={{ width: '100%' }}
-            >
-              Investor Dashboard
-            </Link>
-            <Link
-              href="/dashboard"
-              className="btn btn-primary"
-              onClick={() => setMenuOpen(false)}
-              style={{ width: '100%' }}
-            >
-              Connect Wallet
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  className="btn btn-primary"
+                  onClick={() => setMenuOpen(false)}
+                  style={{ width: '100%' }}
+                >
+                  My Dashboard & Holdings
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => {
+                    logout();
+                    setMenuOpen(false);
+                  }}
+                  style={{ width: '100%', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#F87171' }}
+                >
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/auth/login"
+                  className="btn btn-outline"
+                  onClick={() => setMenuOpen(false)}
+                  style={{ width: '100%' }}
+                  id="mobile-login-btn"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/presale"
+                  className="btn btn-primary"
+                  onClick={() => setMenuOpen(false)}
+                  style={{ width: '100%' }}
+                  id="mobile-buy-btn"
+                >
+                  Buy BKG
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

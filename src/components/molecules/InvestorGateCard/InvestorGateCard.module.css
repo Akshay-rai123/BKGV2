@@ -1,0 +1,160 @@
+.gateWrapper {
+  margin: 2.5rem 0;
+  width: 100%;
+}
+
+.gateCard {
+  background: linear-gradient(135deg, rgba(20, 18, 14, 0.95), rgba(12, 11, 8, 0.98));
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(246, 217, 147, 0.15);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gateCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-light, #f6d993), transparent);
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.secNotice {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: var(--text-muted, #a1a1aa);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gateTitle {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.75rem;
+  color: var(--ivory, #fffdf8);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.gateSubtitle {
+  color: var(--text-muted, #a1a1aa);
+  font-size: 0.95rem;
+  max-width: 640px;
+  margin: 0 auto 1.75rem;
+  line-height: 1.6;
+}
+
+.bulletList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: left;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(200, 151, 58, 0.15);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--ivory, #fffdf8);
+}
+
+.bulletCheck {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.previewBtn {
+  background: transparent;
+  border: 1px dashed rgba(200, 151, 58, 0.4);
+  color: var(--gold-light, #f6d993);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85rem;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.previewBtn:hover {
+  background: rgba(200, 151, 58, 0.1);
+  border-color: var(--gold-light, #f6d993);
+}
+
+.footnote {
+  font-size: 0.75rem;
+  color: var(--text-faint, #71717a);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ── Light Mode Overrides ── */
+:global([data-theme="light"]) .gateCard {
+  background: #FCFBF7;
+  border: 1px solid rgba(166, 120, 36, 0.28);
+  box-shadow: 0 12px 40px rgba(166, 120, 36, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+:global([data-theme="light"]) .gateCard::before {
+  background: linear-gradient(90deg, transparent, #BD8D36, transparent);
+}
+
+:global([data-theme="light"]) .secNotice {
+  color: #6B7280;
+}
+
+:global([data-theme="light"]) .gateTitle {
+  color: #121316;
+}
+
+:global([data-theme="light"]) .gateSubtitle {
+  color: #4B5563;
+}
+
+:global([data-theme="light"]) .bulletItem {
+  background: #FFFFFF;
+  border: 1px solid rgba(166, 120, 36, 0.2);
+  color: #121316;
+}
+
+:global([data-theme="light"]) .previewBtn {
+  border: 1px dashed rgba(166, 120, 36, 0.4);
+  color: #8C6218;
+}
+
+:global([data-theme="light"]) .previewBtn:hover {
+  background: rgba(166, 120, 36, 0.1);
+  border-color: #8C6218;
+}
+
+:global([data-theme="light"]) .footnote {
+  color: #6B7280;
+}

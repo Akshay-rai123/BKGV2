@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Cross-Origin-Opener-Policy',
-            value: 'same-origin',
+            value: 'same-origin-allow-popups',
           },
           {
             key: 'Cross-Origin-Resource-Policy',
@@ -41,8 +41,9 @@ const nextConfig: NextConfig = {
               `script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV !== 'production' ? "'unsafe-eval'" : ''} 'wasm-unsafe-eval'`.replace(/\s+/g, ' '),
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com data:",
-              "img-src 'self' data: blob: https://assets.bkgplatform.com",
-              "connect-src 'self' https://assets.bkgplatform.com",
+              "img-src 'self' data: blob: https://assets.bkgplatform.com https://assets.coingecko.com https://raw.githubusercontent.com https://token-icons.s3.amazonaws.com",
+              "connect-src 'self' https://assets.bkgplatform.com https://api.coingecko.com https://eth.llamarpc.com https://bsc-dataseed.binance.org https://api.avax.network https://rpc.walletconnect.com wss://relay.walletconnect.com https://registry.walletconnect.com https://api.web3modal.com wss://www.walletlink.org https://keys.coinbase.com https://*.coinbase.com",
+              "frame-src 'self' https://keys.coinbase.com https://verify.walletconnect.org https://verify.walletconnect.com",
               "frame-ancestors 'none'",
               "object-src 'none'",
               "base-uri 'self'",

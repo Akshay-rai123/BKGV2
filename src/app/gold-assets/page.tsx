@@ -14,34 +14,34 @@ const CONCESSIONS = [
     code: 'CONCESSION-01',
     name: 'PSV Nevada Concession · Anchor Asset',
     region: 'Nevada, USA (Vander & Lincoln 1 Mines)',
-    tier: 'Tier-1 Active Anchor',
-    reserves: '10,000,000 Feed Tons ($523.95B Gross In-Situ)',
-    grade: '9.0 g/t Au (Vander) · 5.0 g/t Au (Lincoln 1)',
-    status: 'Operational Scaling (100 → 2,600 TPD)',
-    lastAudit: 'August 2026 Model v3.0d',
-    auditor: 'US GAAP v3.0d / PSV Nevada',
-    tech: 'EDMSU + PCE + Sulbet (Full TIRS Stack)',
-    contribution: 'Primary Initial Bullion Supply (100% Backing Anchor)',
+    tier: 'Tier-1 Planned Anchor',
+    reserves: '10M Feed Tons modeled (internal desk note — not proven reserves)',
+    grade: '9.0 g/t Au (Vander target) · 5.0 g/t Au (Lincoln 1 target)',
+    status: 'Pre-Production · Initial Pilot Target: 100 TPD',
+    lastAudit: 'Internal Model v3.0d (August 2026)',
+    auditor: 'PSV Nevada Internal Model (not NI 43-101)',
+    tech: 'Dry Separation + Cyanide-Free Extraction + Tailings Concrete',
+    contribution: 'Primary planned bullion supply (pre-production stage)',
     pctOfTotal: 50.0,
-    costPerTonne: '$245–$280 / tonne blended',
-    description: 'Anchor Tier-1 operating concession scaling to 2,600 TPD combined design capacity across Vander surface ore and Lincoln 1 underground ore, generating $295.4M Year 2 EBITDA.',
+    costPerTonne: '$245–$280 / tonne modeled',
+    description: 'Planned anchor US operating concession targeting a staged 100 TPD surface pilot before evaluating expansion toward a long-term 2,600 TPD design goal. Note: the 2019 NI 43-101 report in our Vault covers Caneca (Mexico), NOT Nevada.',
   },
   {
     id: 2,
     code: 'CONCESSION-02',
-    name: 'Caneca Concession · Tamaulipas, Mexico',
+    name: 'Caneca Concession · Tamaulipas, Mexico (Separate Pipeline Asset)',
     region: 'Sierra Madre Oriental, Tamaulipas, Mexico (60 Ha · Title #221621)',
-    tier: 'Tier-1 NI 43-101 Certified',
-    reserves: '1,971,515 oz Au · 213,000,512 oz Ag + 94.8k MT Zn/Pb',
+    tier: 'Separate Mexico Claim · 2019 NI 43-101',
+    reserves: '259k oz Au Measured · 514k oz Indicated · 1.20M oz Inferred (2019 MRE)',
     grade: '0.70–1.00 g/t Au (Disseminated) · 81–150 g/t Ag · 22% Zn',
-    status: 'NI 43-101 MRE Certified · Pre-Feasibility Target',
-    lastAudit: 'NI 43-101 Technical Report V3-r2',
+    status: '2019 Resource Report Only — Not Producing',
+    lastAudit: '27 Dec 2019 NI 43-101 Report (V3-r2)',
     auditor: 'Fernando Jiménez G., QP / Mexplore Minerals',
-    tech: 'Dry Magnetic EDMSU + Non-Cyanide PCE Extraction',
-    contribution: '+45,000 oz / yr Sovereign Asset Inflow',
+    tech: 'Planned Dry Separation + Cyanide-Free Extraction',
+    contribution: 'Separate pipeline asset (NOT Nevada)',
     pctOfTotal: 22.0,
-    costPerTonne: '$175 / tonne blended',
-    description: '60-hectare epigenetic gold-silver disseminated system and MVT polymetallic deposit (Lola Mine) in the Upper Tamaulipas Formation. Audited by Mexplore Minerals under CIM 2014 standards across 1,556.2m deep diamond drilling with 20,000m expansion drilling planned.',
+    costPerTonne: '$175 / tonne modeled',
+    description: 'Separate 60-hectare pipeline claim in Tamaulipas, Mexico — NOT the PSV Nevada site. Mineral resources (Measured, Indicated, Inferred) are not proven mineral reserves until economic viability is demonstrated.',
   },
   {
     id: 3,
@@ -343,9 +343,9 @@ export default function GoldAssetsPage() {
                   <tbody>
                     {COMPARISON_ROWS.map((row) => (
                       <tr key={row.param}>
-                        <td className={styles.compareParam}>{row.param}</td>
-                        <td className={styles.compare3Zero}>✓ {row.threeZero}</td>
-                        <td className={styles.compareConv}>{row.conv}</td>
+                        <td data-label="Parameter" className={styles.compareParam}>{row.param}</td>
+                        <td data-label="3Zero EcoMining™" className={styles.compare3Zero}>✓ {row.threeZero}</td>
+                        <td data-label="Conventional Mining" className={styles.compareConv}>{row.conv}</td>
                       </tr>
                     ))}
                   </tbody>

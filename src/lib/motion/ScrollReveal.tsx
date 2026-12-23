@@ -18,24 +18,32 @@ export default function ScrollReveal({
   className = '',
   delay = 0,
   direction = 'up',
-  threshold = 0.15,
-  duration = 800,
+  threshold = 0.08,
+  duration = 550,
   scale = false,
-  blur = true,
+  blur = false,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
       setIsVisible(true);
       return;
     }
 
+    // Only animate elements currently well below the viewport so above-the-fold and crawled content stays visible
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      setIsVisible(true);
+      return;
+    }
+
+    setIsVisible(false);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -43,7 +51,7 @@ export default function ScrollReveal({
           observer.unobserve(el);
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);

@@ -227,3 +227,37 @@
   }
 }
 
+@media (max-width: 640px) {
+  .donutCard {
+    padding: 20px 16px;
+  }
+  .chartWrap {
+    width: 180px;
+    height: 180px;
+  }
+  .donutBadge {
+    font-size: 1.8rem;
+  }
+  .legendItem {
+    padding: 10px 14px;
+  }
+  .legendMetrics {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .legendTop {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .legendTokens {
+    font-size: 9px;
+  }
+  .actionRow {
+    flex-direction: column;
+    width: 100%;
+  }
+  .actionRow .btn {
+    width: 100%;
+  }
+}

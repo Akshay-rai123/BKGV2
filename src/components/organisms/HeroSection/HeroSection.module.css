@@ -160,11 +160,11 @@
 
 .priceLabel {
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: rgba(225, 230, 240, 0.78);
 }
 
 .priceValue {
@@ -172,6 +172,58 @@
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--ivory);
+}
+
+.priceValueGold {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-shadow: 0 0 16px rgba(246, 217, 147, 0.25);
+}
+
+.priceValueLoading {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+
+.priceTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(225, 230, 240, 0.65);
+}
+
+.oracleStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  color: #10b981;
+}
+
+.liveDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: liveDotPulse 2s infinite ease-in-out;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.priceDataCol {
+  display: flex;
+  flex-direction: column;
 }
 
 .priceGain {
@@ -558,6 +610,12 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+
+  .priceDataCol {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
   }
 
   .priceDivider {

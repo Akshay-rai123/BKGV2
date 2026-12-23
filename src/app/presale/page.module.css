@@ -1,6 +1,7 @@
 .main {
   padding-top: calc(var(--nav-height) + 20px);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .pageHeader {
@@ -18,11 +19,9 @@
 
 /* ── Hero Presale Card & Layout ── */
 .presaleLayout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2rem;
-  align-items: start;
-  margin-bottom: 3.5rem;
+  max-width: 680px;
+  margin: 0 auto 3.5rem;
+  width: 100%;
 }
 
 .stageCard {
@@ -373,18 +372,22 @@
 .tierRow {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .tierLabel {
-  color: var(--text-faint);
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .tierVal {
   font-family: var(--font-mono);
   color: var(--ivory);
   font-weight: 500;
-  font-size: 9.5px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 /* ── KYC & OTC Row ── */
@@ -447,9 +450,12 @@
   background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(16px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 20px;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
 }
 
 .modalContent {
@@ -460,6 +466,7 @@
   border-radius: var(--radius-md);
   padding: 32px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  margin: auto;
 }
 
 .modalHeader {
@@ -496,9 +503,6 @@
 }
 
 @media (max-width: 1024px) {
-  .presaleLayout {
-    grid-template-columns: 1fr;
-  }
   .tiersGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -511,14 +515,192 @@
   .tiersGrid {
     grid-template-columns: 1fr;
   }
+  .tierCard {
+    padding: 20px 16px;
+    min-width: 0;
+  }
+  .tierBadgeRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .highlightsGrid {
     grid-template-columns: 1fr;
   }
   .countdownWrap {
     justify-content: space-between;
+    flex-wrap: wrap;
   }
   .timeBox {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 60px;
+    padding: 8px 6px;
+  }
+  .progressStats,
+  .progressMilestones {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stageCard {
+    padding: 20px 16px;
+  }
+  .swapCard {
+    padding: 20px 16px;
+  }
+  .modalContent {
+    padding: 24px 18px;
+  }
+  /* Rule 3: iOS zoom — inputs ≥16px */
+  .swapInput {
+    font-size: 16px;
   }
 }
+
+/* ── Live Rate Indicator & Updated Currency Buttons ── */
+.swapSubRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.swapSubRow .swapSub {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.rateLive {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--success);
+  white-space: nowrap;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.rateFallback {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* Currency buttons now show token ID + price sub-label */
+.currBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 10px;
+  min-width: 52px;
+}
+
+.currId {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.currRate {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* ── Logged In Active Banner ── */
+.investorActiveBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(200, 151, 58, 0.16), rgba(16, 185, 129, 0.12));
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--ivory);
+}
+
+.bannerLockIcon {
+  color: #10b981;
+  font-size: 1.25rem;
+}
+
+.bannerName {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.bannerHoldings {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  background: rgba(200, 151, 58, 0.12);
+  border: 1px solid rgba(200, 151, 58, 0.25);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+:global([data-theme="light"]) .investorActiveBanner {
+  background: linear-gradient(90deg, rgba(166, 120, 36, 0.08), rgba(5, 150, 105, 0.06));
+  border: 1px solid rgba(166, 120, 36, 0.28);
+}
+
+:global([data-theme="light"]) .bannerLeft {
+  color: var(--text-heading);
+}
+
+:global([data-theme="light"]) .bannerName {
+  color: var(--gold-deep);
+}
+
+:global([data-theme="light"]) .bannerHoldings {
+  color: var(--gold-deep);
+  background: rgba(166, 120, 36, 0.08);
+  border-color: rgba(166, 120, 36, 0.25);
+}
+
+:global([data-theme="light"]) .modalOverlay {
+  background: rgba(26, 25, 20, 0.55);
+}
+
+:global([data-theme="light"]) .modalContent {
+  background: #FCFBF7;
+  border: 1px solid rgba(166, 120, 36, 0.25);
+  box-shadow: 0 24px 64px rgba(166, 120, 36, 0.15), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme="light"]) .modalTitle {
+  color: #121316;
+}
+
+:global([data-theme="light"]) .modalClose {
+  color: #6B7280;
+}
+
+:global([data-theme="light"]) .modalClose:hover {
+  color: #121316;
+}
+
+:global([data-theme="light"]) .voucherBox {
+  background: #F4F1E8;
+  border-color: rgba(166, 120, 36, 0.35);
+}
+
+

@@ -252,3 +252,26 @@
   }
 }
 
+@media (max-width: 640px) {
+  .filters {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    flex-wrap: nowrap;
+    margin-top: 1.5rem;
+  }
+  .filterBtn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+  .phaseCard {
+    padding: 20px 16px;
+  }
+  .phaseTitle {
+    font-size: 1.25rem;
+  }
+}
+

@@ -4,33 +4,14 @@ import Link from 'next/link';
 import styles from './RoadmapTeaser.module.css';
 import SpotlightCard from '@/lib/motion/SpotlightCard';
 import ScrollReveal from '@/lib/motion/ScrollReveal';
+import { ROADMAP_PHASES } from '@/lib/data/siteTruth';
 
-const MILESTONES = [
-  {
-    phase: 'Phase 1 · 2013–2024',
-    title: 'IP Genesis & Industrial Validation',
-    status: 'complete',
-    items: ['KGHM Polska Miedź validation (>98% efficiency)', 'Osman Patent (WO2015/142160) assigned to Bober Khan', 'Sulbet 77 MPa polymer concrete certified (WAT)'],
-  },
-  {
-    phase: 'Phase 2 · 2025–Q1 2026',
-    title: 'Category A US Licence & Patents',
-    status: 'complete',
-    items: ['Category A exclusive US JV Agreement executed', 'US Utility Patent Application filed (16 Claims)', 'Newcastle Claim $523.95B Inferred Resource update'],
-  },
-  {
-    phase: 'Phase 3 · Q2–Q4 2026',
-    title: 'PSV Nevada Commercial Deployment',
-    status: 'current',
-    items: ['Vander Mine Month 3 cash bridge (100 → 600 TPD)', 'Lincoln 1 Mine underground ramp (20 → 2,000 TPD)', 'Digital Twin on-chain NSR telemetry deployment'],
-  },
-  {
-    phase: 'Phase 4 · 2027',
-    title: 'Full Design Scale & Dividend Yield',
-    status: 'upcoming',
-    items: ['2,600 TPD combined design capacity reached', '$600.1M Year 2 revenue ($295.4M EBITDA)', '128.5% cumulative cash dividend distribution'],
-  },
-];
+const MILESTONES = ROADMAP_PHASES.slice(0, 4).map((p) => ({
+  phase: `${p.phase} · ${p.period}`,
+  title: p.title,
+  status: p.status,
+  items: p.milestones.slice(0, 3).map((m) => m.title),
+}));
 
 export default function RoadmapTeaser() {
   return (
@@ -39,7 +20,7 @@ export default function RoadmapTeaser() {
         <ScrollReveal>
           <div className={styles.header}>
             <div>
-              <p className="section-label">// 03 · DEVELOPMENT TIMELINE</p>
+              <p className="section-label">DATED TIMELINE</p>
               <h2 id="roadmap-heading">
                 Ecosystem <span className="text-gold">Milestones</span>
               </h2>

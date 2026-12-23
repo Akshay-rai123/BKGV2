@@ -8,14 +8,9 @@ import ClosingCTA from '@/components/organisms/ClosingCTA/ClosingCTA';
 import styles from './page.module.css';
 import SpotlightCard from '@/lib/motion/SpotlightCard';
 import ScrollReveal from '@/lib/motion/ScrollReveal';
+import { CUSTODY, TOKEN, TOKEN_ALLOCATIONS } from '@/lib/data/siteTruth';
 
-const ALLOCATIONS = [
-  { label: 'Public Sale & Market Liquidity', pct: 40, tokens: '1,600,000,000', color: '#C8973A', vesting: 'Multi-tier presale & market liquidity pools. Immediate unlock at TGE for active circulation.' },
-  { label: 'Reserve Fund Bullion Vaulting', pct: 20, tokens: '800,000,000', color: '#E8B84B', vesting: '24-month multi-sig locked physical bullion reserve under Taurus (FINMA) & Gambit (SC Malaysia).' },
-  { label: 'Core Team & Strategic Advisors', pct: 15, tokens: '600,000,000', color: '#F5D98A', vesting: '36-month linear vesting with a strict 12-month initial cliff from token genesis.' },
-  { label: 'Ecosystem & Mining Expansion', pct: 15, tokens: '600,000,000', color: '#8C6826', vesting: '18-month quarterly release for multi-concession scaling across Nevada, Mexico, and Madagascar.' },
-  { label: 'Strategic Institutional Partners', pct: 10, tokens: '400,000,000', color: '#10B981', vesting: '12-month institutional lock followed by 12-month structured linear release.' },
-];
+const ALLOCATIONS = TOKEN_ALLOCATIONS;
 
 interface TokenFact {
   label: string;
@@ -28,14 +23,14 @@ const TOKEN_FACTS: TokenFact[] = [
   { label: 'Total Supply Cap', value: '4,000,000,000 BKG (Fixed Cap, Immutable)' },
   { label: 'Gold Entitlement Per Token', value: '0.0197g Pure Gold (Fixed & Irrevocable)' },
   { label: 'Nominal Issuance Price', value: '$1.00 USD (Ref ~$2.85 @ $4,400/oz Spot)' },
-  { label: 'Verified Contract (Ethereum)', value: '0x3F8aD19a27c09E973bA613E994B69Ac3f08B9B1E', mono: true },
-  { label: 'Shariah Governance & Structure', value: 'MRHB Certified · Mudarabah Digital Sukuk' },
-  { label: 'Dual-Regulated Custodians', value: 'Taurus (FINMA, Switzerland) + Gambit (SC Malaysia)' },
-  { label: 'Target Maturity Date', value: 'December 2030 Sovereign Redemption' },
-  { label: 'Deflationary Mechanism', value: 'Quarterly NSR Buyback-and-Burn' },
-  { label: 'Yield Mechanism', value: '1–25% Mudarabah Operational Profit Share' },
-  { label: 'Patent Protection', value: 'USPTO + IPOS Application (20 Claims Filed)' },
-  { label: 'Audited Smart Contracts', value: 'CertiK & Hashlock Formally Verified' },
+  { label: 'Reference Contract Address', value: `${TOKEN.contractAddress} (explorer verification pending)`, mono: true },
+  { label: 'Shariah Governance Status', value: 'MRHB review referenced — signed opinion PDF pending public posting' },
+  { label: 'Planned Third-Party Custodians', value: `${CUSTODY.swissPartner} + ${CUSTODY.malaysiaPartner}` },
+  { label: 'Target Maturity Date', value: `${TOKEN.targetMaturity} target redemption cycle` },
+  { label: 'Deflationary Mechanism', value: 'Planned quarterly NSR buyback-and-burn (post-revenue)' },
+  { label: 'Profit-Share Mechanism', value: '1–25% Mudarabah operational profit share (variable, not guaranteed)' },
+  { label: 'Patent Status', value: 'USPTO + IPOS applications submitted (pending examination)' },
+  { label: 'Smart Contract Security Audits', value: TOKEN.auditStatus },
 ];
 
 const GOLD_COMPARISONS = [
@@ -132,12 +127,12 @@ export default function TokenomicsPage() {
     return `${a.color} ${start}% ${cumulative}%`;
   }).join(', ');
 
-  // Mudarabah Yield Calculation (Estimated 12.5% annualized based on Nevada $295.4M Year 2 EBITDA)
+  // Illustrative Mudarabah scenario (valued at canonical $1.00 seed price — NOT guaranteed)
   const annualYieldRate = 0.125;
-  const goldWeightGrams = (holdingTokens * 0.0197).toFixed(2);
+  const goldWeightGrams = (holdingTokens * TOKEN.goldGramsPerToken).toFixed(2);
   const estimatedYieldTokens = Math.round(holdingTokens * (annualYieldRate * (mudarabahMonths / 12)));
-  const estimatedYieldUSD = (estimatedYieldTokens * 0.15).toFixed(2);
-  const goldBackingGramsTotal = (Number(goldWeightGrams) + (estimatedYieldTokens * 0.0197)).toFixed(2);
+  const estimatedYieldUSD = (estimatedYieldTokens * TOKEN.seedPriceUSD).toFixed(2);
+  const goldBackingGramsTotal = (Number(goldWeightGrams) + (estimatedYieldTokens * TOKEN.goldGramsPerToken)).toFixed(2);
 
   return (
     <>
@@ -283,13 +278,13 @@ export default function TokenomicsPage() {
                   <tbody>
                     {GOLD_COMPARISONS.map((row) => (
                       <tr key={row.feature}>
-                        <td className={styles.compareFeature}>{row.feature}</td>
-                        <td className={styles.compareBkg}>✓ {row.bkg}</td>
-                        <td>{row.paxg}</td>
-                        <td>{row.gld}</td>
-                        <td>{row.kinesis}</td>
-                        <td>{row.natgold}</td>
-                        <td>{row.physical}</td>
+                        <td data-label="Feature" className={styles.compareFeature}>{row.feature}</td>
+                        <td data-label="BKG Sovereign" className={styles.compareBkg}>✓ {row.bkg}</td>
+                        <td data-label="PAXG">{row.paxg}</td>
+                        <td data-label="Gold ETF">{row.gld}</td>
+                        <td data-label="Kinesis">{row.kinesis}</td>
+                        <td data-label="NatGold">{row.natgold}</td>
+                        <td data-label="Physical Bar">{row.physical}</td>
                       </tr>
                     ))}
                   </tbody>

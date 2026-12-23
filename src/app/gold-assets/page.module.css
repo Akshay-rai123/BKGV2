@@ -552,6 +552,16 @@
   .summaryBar {
     grid-template-columns: 1fr;
   }
+  .summaryValue {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.4rem, 6vw, 1.85rem);
+  }
+  .reserveNum {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 6vw, 1.95rem);
+  }
   .mineTelemetryGrid {
     grid-template-columns: 1fr;
   }
@@ -564,5 +574,153 @@
   .resourceGrid {
     grid-template-columns: 1fr;
   }
+  /* ── Rule 1: Table to stacked cards on mobile ── */
+  .tableSection {
+    overflow-x: visible;
+  }
+  .compareTable,
+  .compareTable tbody,
+  .compareTable tr,
+  .compareTable td {
+    display: block;
+    width: 100% !important;
+  }
+  .compareTable thead {
+    display: none;
+  }
+  .compareTable tr {
+    background: var(--surface-card);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .compareTable td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .compareTable td:last-child {
+    border-bottom: none;
+  }
+  .compareParam {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    border-bottom: 1px solid var(--line-strong) !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 6px;
+  }
+  .compareParam::before {
+    display: none;
+  }
+  .compareTable td:not(.compareParam)::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+  }
+  .compare3Zero {
+    background: transparent;
+    color: var(--ivory);
+  }
+  .mineTabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .mineTab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .featuredMineCard {
+    padding: 20px 16px;
+  }
 }
+
+/* ── Minimal 3Zero Principles Overview ── */
+.summaryOverviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.summaryOverviewCard {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(200, 151, 58, 0.2);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.summaryOverviewCard:hover {
+  border-color: rgba(200, 151, 58, 0.4);
+  background: rgba(200, 151, 58, 0.05);
+}
+
+.summaryCardLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.summaryCardValue {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 0.4rem;
+}
+
+.summaryCardDesc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Logged In Active Banner ── */
+.investorActiveBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(200, 151, 58, 0.15), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 1.5rem 0 2rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ivory);
+}
+
+.bannerLockIcon {
+  color: #10b981;
+  font-size: 1.1rem;
+}
+
+.bannerName {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
 

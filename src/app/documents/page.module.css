@@ -172,22 +172,30 @@
 }
 
 .docRow {
-  padding: 20px 24px;
   background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  display: grid;
-  grid-template-columns: 48px 1fr auto;
-  gap: 20px;
-  align-items: center;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
 }
 
 .docRow:hover {
   transform: translateY(-2px);
   border-color: var(--line-strong);
   box-shadow: var(--shadow-card-hover);
+}
+
+.docRow :global(.spotlight-content) {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .docIconBox {
@@ -200,18 +208,21 @@
   align-items: center;
   justify-content: center;
   font-size: 1.15rem;
+  flex-shrink: 0;
 }
 
 .docInfo {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .docTopRow {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .docTitle {
@@ -219,6 +230,7 @@
   font-size: 1.2rem;
   font-weight: 500;
   color: var(--ivory);
+  margin: 0;
 }
 
 .docDesc {
@@ -226,6 +238,7 @@
   font-size: 0.85rem;
   color: var(--text);
   line-height: 1.6;
+  margin: 0;
 }
 
 .hashInline {
@@ -233,29 +246,88 @@
   align-items: center;
   gap: 8px;
   margin-top: 4px;
+  flex-wrap: wrap;
 }
 
 .hashSnippet {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  color: var(--gold);
+  color: var(--gold-light);
   background: rgba(201, 163, 90, 0.1);
   padding: 2px 6px;
   border-radius: var(--radius-xs);
+  word-break: break-all;
 }
 
 .docActions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 @media (max-width: 900px) {
-  .docRow {
+  .docRow :global(.spotlight-content) {
     grid-template-columns: 1fr;
     gap: 16px;
+    padding: 18px 20px;
   }
   .docIconBox {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .filterRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .filters {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    flex-wrap: nowrap;
+  }
+  .filterBtn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+  .searchBox {
+    max-width: 100%;
+  }
+  .searchInput {
+    font-size: 16px;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .featuredCard {
+    padding: 20px 16px;
+  }
+  .featuredActions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .featuredActions a,
+  .featuredActions button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .modalOverlay {
+    padding: 12px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .modalContent {
+    padding: 20px 16px;
+    max-height: 92vh;
+  }
+  .modalClose {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -395,4 +467,74 @@
   margin-top: 2px;
   display: block;
 }
+
+/* ── Logged In Active Banner ── */
+.investorActiveBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(200, 151, 58, 0.15), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 1.5rem 0 2rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ivory);
+}
+
+.bannerLockIcon {
+  color: #10b981;
+  font-size: 1.1rem;
+}
+
+.bannerName {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ── Light Mode Refinements for Document Vault ── */
+:global([data-theme="light"]) .hashSnippet {
+  color: var(--gold-deep);
+  background: rgba(166, 120, 36, 0.1);
+  border: 1px solid rgba(166, 120, 36, 0.22);
+}
+
+:global([data-theme="light"]) .copyHashBtn {
+  color: var(--gold-deep);
+  border-color: rgba(166, 120, 36, 0.35);
+  background: rgba(166, 120, 36, 0.08);
+}
+
+:global([data-theme="light"]) .copyHashBtn:hover {
+  background: rgba(166, 120, 36, 0.18);
+  border-color: var(--gold);
+}
+
+:global([data-theme="light"]) .docIconBox {
+  background: rgba(166, 120, 36, 0.1);
+  border-color: rgba(166, 120, 36, 0.25);
+}
+
+:global([data-theme="light"]) .wpHighlightVal {
+  color: var(--gold-deep);
+}
+
+:global([data-theme="light"]) .modalClose {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+:global([data-theme="light"]) .modalClose:hover {
+  background: rgba(166, 120, 36, 0.12);
+  color: var(--gold-deep);
+}
+
 

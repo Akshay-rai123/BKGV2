@@ -11,9 +11,9 @@ import NewsTeaser from '@/components/organisms/NewsTeaser/NewsTeaser';
 import ClosingCTA from '@/components/organisms/ClosingCTA/ClosingCTA';
 
 export const metadata: Metadata = {
-  title: 'BKG — Sovereign Gold-Backed Digital Asset Standard',
+  title: 'Bober Khan Gold (BKG) — Cyanide-Free Nevada Gold Mining',
   description:
-    'Institutional gold mining operations tokenized into an on-chain, 100% audited digital asset. Explore BKG reserves, tokenomics, and live backing ratios.',
+    'Back the first cyanide-free, water-free gold mine in Nevada. Each BKG token is a pre-production forward claim targeting 0.0197g of gold after the first verified pour.',
 };
 
 export default function HomePage() {

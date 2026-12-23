@@ -7,17 +7,17 @@ import brandLogo from '@/assets/bkg-logo.png';
 import styles from './Footer.module.css';
 
 const FOOTER_LINKS = {
-  Platform: [
-    { href: '/gold-assets', label: 'Gold Reserves' },
-    { href: '/tokenomics', label: 'Tokenomics' },
-    { href: '/roadmap', label: 'Roadmap' },
-    { href: '/dashboard', label: 'Investor Dashboard' },
+  Learn: [
+    { href: '/#how-it-works', label: 'How it works' },
+    { href: '/gold-assets', label: 'The Nevada mine & pipeline' },
+    { href: '/tokenomics', label: 'Tokenomics & vesting' },
+    { href: '/roadmap', label: 'Dated roadmap' },
   ],
-  Governance: [
-    { href: '/team', label: 'Leadership & Board' },
-    { href: '/certifications', label: 'Audits & Compliance' },
-    { href: '/documents', label: 'Document Vault' },
-    { href: '/news', label: 'News & Announcements' },
+  Proof: [
+    { href: '/certifications', label: 'Certificates & audit status' },
+    { href: '/documents', label: 'Public document vault' },
+    { href: '/team', label: 'Team & partners' },
+    { href: '/news', label: 'Company announcements' },
   ],
   Legal: [
     { href: '/legal/terms', label: 'Terms of Service' },
@@ -25,13 +25,6 @@ const FOOTER_LINKS = {
     { href: '/legal/risk', label: 'Risk Disclosure' },
   ],
 };
-
-const SOCIALS = [
-  { href: 'https://twitter.com', label: 'Twitter / X', icon: '𝕏' },
-  { href: 'https://telegram.org', label: 'Telegram', icon: 'TG' },
-  { href: 'https://linkedin.com', label: 'LinkedIn', icon: 'IN' },
-  { href: 'https://github.com', label: 'GitHub', icon: 'GH' },
-];
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -41,10 +34,10 @@ export default function Footer() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     const sanitizedEmail = email.trim().toLowerCase();
-    
+
     // RFC 5322 compliant regex check & length boundary
     const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
-    
+
     if (!sanitizedEmail || sanitizedEmail.length > 254 || !emailRegex.test(sanitizedEmail)) {
       setError('Please provide a valid institutional email address.');
       return;
@@ -64,31 +57,30 @@ export default function Footer() {
         <div className={styles.grid}>
           {/* Brand Column */}
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.logo} aria-label="BKG Home">
+            <Link href="/" className={styles.logo} aria-label="Bober Khan Gold Home">
               <Image
                 src={brandLogo}
-                alt="BKG Sovereign Gold"
-                height={42}
+                alt="Bober Khan Gold"
                 className={styles.logoImg}
               />
             </Link>
 
             <p className={styles.tagline}>
-              3Zero EcoMining™ — Zero Water, Zero Cyanide, Zero Waste. Proprietary TIRS green mining technology bridged with on-chain sovereign digital asset verification.
+              Bober Khan Gold (BKG) — cyanide-free, water-free gold mining in Nevada. Pre-production tokens represent a forward claim targeting 0.0197g of gold per BKG after the first verified pour.
             </p>
 
             {/* Newsletter Subscription */}
             <div className={styles.newsletter}>
-              <span className={styles.newsletterLabel}>GET QUARTERLY AUDIT ALERTS</span>
+              <span className={styles.newsletterLabel}>PROJECT & AUDIT UPDATES</span>
               {subscribed ? (
                 <div className={styles.newsletterSuccess}>
-                  ✓ Subscribed to official BKG reserve notifications.
+                  ✓ Subscribed to official Bober Khan Gold updates.
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className={styles.newsletterForm}>
                   <input
                     type="email"
-                    placeholder="institutional@fund.com"
+                    placeholder="you@domain.com"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -97,6 +89,8 @@ export default function Footer() {
                     maxLength={254}
                     required
                     autoComplete="email"
+                    inputMode="email"
+                    enterKeyHint="done"
                     spellCheck="false"
                     className={styles.newsletterInput}
                   />
@@ -106,26 +100,19 @@ export default function Footer() {
                 </form>
               )}
               {error && (
-                <p style={{ color: '#ef4444', fontSize: '11px', marginTop: '6px', fontFamily: 'var(--font-mono)' }}>
+                <p style={{ color: '#ef4444', fontSize: '12px', marginTop: '6px', fontFamily: 'var(--font-mono)' }}>
                   {error}
                 </p>
               )}
             </div>
 
-            {/* Social Icons */}
-            <div className={styles.socialRow}>
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  className={styles.socialBtn}
-                  aria-label={s.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {s.icon}
-                </a>
-              ))}
+            {/* Verified Domain & Contact (official social profiles pending) */}
+            <div className={styles.socialRow} style={{ flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: 'var(--text-muted)' }}>
+              <a href="mailto:institutional@bkgwealth.com" className={styles.link}>
+                institutional@bkgwealth.com
+              </a>
+              <span aria-hidden="true">·</span>
+              <span>bkgwealth.com</span>
             </div>
           </div>
 
@@ -175,15 +162,15 @@ export default function Footer() {
         <div className={styles.bottomBar}>
           <div className={styles.bottomLeft}>
             <span className={styles.copy}>
-              © {new Date().getFullYear()} Bober Khan Wealth Holdings Pte. Ltd. (UEN: 202430326M) & BKW Tech Pte Ltd. All rights reserved.
+              © {new Date().getFullYear()} Bober Khan Wealth Holdings Pte. Ltd. (UEN: 202430326M) · Official site: bkgwealth.com
             </span>
             <div className={styles.badgeLiveWrap}>
-              <span className="badge badge-live">3Zero Protocol Online</span>
+              <span className="badge badge-gold">Pre-Production Stage</span>
             </div>
           </div>
 
           <p className={styles.disclaimer}>
-            BKG tokens represent a verifiable fractional claim on physical gold bullion produced via the 3Zero EcoMining™ Total Integrated Recovery System (TIRS). Operating rights licensed to PSV Nevada Mining Corp. BOBER KHAN WEALTH HOLDINGS PTE. LTD. is an Exempt Private Company incorporated in Singapore under the Accounting and Corporate Regulatory Authority (ACRA). Digital asset investments carry inherent commodity risks.
+            As of December 2026, BKG tokens offered in the Seed Round represent a pre-production forward claim on future gold output — not vaulted bullion held today. Target 1:1 physical backing of 0.0197g per BKG activates only after first verified gold pour and deposit with regulated third-party custodians (Taurus Group in Switzerland and Gambit Custody in Malaysia). Those licenses cover the custodians, not Bober Khan Wealth Holdings Pte. Ltd. or the BKG token. Figures and projections on this site are informational only and do not constitute legal, tax, or investment advice. See our <Link href="/legal/risk" className={styles.link}>Risk Disclosure</Link>.
           </p>
         </div>
       </div>

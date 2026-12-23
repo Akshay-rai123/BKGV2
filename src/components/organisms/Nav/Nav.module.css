@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 54px;
+  height: 62px;
   padding: 0 18px;
   background: rgba(13, 16, 21, 0.85);
   backdrop-filter: blur(16px);
@@ -70,16 +70,29 @@
 }
 
 .logoImg {
-  height: 36px;
+  height: 44px;
   width: auto;
-  max-width: 130px;
+  max-width: none;
   object-fit: contain;
-  filter: drop-shadow(0 2px 8px rgba(200, 151, 58, 0.25));
+  filter: drop-shadow(0 2px 8px rgba(200, 151, 58, 0.28));
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
+.mobileLogoImg {
+  height: 38px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(200, 151, 58, 0.28));
+}
+
+:global([data-theme="light"]) .logoImg,
+:global([data-theme="light"]) .mobileLogoImg {
+  filter: drop-shadow(0 1px 2px rgba(100, 65, 10, 0.35)) contrast(1.08) saturate(1.12);
+}
+
 .logo:hover .logoImg {
-  transform: scale(1.03);
+  transform: scale(1.04);
   filter: drop-shadow(0 2px 14px rgba(232, 184, 75, 0.45));
 }
 
@@ -106,6 +119,7 @@
   font-weight: 400;
   letter-spacing: 0.1em;
   color: #34D399;
+  white-space: nowrap;
 }
 
 .statusDot {
@@ -343,7 +357,38 @@
   margin-top: 6px;
 }
 
+/* ── Nav Button Variants ── */
+.loginBtn {
+  /* inherits btn btn-ghost btn-sm */
+}
+
+.presaleBtn {
+  /* inherits btn btn-primary btn-sm */
+}
+
 /* ── Responsive Rules ── */
+@media (max-width: 1380px) {
+  .logoImg {
+    height: 38px;
+  }
+  .navLink {
+    padding: 6px 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 1200px) {
+  .logoMeta {
+    display: none;
+  }
+  .navLink {
+    padding: 5px 6px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (max-width: 1024px) {
   .desktopNav {
     display: none;
@@ -351,10 +396,23 @@
   .desktopOnlyBtn {
     display: none !important;
   }
+  .logoMeta {
+    display: flex;
+  }
+  .logoImg {
+    height: 40px;
+  }
   .hamburger {
     display: flex;
   }
 }
+
+@media (max-width: 640px) {
+  .loginBtn {
+    display: none;
+  }
+}
+
 
 @media (max-width: 640px) {
   .navHeader {
@@ -362,11 +420,11 @@
   }
   .glassBar {
     padding: 0 12px;
-    height: 48px;
+    height: 54px;
   }
   .logoImg {
-    height: 28px;
-    max-width: 105px;
+    height: 30px;
+    max-width: 150px;
   }
   .logoMeta {
     display: none;
@@ -380,9 +438,299 @@
     letter-spacing: 0.04em;
   }
   .hamburger {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     padding: 6px;
   }
 }
+
+/* Touch target overrides for coarse pointer (touch) devices */
+@media (pointer: coarse) {
+  .hamburger {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+  }
+  .mobileClose {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobileItem {
+    min-height: 44px;
+    padding: 12px 14px;
+  }
+  .actions .btn {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .holdingsBadge {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .userBtn {
+    min-height: 44px;
+  }
+}
+
+/* ── Logged In User Elements ───────────────────────────── */
+.holdingsBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(201, 163, 90, 0.12);
+  border: 1px solid rgba(201, 163, 90, 0.35);
+  border-radius: 999px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+
+.holdingsBadge:hover {
+  background: rgba(201, 163, 90, 0.22);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  color: var(--ivory);
+}
+
+.userDropdownWrap {
+  position: relative;
+}
+
+.userBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--ivory);
+}
+
+.userBtn:hover {
+  border-color: var(--gold);
+  background: rgba(201, 163, 90, 0.08);
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E8B84B 0%, #9B7835 100%);
+  color: #0B0E12;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userName {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background: linear-gradient(155deg, rgba(26, 25, 20, 0.98), rgba(11, 14, 18, 0.98));
+  border: 1px solid rgba(201, 163, 90, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  animation: dropIn 0.18s ease-out;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdownHeader {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownTitle {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.dropdownEmail {
+  font-size: 10px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.dropdownLink:hover {
+  background: rgba(201, 163, 90, 0.12);
+  color: var(--gold);
+}
+
+.dropdownLogout {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #F87171;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.dropdownLogout:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #EF4444;
+}
+
+/* Mobile user card */
+.mobileUserCard {
+  background: rgba(201, 163, 90, 0.08);
+  border: 1px solid rgba(201, 163, 90, 0.25);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileUserName {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ivory);
+}
+
+.mobileUserHoldings {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── User Profile Dropdown & Badges Light Mode ── */
+:global([data-theme="light"]) .userBtn {
+  background: #F4F1E8;
+  border: 1px solid rgba(166, 120, 36, 0.28);
+  color: #121316;
+}
+
+:global([data-theme="light"]) .userBtn:hover {
+  background: #EBE7DC;
+  border-color: rgba(166, 120, 36, 0.45);
+}
+
+:global([data-theme="light"]) .userName {
+  color: #121316;
+}
+
+:global([data-theme="light"]) .holdingsBadge {
+  background: #F4F1E8;
+  border: 1px solid rgba(166, 120, 36, 0.28);
+  color: #7A5514;
+}
+
+:global([data-theme="light"]) .holdingsBadge:hover {
+  background: #EBE7DC;
+  border-color: rgba(166, 120, 36, 0.45);
+  color: #5D3F0A;
+}
+
+:global([data-theme="light"]) .dropdownMenu {
+  background: #FCFBF7;
+  border: 1px solid rgba(166, 120, 36, 0.28);
+  box-shadow: 0 16px 40px rgba(166, 120, 36, 0.16), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme="light"]) .dropdownHeader {
+  border-bottom: 1px solid rgba(166, 120, 36, 0.18);
+}
+
+:global([data-theme="light"]) .dropdownTitle {
+  color: #121316;
+}
+
+:global([data-theme="light"]) .dropdownEmail {
+  color: #6B7280;
+}
+
+:global([data-theme="light"]) .dropdownLink {
+  color: #374151;
+}
+
+:global([data-theme="light"]) .dropdownLink:hover {
+  background: rgba(166, 120, 36, 0.10);
+  color: #8C6218;
+}
+
+:global([data-theme="light"]) .dropdownLogout {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #DC2626;
+}
+
+:global([data-theme="light"]) .dropdownLogout:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: #DC2626;
+  color: #B91C1C;
+}
+
+:global([data-theme="light"]) .mobileUserCard {
+  background: #F4F1E8;
+  border: 1px solid rgba(166, 120, 36, 0.28);
+}
+
+:global([data-theme="light"]) .mobileUserName {
+  color: #121316;
+}
+
 

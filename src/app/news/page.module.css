@@ -263,5 +263,41 @@
   .grid {
     grid-template-columns: 1fr;
   }
+  .filters {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    flex-wrap: nowrap;
+    margin-top: 1.5rem;
+  }
+  .filterBtn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+  .featuredCard {
+    padding: 20px 16px;
+  }
+  .articleCard {
+    padding: 20px 16px;
+  }
+  .modalOverlay {
+    padding: 12px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .modalContent {
+    padding: 22px 18px;
+    max-height: 90vh;
+  }
+  .modalClose {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
