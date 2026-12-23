@@ -17,6 +17,10 @@
   gap: 16px;
 }
 
+.timelineGrid > * {
+  min-width: 0;
+}
+
 .milestoneCard {
   padding: 24px 20px;
   background: var(--surface-card);
@@ -45,6 +49,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 14px;
 }
 

@@ -3,6 +3,7 @@
 import { useRef, useEffect, useMemo, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useTheme } from '@/lib/theme/ThemeProvider';
 
 // ─────────────────────────────────────────────────────────────
 // 1. SOFT CIRCULAR PARTICLE TEXTURE GENERATOR
@@ -296,7 +297,64 @@ function HeroScene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
 // ─────────────────────────────────────────────────────────────
 // 6. CSS GEOLOGICAL BACKDROP & AESTHETIC VIGNETTES
 // ─────────────────────────────────────────────────────────────
-function GeologicalAtmosphere() {
+function GeologicalAtmosphere({ isLight }: { isLight: boolean }) {
+  if (isLight) {
+    return (
+      <>
+        {/* Warm Editorial Alabaster Substrate */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse 90% 80% at 80% 35%, #F2EBDC 0%, #F7F5EE 52%, #FAF8F2 100%)',
+            zIndex: 0,
+          }}
+        />
+
+        {/* Warm Golden Halo Behind Center Crystal */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: '760px',
+            height: '760px',
+            background:
+              'radial-gradient(circle, rgba(226, 174, 62, 0.26) 0%, rgba(201, 163, 90, 0.13) 36%, rgba(247, 245, 238, 0) 72%)',
+            filter: 'blur(42px)',
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Subtle Left Narrative Readability Protection */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(90deg, rgba(247, 245, 238, 0.94) 0%, rgba(247, 245, 238, 0.80) 45%, rgba(247, 245, 238, 0.35) 75%, transparent 100%)',
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Soft Edge Fade */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(247, 245, 238, 0.72) 0%, transparent 18%, transparent 82%, rgba(247, 245, 238, 0.92) 100%)',
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       {/* Deep Obsidian Radial Substrate */}
@@ -402,6 +460,8 @@ export default function BKGPlatformBackground({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const isLight = resolvedTheme === 'light';
 
   useEffect(() => {
     setMounted(true);
@@ -448,9 +508,9 @@ export default function BKGPlatformBackground({
       }}
     >
       {/* Background Atmosphere */}
-      <GeologicalAtmosphere />
+      <GeologicalAtmosphere isLight={isLight} />
 
-      {/* 3D WebGL Canvas */}
+      {/* 3D WebGL Canvas — keep original luminous gold crystal & glow in both themes */}
       {!reducedMotion && (
         <div style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
           <Canvas
@@ -475,7 +535,9 @@ export default function BKGPlatformBackground({
             position: 'absolute',
             inset: 0,
             zIndex: 2,
-            background: 'radial-gradient(ellipse 65% 55% at 75% 40%, rgba(246, 217, 147, 0.14) 0%, transparent 70%)',
+            background: isLight
+              ? 'radial-gradient(ellipse 65% 55% at 75% 40%, rgba(166, 120, 36, 0.14) 0%, transparent 70%)'
+              : 'radial-gradient(ellipse 65% 55% at 75% 40%, rgba(246, 217, 147, 0.14) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />

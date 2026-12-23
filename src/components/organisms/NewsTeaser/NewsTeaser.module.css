@@ -17,6 +17,10 @@
   gap: 20px;
 }
 
+.grid > * {
+  min-width: 0;
+}
+
 .cardLink {
   text-decoration: none;
   display: block;
@@ -45,6 +49,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 12px;
 }
 
@@ -76,6 +82,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   border-top: 1px solid var(--line-subtle);
   padding-top: 12px;
 }

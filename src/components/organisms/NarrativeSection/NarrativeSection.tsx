@@ -190,7 +190,7 @@ export default function NarrativeSection() {
         <ScrollReveal delay={150}>
           <div className={styles.proofMatrix}>
             <p className={styles.proofTitle}>PLAIN-ENGLISH GLOSSARY — TECHNICAL TERMS DEFINED</p>
-            <div className={styles.proofGrid} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+            <div className={styles.proofGrid} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px' }}>
               {GLOSSARY.map((item) => (
                 <div key={item.term} style={{ textAlign: 'left', padding: '12px 14px', background: 'var(--surface-raised)', border: '1px solid var(--line)', borderRadius: '6px' }}>
                   <strong style={{ display: 'block', color: 'var(--gold-light)', fontSize: '13px', marginBottom: '4px' }}>

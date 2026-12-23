@@ -74,6 +74,7 @@
   padding: 8px 18px;
   flex-wrap: wrap;
   justify-content: center;
+  max-width: 100%;
 }
 
 .contractLabel {
@@ -87,6 +88,9 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--gold-light);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  max-width: 100%;
 }
 
 .copyBtn {
@@ -107,15 +111,21 @@
 }
 
 @media (max-width: 640px) {
+  .ctaBox {
+    padding: 32px 18px;
+  }
   .btnRow {
     flex-direction: column;
     width: 100%;
   }
   .btnRow .btn {
     width: 100%;
+    white-space: normal;
   }
   .contractChip {
     border-radius: var(--radius-xs);
+    padding: 10px 12px;
+    width: 100%;
   }
 }
 

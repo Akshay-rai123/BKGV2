@@ -24,6 +24,11 @@
   align-items: start;
 }
 
+.chartLayout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .donutCard {
   padding: 32px;
   background: var(--surface-card);
@@ -55,11 +60,15 @@
 
 .donutCenter {
   position: absolute;
+  inset: 21%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: 6px;
   gap: 2px;
+  overflow: hidden;
 }
 
 .donutNum {
@@ -563,7 +572,7 @@
 /* ── Minimal Summary Overview ── */
 .summaryOverviewGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1.25rem;
   margin: 1.5rem 0 2.5rem;
 }
